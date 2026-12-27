@@ -44,7 +44,7 @@ Builds:
     gradle:
       - yes
 
-AllowedAPKSigningKeys: <SHA-256 of the signing certificate, from apksigner>
+AllowedAPKSigningKeys: 40b70adec48713fa6d2f8dd3ef8ce3572b659fd52367e2d47cf8a2bb96e5ff64
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags

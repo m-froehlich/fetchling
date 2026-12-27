@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Fetchling Demo</string>
+    <string name="intro">This app has no internet permission. It asks a download bridge such as Fetchling for the file below. Cancel a large download and start it again to see it resume.</string>
+    <string name="address">Address</string>
+    <string name="start">Download</string>
+    <string name="resume">Resume</string>
+    <string name="cancel">Cancel</string>
+    <string name="discard">Discard the part</string>
+    <string name="choose_bridge">Which bridge?</string>
+    <string name="ready">Ready.</string>
+    <string name="waiting">Waiting for the bridge …</string>
+    <string name="progress">%1$s of %2$s</string>
+    <string name="checking">Checking …</string>
+    <string name="complete">Complete: %1$s\n\nSHA-256: %2$s\n\n%3$s</string>
+    <string name="checksum_right">The checksum is right.</string>
+    <string name="checksum_wrong">The checksum is WRONG. A real app must not use this file.</string>
+    <string name="checksum_unknown">This app does not know the checksum of this file. A real app would have it built in.</string>
+    <string name="partial">Already there: %1$s</string>
+    <string name="discarded">The part has been discarded.</string>
+    <string name="no_bridge">No download bridge is installed.</string>
+    <string name="declined">You declined the download.</string>
+    <string name="cancelled">Cancelled.</string>
+    <string name="invalid_request">The address is not allowed. It has to begin with https:// and contain neither login nor “#”.</string>
+    <string name="blocked">The bridge refuses this address.</string>
+    <string name="network_error">No connection, or it was lost. Try again later.</string>
+    <string name="server_error">The server did not deliver the file.</string>
+    <string name="invalid_offset">The part does not fit the file any more and has been discarded. Please start again.</string>
+    <string name="busy">The bridge is busy.</string>
+    <string name="failed">The bridge failed.</string>
+</resources>

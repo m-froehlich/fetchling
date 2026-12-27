@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: Apache-2.0
+// A client of the Download Bridge Contract: for trying out a bridge and as a template for other apps.
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace = "de.froehlichmedia.fetchling.demo"
+    compileSdk = 35
+    
+    defaultConfig {
+        applicationId = "de.froehlichmedia.fetchling.demo"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+    
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+    
+    lint {
+        warningsAsErrors = true
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
+    }
+}
+
+dependencies {
+    implementation(project(":contract"))
+    
+    testImplementation(libs.junit4)
+}

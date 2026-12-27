@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro">Diese App hat keine Internet-Berechtigung. Sie bittet eine Download-Bridge wie Fetchling um die Datei unten. Brich einen großen Download ab und starte ihn neu, um zu sehen, wie er fortgesetzt wird.</string>
+    <string name="address">Adresse</string>
+    <string name="start">Herunterladen</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="discard">Teil verwerfen</string>
+    <string name="choose_bridge">Welche Bridge?</string>
+    <string name="ready">Bereit.</string>
+    <string name="waiting">Warte auf die Bridge …</string>
+    <string name="progress">%1$s von %2$s</string>
+    <string name="checking">Prüfe …</string>
+    <string name="complete">Vollständig: %1$s\n\nSHA-256: %2$s\n\n%3$s</string>
+    <string name="checksum_right">Die Prüfsumme stimmt.</string>
+    <string name="checksum_wrong">Die Prüfsumme ist FALSCH. Eine echte App darf diese Datei nicht verwenden.</string>
+    <string name="checksum_unknown">Diese App kennt die Prüfsumme der Datei nicht. Eine echte App hätte sie eingebaut.</string>
+    <string name="partial">Schon vorhanden: %1$s</string>
+    <string name="discarded">Der Teil wurde verworfen.</string>
+    <string name="no_bridge">Es ist keine Download-Bridge installiert.</string>
+    <string name="declined">Du hast den Download abgelehnt.</string>
+    <string name="cancelled">Abgebrochen.</string>
+    <string name="invalid_request">Die Adresse ist nicht erlaubt. Sie muss mit https:// beginnen und darf weder Anmeldedaten noch „#“ enthalten.</string>
+    <string name="blocked">Die Bridge lehnt diese Adresse ab.</string>
+    <string name="network_error">Keine Verbindung, oder sie ist abgerissen. Versuche es später noch einmal.</string>
+    <string name="server_error">Der Server hat die Datei nicht geliefert.</string>
+    <string name="invalid_offset">Der Teil passt nicht mehr zur Datei und wurde verworfen. Bitte starte neu.</string>
+    <string name="busy">Die Bridge ist beschäftigt.</string>
+    <string name="failed">Die Bridge ist gescheitert.</string>
+</resources>

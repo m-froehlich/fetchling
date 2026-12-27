@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Fetchling"
-include(":contract", ":app")
+include(":contract", ":app", ":demo")

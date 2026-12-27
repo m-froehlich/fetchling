@@ -1,0 +1,11 @@
+Manche Apps verzichten auf die Internet-Berechtigung, damit sie nachweisbar nichts nach Hause senden können. Hin und wieder braucht auch so eine App eine Datei, etwa ein Wörterbuch oder ein Modell. Fetchling holt sie.
+
+Eine App fragt nach einer Datei, und Fetchling fragt dich: welche App, welche Datei, von welchem Host. Du kannst es einmal erlauben, dieser App immer erlauben oder ablehnen. Eine dauerhafte Erlaubnis lässt sich jederzeit entziehen.
+
+* Nur Downloads: keine Uploads, keine Cookies, keine Anmeldungen, keine Telemetrie
+* Nur verschlüsselte Verbindungen, und keine in dein Heimnetz
+* Behält keine Kopie der Dateien
+* Tut ohne Anfrage nichts, weder im Hintergrund noch nach einem Neustart
+* Setzt abgebrochene Downloads fort
+
+Fetchling nützt nur zusammen mit einer App, die es unterstützt. Die Schnittstelle ist ein offener Standard, den jede App verwenden darf.

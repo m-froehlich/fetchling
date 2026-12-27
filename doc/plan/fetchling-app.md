@@ -1,7 +1,7 @@
 # Fetchling — plan: download bridge as an open one-way standard
 
-**Status: PLAN (2026-12-27) — discussed. The contract spec exists as a draft (`contract/SPEC.md`); there is no code of
-Fetchling itself yet.**
+**Status: IN PROGRESS (2026-12-27) — M0 is done as a draft. The code of M1 is complete, with unit tests; the verification on a
+device (§11) is open. M2 is prepared (`doc/recipes/release.md`).**
 
 Origin: grew out of the AdaptKey plan `one-way-download-bridge.md` (user discussions on 2026-12-22 and 2026-12-27, topic D-679
 there). Everything about the bridge and the interface is in this repository; the AdaptKey repository only keeps the
@@ -108,3 +108,20 @@ None of this waits for AdaptKey. Conversely, the integration in AdaptKey waits f
 
 - Fetchling: GPL-3.0-or-later, like AdaptKey (`LICENSE`).
 - Contract spec, AIDL files (`contract/LICENSE`) and demo app: Apache-2.0, so that apps under other licenses can adopt them too.
+
+## 11. Open: verification on a device
+
+The unit tests run on the JVM with a simulated Android. They cover the rules, the HTTP side, the course of a request and the
+windows, but not the points below, for which two real processes are needed:
+
+1. The demo app downloads its preset file: the question appears on top of the demo, "Allow once" delivers the file, the checksum is
+   right. A second download asks again.
+2. "Always allow this app": the next download starts without a question. After revoking it in Fetchling, it asks again.
+3. Decline, back key, home key and switching the screen off while the question is open all end as declined.
+4. A large file (hundreds of MB): progress in the demo and in the notification, cancelling in the demo, in the notification and in
+   Fetchling, resuming each time.
+5. The same with a permanent permission: does the notification appear, and does the download go on when the user switches to another app
+   for a few minutes and when the screen is off? This is the open question from §7.
+6. Flight mode during a download ends as a network error after at most a minute, and resuming works.
+7. The demo is killed during a download: Fetchling stops as well.
+8. An address in the home network, such as `https://192.168.178.1/`, is refused.

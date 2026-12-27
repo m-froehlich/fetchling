@@ -2,7 +2,7 @@
 
 A small Android app that downloads files on behalf of apps that have no internet permission.
 
-**Status: planning.** The interface exists as a draft, the app does not exist yet.
+**Status: in development.** App, demo and interface are there, but not yet released.
 
 ## The idea
 
@@ -25,7 +25,19 @@ in the [Download Bridge Contract](contract/SPEC.md).
 Do not trust the bridge. Check what you receive, for example against a SHA-256 checksum built into your app. Then even a
 malicious bridge cannot slip you a manipulated file.
 
+The app in [demo/](demo) shows a complete client without internet permission. Its `BridgeClient` and `PartialFile` are written to be
+copied into other apps.
+
+## Building
+
+```
+gradlew :app:assembleRelease :demo:assembleDebug testDebugUnitTest
+```
+
+This needs JDK 17 or 21 and the Android SDK 35. Without a `keystore.properties` the release APK is unsigned.
+
 ## License
 
 - Fetchling: GPL-3.0-or-later, see [LICENSE](LICENSE).
-- The interface in `contract/`: Apache-2.0, see [contract/LICENSE](contract/LICENSE), so that any app can adopt it.
+- The interface in `contract/` and the demo in `demo/`: Apache-2.0, see [contract/LICENSE](contract/LICENSE), so that any app can
+  adopt them.

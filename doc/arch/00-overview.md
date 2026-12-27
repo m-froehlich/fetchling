@@ -1,0 +1,36 @@
+# Architecture overview
+
+Fetchling downloads files for apps without internet permission. The interface is defined in `contract/SPEC.md`; read it first, as
+most of the code implements one of its rules.
+
+| Module     | Contents                                                                                                  | License    |
+|------------|-----------------------------------------------------------------------------------------------------------|------------|
+| `contract` | The spec and the AIDL files, compiled into a library for the other two                                    | Apache-2.0 |
+| `app`      | Fetchling                                                                                                 | GPL-3.0    |
+| `demo`     | A client; `BridgeClient` and `PartialFile` are the template for other apps                                | Apache-2.0 |
+
+## Fetchling (`app`)
+
+- **`net`** knows no Android classes and is tested against a real https server on the JVM.
+  - `RequestRules` checks addresses, `AddressRules` checks IP addresses.
+  - `GuardedSocketFactory` applies the latter at the moment of connecting. No name lookup lies in between, so a changing DNS answer
+    cannot get around it.
+  - `Downloader` does one download: redirects, ranges, status. OkHttp follows no redirect by itself, so that every hop is checked.
+- **`bridge`** is the Android side.
+  - `BridgeService` is the entry point for clients, `Client` identifies them, `Settings` holds the permanent permissions.
+  - `BridgeRequest` is one request with its states WAITING, RUNNING and ENDED. All ways to its end lead through `finish()`, so that
+    a client is told exactly once.
+  - `Requests` holds the active requests in memory. Nothing survives the process.
+  - `PipeOutput` writes to the client without blocking for good if it does not read.
+- **`ui`**: `ConfirmActivity` asks the user, `MainActivity` shows downloads, permissions and options. Framework widgets only.
+
+The only library in the APK besides Kotlin's is OkHttp. `HttpURLConnection` would have saved it, but offers no way to check the
+address a connection really goes to.
+
+## Pitfalls
+
+- **One connection pool per download.** With a shared pool that keeps no idle connections, OkHttp closed connections too early, and
+  about 8 % of small downloads failed. The test `deliversManySmallFiles` guards against that.
+- **`mipmap-anydpi-v26` keeps its suffix**, although lint finds it unnecessary: the resource compiler of the present plugin version
+  does not find the icon otherwise.
+- **Robolectric has no real pipe.** The tests replace `BridgeRequest.pipeOutput`; the real one can only be tested on a device.

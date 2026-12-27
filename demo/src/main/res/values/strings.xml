@@ -28,4 +28,5 @@
     <string name="invalid_offset">The part does not fit the file any more and has been discarded. Please start again.</string>
     <string name="busy">The bridge is busy.</string>
     <string name="failed">The bridge failed.</string>
+    <string name="log">Diagnostic log</string>
 </resources>

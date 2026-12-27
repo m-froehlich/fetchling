@@ -7,6 +7,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.app.PendingIntent
 import android.content.ComponentName
+import android.content.Intent
 import android.os.Bundle
 import android.text.format.Formatter
 import android.view.View
@@ -15,6 +16,8 @@ import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
 import de.froehlichmedia.downloadbridge.IDownloadBridge
+import de.froehlichmedia.fetchling.diagnostics.DiagnosticActivity
+import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
 import java.io.File
 
 /**
@@ -38,7 +41,20 @@ class DemoActivity : Activity(), BridgeClient.Listener
             PartialFile(file).delete()
             showIdle(getString(R.string.discarded))
         }
+        findViewById<Button>(R.id.demo_log).setOnClickListener { startActivity(Intent(this, DiagnosticActivity::class.java)) }
         showIdle(getString(R.string.ready))
+    }
+    
+    override fun onStart()
+    {
+        super.onStart()
+        DiagnosticLog.record("window visible")
+    }
+    
+    override fun onStop()
+    {
+        DiagnosticLog.record("window hidden")
+        super.onStop()
     }
     
     override fun onDestroy()
@@ -50,6 +66,7 @@ class DemoActivity : Activity(), BridgeClient.Listener
     private fun chooseBridge()
     {
         val bridges = BridgeClient.findBridges(this)
+        DiagnosticLog.record("bridges: ${bridges.map { it.packageName }}")
         when (bridges.size)
         {
             0 -> showIdle(getString(R.string.no_bridge))
@@ -75,14 +92,17 @@ class DemoActivity : Activity(), BridgeClient.Listener
             target.delete()
             preferences.edit().putString(KEY_URL, url).apply()
         }
+        DiagnosticLog.record("request at ${target.size}: $url")
         showRunning(getString(R.string.waiting))
         client = BridgeClient(this, target, this).also { it.start(bridge, url) }
     }
     
     override fun onConfirmation(confirmation: PendingIntent)
     {
+        DiagnosticLog.record("the bridge wants to ask")
         if (!BridgeClient.open(this, confirmation))
         {
+            DiagnosticLog.record("the question is outdated")
             client?.cancel()
         }
     }
@@ -101,6 +121,7 @@ class DemoActivity : Activity(), BridgeClient.Listener
     override fun onFinished(status: Int)
     {
         client = null
+        DiagnosticLog.record("finished with status $status, ${PartialFile(file).size} bytes there")
         if (isDestroyed)
         {
             return
@@ -133,6 +154,7 @@ class DemoActivity : Activity(), BridgeClient.Listener
                 checksum == SAMPLE_SHA256 -> R.string.checksum_right
                 else -> R.string.checksum_wrong
             }
+            DiagnosticLog.record("checksum $checksum: ${getString(verdict)}")
             runOnUiThread { showIdle(getString(R.string.complete, size, checksum, getString(verdict))) }
         }.start()
     }

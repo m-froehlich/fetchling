@@ -24,8 +24,9 @@ import okhttp3.Response
  *
  * @param client the client from [createClient]
  * @param strict whether redirects to addresses with a query string are refused
+ * @param log receives what happens on the network, for diagnostics
  */
-class Downloader(client: OkHttpClient, private val strict: Boolean)
+class Downloader(client: OkHttpClient, private val strict: Boolean, private val log: (String) -> Unit = {})
 {
     /** Every download has connections of its own, so that a server cannot link two clients through a shared one. */
     private val connections = ConnectionPool()
@@ -94,6 +95,7 @@ class Downloader(client: OkHttpClient, private val strict: Boolean)
         }
         catch (e: IOException)
         {
+            log("failed: " + generateSequence<Throwable>(e) { it.cause }.take(4).joinToString(" <- "))
             statusOf(e)
         }
         connections.evictAll()
@@ -117,6 +119,7 @@ class Downloader(client: OkHttpClient, private val strict: Boolean)
         var url = start
         repeat(MAX_REDIRECTS + 1) {
             val response = execute(url, offset)
+            log("${url.host}: ${response.code} ${response.protocol}, range ${response.header("Content-Range")}")
             if (response.code !in REDIRECTS)
             {
                 return response

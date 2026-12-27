@@ -6,11 +6,10 @@ package de.froehlichmedia.fetchling.ui
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.Drawable
 import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
-import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.ImageView
@@ -39,6 +38,7 @@ class ConfirmActivity : Activity()
             return
         }
         this.request = request
+        request.log("question shown")
         setContentView(R.layout.activity_confirm)
         window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
         setFinishOnTouchOutside(false)
@@ -95,6 +95,7 @@ class ConfirmActivity : Activity()
         super.onStop()
         if (!isChangingConfigurations)
         {
+            request?.log("question left")
             request?.decline()
             finish()
         }

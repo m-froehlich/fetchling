@@ -27,4 +27,7 @@
     <string name="main_options">Options</string>
     <string name="main_strict">Only plain addresses</string>
     <string name="main_strict_summary">Refuses addresses with parameters (after a “?”), in which an app could hide data. Some downloads do not work without them.</string>
+    <string name="main_diagnostics">Record a diagnostic log</string>
+    <string name="main_diagnostics_summary">For finding faults. It contains the names of apps, files and hosts, stays on this device unless you share it, and is deleted when you switch it off.</string>
+    <string name="main_log">Show the log</string>
 </resources>

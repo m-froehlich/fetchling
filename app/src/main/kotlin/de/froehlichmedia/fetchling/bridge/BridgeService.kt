@@ -3,6 +3,8 @@
 
 package de.froehlichmedia.fetchling.bridge
 
+import android.app.ActivityManager
+import android.app.Notification
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
@@ -16,6 +18,7 @@ import android.os.RemoteException
 import de.froehlichmedia.downloadbridge.IDownload
 import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.downloadbridge.IDownloadCallback
+import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
 import de.froehlichmedia.fetchling.net.Downloader
 import de.froehlichmedia.fetchling.net.RequestRules
 import de.froehlichmedia.fetchling.ui.ConfirmActivity
@@ -31,6 +34,7 @@ class BridgeService : Service()
     private val notifications by lazy { DownloadNotification(this) }
     private val onChange = Runnable { showProgress() }
     private var inForeground = false
+    private var ticks = 0
     
     private val bridge = object : IDownloadBridge.Stub()
     {
@@ -61,10 +65,14 @@ class BridgeService : Service()
         val address = check.url
         if (address == null || client == null)
         {
+            DiagnosticLog.record("refused a request of uid $uid: address status ${check.status}, client $client")
             callback.onFinished(if (address == null) check.status else IDownloadBridge.STATUS_INTERNAL_ERROR, 0)
             return NO_DOWNLOAD
         }
-        val request = BridgeRequest(client, address, offset, callback, Downloader(httpClient, strict))
+        lateinit var request: BridgeRequest
+        val downloader = Downloader(httpClient, strict) { request.log(it) }
+        request = BridgeRequest(client, address, offset, callback, downloader)
+        request.log("${client.label} wants ${DisplayText.fileName(address)} from ${address.host} at $offset, allowed: ${settings.isAllowed(client)}")
         if (!Requests.add(request))
         {
             request.refuse(IDownloadBridge.STATUS_BUSY)
@@ -100,6 +108,7 @@ class BridgeService : Service()
     override fun onCreate()
     {
         super.onCreate()
+        DiagnosticLog.record("service created")
         Requests.addListener(onChange)
     }
     
@@ -107,13 +116,14 @@ class BridgeService : Service()
     
     override fun onUnbind(intent: Intent?): Boolean
     {
-        // The last client is gone.
+        DiagnosticLog.record("last client unbound")
         Requests.cancelAll()
         return false
     }
     
     override fun onDestroy()
     {
+        DiagnosticLog.record("service destroyed")
         Requests.removeListener(onChange)
         main.removeCallbacks(onChange)
         Requests.cancelAll()
@@ -122,7 +132,11 @@ class BridgeService : Service()
     }
     
     /** Android ends the foreground time after some hours. The download goes on without it as long as the client is bound. */
-    override fun onTimeout(startId: Int, fgsType: Int) = hideProgress()
+    override fun onTimeout(startId: Int, fgsType: Int)
+    {
+        DiagnosticLog.record("foreground timeout")
+        hideProgress()
+    }
     
     private fun showProgress()
     {
@@ -141,10 +155,15 @@ class BridgeService : Service()
         // Without the foreground, the notification still shows the progress and offers cancelling.
         notifications.show(notification)
         main.postDelayed(onChange, PROGRESS_MILLIS)
+        if (ticks++ % LOG_TICKS == 0)
+        {
+            val process = ActivityManager.RunningAppProcessInfo().also { ActivityManager.getMyMemoryState(it) }
+            running.forEach { it.log("${it.received} of ${it.totalSize}, foreground: $inForeground, importance: ${process.importance}") }
+        }
     }
     
     /** @return false if Android refuses it, which is possible while no window of this app is visible */
-    private fun enterForeground(notification: android.app.Notification): Boolean = try
+    private fun enterForeground(notification: Notification): Boolean = try
     {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
         {
@@ -156,13 +175,23 @@ class BridgeService : Service()
         }
         true
     }
-    catch (_: IllegalStateException)
+    catch (e: IllegalStateException)
     {
-        false
+        logRefusal(e)
     }
-    catch (_: SecurityException)
+    catch (e: SecurityException)
     {
-        false
+        logRefusal(e)
+    }
+    
+    /** Tried again every second, but logged only with the other regular lines. */
+    private fun logRefusal(e: RuntimeException): Boolean
+    {
+        if (ticks % LOG_TICKS == 0)
+        {
+            DiagnosticLog.record("foreground refused", e)
+        }
+        return false
     }
     
     private fun hideProgress()
@@ -178,6 +207,9 @@ class BridgeService : Service()
     companion object
     {
         private const val PROGRESS_MILLIS = 1000L
+        
+        /** Every how many updates of the progress a line goes to the diagnostic log. */
+        private const val LOG_TICKS = 10
         
         private val NO_DOWNLOAD = object : IDownload.Stub()
         {

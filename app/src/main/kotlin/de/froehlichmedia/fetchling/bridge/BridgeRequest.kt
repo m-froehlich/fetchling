@@ -9,6 +9,7 @@ import android.os.RemoteException
 import de.froehlichmedia.downloadbridge.IDownload
 import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.downloadbridge.IDownloadCallback
+import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
 import de.froehlichmedia.fetchling.net.Downloader
 import java.io.IOException
 import java.io.OutputStream
@@ -80,7 +81,13 @@ class BridgeRequest(
         }
     }
     
-    override fun binderDied() = cancel()
+    override fun binderDied()
+    {
+        log("client died")
+        cancel()
+    }
+    
+    fun log(message: String) = DiagnosticLog.record("#$id $message")
     
     /** The user agreed: starts the download. Has no effect unless the request is waiting. */
     fun allow()
@@ -95,8 +102,9 @@ class BridgeRequest(
             {
                 downloader.run(url, offset) { start, size -> openPipe(start, size) }
             }
-            catch (_: RuntimeException)
+            catch (e: RuntimeException)
             {
+                DiagnosticLog.record("#$id crashed", e)
                 Downloader.Outcome(IDownloadBridge.STATUS_INTERNAL_ERROR, received)
             }
             finish(outcome.status, outcome.bytesSent)
@@ -115,6 +123,7 @@ class BridgeRequest(
     /** The client or the user cancels, or the client is gone. */
     fun cancel()
     {
+        log("cancel in state $state")
         cancelled = true
         // A running download reports its own end, with the number of bytes sent.
         if (state == State.WAITING)
@@ -129,6 +138,7 @@ class BridgeRequest(
     
     private fun openPipe(start: Long, size: Long): OutputStream
     {
+        log("started at $start of $size")
         received = start
         totalSize = size
         val (read, write) = ParcelFileDescriptor.createPipe()
@@ -174,6 +184,7 @@ class BridgeRequest(
         {
             return
         }
+        log("finished with status $status after $bytesSent bytes")
         Requests.remove(this)
         try
         {

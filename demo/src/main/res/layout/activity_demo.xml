@@ -55,6 +55,12 @@
             android:layout_height="wrap_content"
             android:text="@string/discard" />
 
+        <Button
+            android:id="@+id/demo_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/log" />
+
         <ProgressBar
             android:id="@+id/demo_progress"
             style="?android:attr/progressBarStyleHorizontal"

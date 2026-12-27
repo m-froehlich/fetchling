@@ -27,4 +27,5 @@
     <string name="invalid_offset">Der Teil passt nicht mehr zur Datei und wurde verworfen. Bitte starte neu.</string>
     <string name="busy">Die Bridge ist beschäftigt.</string>
     <string name="failed">Die Bridge ist gescheitert.</string>
+    <string name="log">Diagnoselog</string>
 </resources>

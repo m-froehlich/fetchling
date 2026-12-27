@@ -9,6 +9,7 @@
 
     <!-- No backup: permissions are given on this device and for the apps installed here. -->
     <application
+        android:name=".FetchlingApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"

@@ -107,12 +107,13 @@ None of this waits for AdaptKey. Conversely, the integration in AdaptKey waits f
 ## 10. Licenses (user decision 2026-12-27)
 
 - Fetchling: GPL-3.0-or-later, like AdaptKey (`LICENSE`).
-- Contract spec, AIDL files (`contract/LICENSE`) and demo app: Apache-2.0, so that apps under other licenses can adopt them too.
+- Contract spec, AIDL files (`contract/LICENSE`), demo app and diagnostic log: Apache-2.0, so that apps under other licenses can adopt them too.
 
 ## 11. Open: verification on a device
 
 The unit tests run on the JVM with a simulated Android. They cover the rules, the HTTP side, the course of a request and the
-windows, but not the points below, for which two real processes are needed:
+windows, but not the points below, for which two real processes are needed. They are tested with release builds; the diagnostic logs
+of both apps show what happened:
 
 1. The demo app downloads its preset file: the question appears on top of the demo, "Allow once" delivers the file, the checksum is
    right. A second download asks again.

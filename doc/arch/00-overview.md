@@ -8,6 +8,7 @@ most of the code implements one of its rules.
 | `contract` | The spec and the AIDL files, compiled into a library for the other two                                    | Apache-2.0 |
 | `app`      | Fetchling                                                                                                 | GPL-3.0    |
 | `demo`     | A client; `BridgeClient` and `PartialFile` are the template for other apps                                | Apache-2.0 |
+| `diagnostics` | The diagnostic log and its window, used by both apps                                                 | Apache-2.0 |
 
 ## Fetchling (`app`)
 
@@ -26,6 +27,11 @@ most of the code implements one of its rules.
 
 The only library in the APK besides Kotlin's is OkHttp. `HttpURLConnection` would have saved it, but offers no way to check the
 address a connection really goes to.
+
+## Diagnostic log
+
+`DiagnosticLog` writes to a file, not to memory, so that the lines survive when Android ends the process. The head of the log states
+why that happened the last times. Off by default in Fetchling, always on in the demo.
 
 ## Pitfalls
 

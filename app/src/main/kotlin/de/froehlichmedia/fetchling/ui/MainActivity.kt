@@ -5,6 +5,7 @@ package de.froehlichmedia.fetchling.ui
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -22,6 +23,8 @@ import de.froehlichmedia.fetchling.bridge.DisplayText
 import de.froehlichmedia.fetchling.bridge.DownloadNotification
 import de.froehlichmedia.fetchling.bridge.Requests
 import de.froehlichmedia.fetchling.bridge.Settings
+import de.froehlichmedia.fetchling.diagnostics.DiagnosticActivity
+import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
 
 /**
  * Explains the app, shows the running downloads and lets the user take back permissions.
@@ -44,6 +47,16 @@ class MainActivity : Activity()
         findViewById<Switch>(R.id.main_strict).apply {
             isChecked = settings.strict
             setOnCheckedChangeListener { _, checked -> settings.strict = checked }
+        }
+        val log = findViewById<Button>(R.id.main_log)
+        log.isEnabled = DiagnosticLog.enabled
+        log.setOnClickListener { startActivity(Intent(this, DiagnosticActivity::class.java)) }
+        findViewById<Switch>(R.id.main_diagnostics).apply {
+            isChecked = DiagnosticLog.enabled
+            setOnCheckedChangeListener { _, checked ->
+                DiagnosticLog.enabled = checked
+                log.isEnabled = checked
+            }
         }
         findViewById<Button>(R.id.main_notifications).setOnClickListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)

@@ -89,6 +89,7 @@ android {
 
 dependencies {
     implementation(project(":contract"))
+    implementation(project(":diagnostics"))
     implementation(libs.okhttp)
     
     testImplementation(libs.junit4)

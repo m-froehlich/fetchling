@@ -76,6 +76,24 @@
             style="@style/Text.Secondary"
             android:text="@string/main_strict_summary" />
 
+        <Switch
+            android:id="@+id/main_diagnostics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="48dp"
+            android:text="@string/main_diagnostics" />
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:text="@string/main_diagnostics_summary" />
+
+        <Button
+            android:id="@+id/main_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/main_log" />
+
     </LinearLayout>
 
 </ScrollView>

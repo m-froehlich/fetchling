@@ -26,4 +26,7 @@
     <string name="main_options">Optionen</string>
     <string name="main_strict">Nur einfache Adressen</string>
     <string name="main_strict_summary">Lehnt Adressen mit Parametern (hinter einem „?“) ab, in denen eine App Daten verstecken könnte. Manche Downloads funktionieren nicht ohne sie.</string>
+    <string name="main_diagnostics">Diagnoselog aufzeichnen</string>
+    <string name="main_diagnostics_summary">Für die Fehlersuche. Es enthält die Namen von Apps, Dateien und Hosts, bleibt auf diesem Gerät, solange du es nicht teilst, und wird beim Ausschalten gelöscht.</string>
+    <string name="main_log">Log anzeigen</string>
 </resources>

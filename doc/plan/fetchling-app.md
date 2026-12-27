@@ -1,112 +1,110 @@
-# Fetchling — Plan: Download-Bridge als offener Einbahn-Standard
+# Fetchling — plan: download bridge as an open one-way standard
 
-**Status: PLAN (2026-12-27) — besprochen. Die Contract-Spec liegt als Entwurf vor
-(`contract/SPEC.md`), Fetchling selbst hat noch keine Zeile Code.**
+**Status: PLAN (2026-12-27) — discussed. The contract spec exists as a draft (`contract/SPEC.md`); there is no code of
+Fetchling itself yet.**
 
-Origin: hervorgegangen aus dem AdaptKey-Plan `one-way-download-bridge.md` (Nutzer-Diskussionen 2026-12-22 und
-2026-12-27, dort Thema D-679). Hier steht alles zur Bridge und zur Schnittstelle; im AdaptKey-Repo steht nur noch die
-Anbindung. AdaptKey ist der erste Client, aber kein Sonderfall.
+Origin: grew out of the AdaptKey plan `one-way-download-bridge.md` (user discussions on 2026-12-22 and 2026-12-27, topic D-679
+there). Everything about the bridge and the interface is in this repository; the AdaptKey repository only keeps the
+integration. AdaptKey is the first client, but not a special case.
 
 ---
 
-## 1. Ausgangslage
+## 1. Starting point
 
-- Eine App ohne `INTERNET`-Permission kann nachweisbar nichts nach Hause senden. Braucht sie doch einmal eine Datei,
-  bleibt nur der Umweg: Download im Browser, dann Import über den Datei-Picker. Bei großen Dateien (AdaptKeys Modell hat
-  ~378 MB) und auf schwachen Geräten ist das schmerzhaft.
-- Fetchling stellt NUR eingehende Downloads bereit: streng genommen keine Straße "ins" Internet, sondern "aus dem
-  Internet".
-- Android kennt keine Permission "nur eingehend"; `INTERNET` ist all-or-nothing. Sollte sich das je ändern, ist der
-  Contract die Nahtstelle, an der Clients umsteigen.
+- An app without the `INTERNET` permission provably cannot send anything home. If it does need a file once, only a detour is
+  left: download in the browser, then import through the file picker. With large files (AdaptKey's model has ~378 MB) and on
+  weak devices this is painful.
+- Fetchling provides incoming downloads ONLY: strictly speaking not a road "into" the internet, but one "out of the internet".
+- Android has no "incoming only" permission; `INTERNET` is all-or-nothing. Should that ever change, the contract is the seam at
+  which clients switch over.
 
-## 2. Was entsteht
+## 2. What is built
 
-- **Contract-Spec:** neutral, englisch; von jeder App nutzbar und von jeder App implementierbar.
-- **Fetchling:** die Referenz-Implementation, Package-ID `de.froehlichmedia.fetchling` (Nutzer-Entscheid 2026-12-27).
-  Eine Activity, ein Service/Provider, winzig genug für ein Einzelaudit.
-- **Demo-App** im selben Repo (Nutzer-Entscheid 2026-12-27): ohne Client tut die Bridge nichts Sichtbares. Die Demo
-  macht sie für F-Droid-Prüfer testbar und ist die Vorlage für fremde Clients.
-- **Conformance-Beschreibung** für andere Implementierungen.
+- **Contract spec:** neutral, in English; usable by any app and implementable by any app.
+- **Fetchling:** the reference implementation, package ID `de.froehlichmedia.fetchling` (user decision 2026-12-27). One
+  activity, one service, tiny enough to be audited by a single person.
+- **Demo app** in the same repository (user decision 2026-12-27): without a client the bridge does nothing visible. The demo
+  makes it testable for F-Droid reviewers and is the template for clients of other developers.
+- **Conformance description** for other implementations.
 
-Warum offen: eine proprietäre Bridge wäre nur ihr eigener Audit-Gegenstand und zugleich der natürliche
-Supply-Chain-Angriffspunkt. Realistisch bekommen kleine Utility-Apps wenig freiwillige Audit-Aufmerksamkeit; sie
-entsteht am ehesten dort, wo dritte Apps selbst auf eine korrekte Bridge angewiesen sind.
+Why open: a proprietary bridge would only ever be audited on its own, and it would be the natural target for a supply chain attack.
+Realistically, small utility apps get little voluntary audit attention; it is most likely to come from third-party apps that
+depend on a correct bridge themselves.
 
-## 3. Threat Model
+## 3. Threat model
 
-- **Aus Sicht des Clients ist jede Bridge ein FEINDLICHER Akteur.** Die Spec verlangt von Clients nie, der Bridge zu
-  vertrauen, sondern den Inhalt selbst zu prüfen (Prüfsumme im Client). Der Contract enthält keinen Pfad zu Daten des
-  Clients.
-- **Aus Sicht der Bridge ist jeder Client ein möglicher Missbraucher:** eine netzlose App könnte sich über die Bridge
-  Netzzugang verschaffen, Daten in der URL hinausschmuggeln oder das Heimnetz abtasten. Dagegen stehen die Rückfrage (§6),
-  die Netz-Regeln (§7) und der Strict-Mode (§8).
-- **Was die Bridge erfährt:** welche App wann welche URL geladen hat; so viel wie heute Browser und Server.
+- **From the client's point of view, every bridge is a HOSTILE actor.** The spec never requires clients to trust the bridge, but
+  to check the contents themselves (checksum in the client). The contract contains no path to the client's data.
+- **From the bridge's point of view, every client may try to abuse it:** an app without network access could use the bridge to
+  gain it, smuggle data out in the URL or probe the home network. The confirmation (§6), the network rules (§7) and the strict
+  mode (§8) stand against that.
+- **What the bridge learns:** which app downloaded which URL and when; as much as browser and server learn today.
 
-## 4. Der Contract
+## 4. The contract
 
-Verbindlich ist `contract/SPEC.md` samt den AIDL-Dateien in `contract/aidl/`; hier stehen nur die Entscheidungen und ihre
-Gründe.
+`contract/SPEC.md` is binding, together with the AIDL files in `contract/aidl/`; only the decisions and their reasons are listed
+here.
 
-- **Transport: AIDL-Service (Nutzer-Entscheid 2026-12-27)** statt ContentProvider: Start-Offset, Gesamtgröße, Fehlercodes und
-  Abbrechen lassen sich sauberer abbilden. Der Inhalt läuft als Stream über einen `ParcelFileDescriptor`.
-- **Request:** URL und Start-Offset, sonst nichts.
-- **Fortsetzen (Nutzer-Entscheid 2026-12-27):** damit ein Abbruch bei 370 von 378 MB nicht von vorn beginnt. Die Teildatei
-  liegt beim Client; die Bridge legt nichts auf Disk ab.
-- **Ende des Streams ist kein Erfolg:** ein Abbruch sieht am Stream genauso aus. Erst `onFinished( STATUS_OK, bytesSent )`
-  bestätigt die vollständige Datei.
-- **Aufrufer-Identität:** über Binder, nie aus der Anfrage. Ein Client kann sich nicht verkleiden.
-- **Redirects:** höchstens 5, durchgehend https, jeder wird neu geprüft; keine zweite Rückfrage.
+- **Transport: AIDL service (user decision 2026-12-27)** instead of a ContentProvider: start offset, total size, error codes and
+  cancelling can be expressed more cleanly. The contents are streamed through a `ParcelFileDescriptor`.
+- **Request:** URL and start offset, nothing else.
+- **Resuming (user decision 2026-12-27):** so that an interruption at 370 of 378 MB does not start from scratch. The partial file
+  stays with the client; the bridge stores nothing on disk.
+- **The end of the stream is not a success:** an interruption looks the same on the stream. Only
+  `onFinished( STATUS_OK, bytesSent )` confirms the complete file.
+- **Caller identity:** through Binder, never from the request. A client cannot disguise itself.
+- **Redirects:** at most 5, https throughout, each one checked again; no second confirmation.
 
 ## 5. Discovery
 
-- Action-String `de.froehlichmedia.downloadbridge.action.FETCH` (Nutzer-Entscheid 2026-12-27). Er trägt den Namen Fetchling
-  nicht, weil auch fremde Bridges ihn deklarieren.
-- **Kein Broadcast:** spoof- und timing-anfällig, die Antwort müsste ohnehin per PackageManager nachgeprüft werden.
+- Action string `de.froehlichmedia.downloadbridge.action.FETCH` (user decision 2026-12-27). It does not carry the name Fetchling,
+  because bridges of other developers declare it as well.
+- **No broadcast:** prone to spoofing and timing problems, and the answer would have to be verified through the PackageManager
+  anyway.
 
-## 6. Rückfrage und Erlaubnis (Nutzer-Entscheid 2026-12-27)
+## 6. Confirmation and permission (user decision 2026-12-27)
 
-- Jede Anfrage wird in der Bridge selbst bestätigt, nie in der anfragenden App: "AdaptKey möchte foo.zip von host.example
-  laden. Erlauben?" Antworten: "Ablehnen", "Einmal erlauben", "Dieser App immer erlauben".
-- Die Bridge listet die dauerhaft erlaubten Apps; jede Erlaubnis ist dort widerrufbar. Sie hängt an Paketname UND Signatur
-  der anfragenden App.
-- **Weg auf den Bildschirm:** die Bridge schickt dem Client einen `PendingIntent`, den er aus seiner sichtbaren Activity
-  öffnet. Aus dem Hintergrund darf die Bridge selbst kein Fenster öffnen. Clients mit Ziel Android 14 oder neuer müssen das
-  Öffnen ausdrücklich freigeben, sonst wird es ohne Fehlermeldung blockiert
+- Every request is confirmed in the bridge itself, never in the requesting app: "AdaptKey wants to download foo.zip from
+  host.example. Allow?" Answers: "Decline", "Allow once", "Always allow this app".
+- The bridge lists the permanently allowed apps; each permission can be revoked there. It is bound to the package name AND the
+  signature of the requesting app.
+- **How it gets onto the screen:** the bridge sends the client a `PendingIntent`, which the client opens from its visible activity.
+  The bridge itself must not open a window from the background. Clients that target Android 14 or later have to allow the launch
+  explicitly, otherwise it is blocked without an error message
   (https://developer.android.com/guide/components/activities/background-starts).
-- Verworfen wurde ein 5-Minuten-Zeitfenster: 378 MB in 5 Minuten verlangen dauerhaft rund 10 Mbit/s; der harte Stopp
-  träfe genau den Fall, für den es die Bridge gibt.
+- Rejected: a time window of 5 minutes. 378 MB in 5 minutes require a constant rate of about 10 Mbit/s; the hard stop would hit
+  exactly the case the bridge exists for.
 
-## 7. Laufzeit- und Netz-Regeln
+## 7. Runtime and network rules
 
-- **Default inaktiv:** kein `BOOT_COMPLETED`-Receiver, kein WorkManager, keine Alarme, kein Sync-Adapter.
-- **Während eines Downloads:** Foreground Service mit Notification, Fortschritt und Abbrechen; danach endet er. Hat der Client
-  eine Dauererlaubnis, ist kein Fenster der Bridge sichtbar, und Android kann den Start des Foreground Service verweigern
-  (https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start). Dann läuft der Download ohne
-  ihn weiter, solange der Client gebunden ist. Wie gut das trägt, wenn der Nutzer die App wechselt, muss M1 am Gerät zeigen.
-- **Heimnetz gesperrt:** Loopback, Link-Local und private Adressbereiche (IPv4 und IPv6), geprüft an der aufgelösten IP
-  und bei jedem Redirect-Hop erneut.
-- Kein Content-Cache, keine Telemetrie.
+- **Inactive by default:** no `BOOT_COMPLETED` receiver, no WorkManager, no alarms, no sync adapter.
+- **During a download:** foreground service with a notification, progress and cancelling; it ends afterwards. If the client has a
+  permanent permission, no window of the bridge is visible, and Android may refuse to start the foreground service
+  (https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start). The download then goes on without it
+  as long as the client is bound. M1 has to show on a device how well this holds when the user switches to another app.
+- **Home network blocked:** loopback, link-local and private address ranges (IPv4 and IPv6), checked against the resolved IP and
+  again for every redirect.
+- No content cache, no telemetry.
 
-## 8. Strict-Mode: nur URLs ohne GET-Parameter (Nutzer-Idee 2026-12-22)
+## 8. Strict mode: only URLs without GET parameters (user idea 2026-12-22)
 
-- **Was er schließt:** den bequemsten Schmuggel-Pfad, Daten im Query-String (`?data=...`).
-- **Was er NICHT schließt:** Pfad-Segmente und Subdomains tragen Daten genauso gut (`/log/wort1/wort2`,
-  `daten.host.example`). Die Form einer URL beweist nie, dass keine Daten darin stecken.
-- Optional in den Einstellungen, Default AUS (Nutzer-Entscheid 2026-12-27), weil Hosts mit signierten URLs (presigned S3,
-  Azure SAS) sonst ausfallen.
+- **What it closes:** the most convenient way of smuggling, data in the query string (`?data=...`).
+- **What it does NOT close:** path segments and subdomains carry data just as well (`/log/word1/word2`, `data.host.example`). The
+  form of a URL never proves that it contains no data.
+- Optional in the settings, OFF by default (user decision 2026-12-27), because hosts with signed URLs (presigned S3, Azure SAS)
+  would fail otherwise.
 
-## 9. Meilensteine
+## 9. Milestones
 
-- **M0 — Contract-Entwurf:** `contract/SPEC.md` und die AIDL-Dateien. Eingefroren wird Version 1 erst mit der ersten
-  Veröffentlichung (M2), damit Erkenntnisse aus M1 noch einfließen können.
-- **M1 — Fetchling und Demo-App:** alles aus §4 bis §8, mit Tests; GERÄT-Verifikation mit einer großen Datei, inkl.
-  Abbruch und Fortsetzen.
-- **M2 — Veröffentlichung:** reproduzierbarer Build, Aufnahme bei F-Droid.
+- **M0 — contract draft:** `contract/SPEC.md` and the AIDL files. Version 1 is only frozen with the first release (M2), so that
+  findings from M1 can still go in.
+- **M1 — Fetchling and the demo app:** everything from §4 to §8, with tests; verification on a DEVICE with a large file, including
+  interruption and resuming.
+- **M2 — release:** reproducible build, inclusion in F-Droid.
 
-Nichts davon wartet auf AdaptKey. Umgekehrt wartet die Anbindung in AdaptKey auf M2.
+None of this waits for AdaptKey. Conversely, the integration in AdaptKey waits for M2.
 
-## 10. Lizenzen (Nutzer-Entscheid 2026-12-27)
+## 10. Licenses (user decision 2026-12-27)
 
-- Fetchling: GPL-3.0-or-later, wie AdaptKey (`LICENSE`).
-- Contract-Spec, AIDL-Dateien (`contract/LICENSE`) und Demo-App: Apache-2.0, damit auch Apps unter anderen Lizenzen sie
-  übernehmen können.
+- Fetchling: GPL-3.0-or-later, like AdaptKey (`LICENSE`).
+- Contract spec, AIDL files (`contract/LICENSE`) and demo app: Apache-2.0, so that apps under other licenses can adopt them too.

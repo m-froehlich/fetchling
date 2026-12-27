@@ -12,3 +12,6 @@ build/
 *.keystore
 !debug.keystore
 /keystore.properties
+
+# Private notes, never to be published.
+/doc/private/

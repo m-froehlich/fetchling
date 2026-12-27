@@ -95,7 +95,7 @@ class ConfirmActivity : Activity()
         super.onStop()
         if (!isChangingConfigurations)
         {
-            request?.log("question left")
+            request?.takeIf { it.state == BridgeRequest.State.WAITING }?.log("question left without an answer")
             request?.decline()
             finish()
         }

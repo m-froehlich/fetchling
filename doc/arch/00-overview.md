@@ -35,6 +35,7 @@ why that happened the last times. Off by default in Fetchling, always on in the 
 
 ## Pitfalls
 
+- **Android freezes the client, not the bridge.** See `contract/SPEC.md`, section 7. `KeepAliveService` in the demo prevents it.
 - **One connection pool per download.** With a shared pool that keeps no idle connections, OkHttp closed connections too early, and
   about 8 % of small downloads failed. The test `deliversManySmallFiles` guards against that.
 - **`mipmap-anydpi-v26` keeps its suffix**, although lint finds it unnecessary: the resource compiler of the present plugin version

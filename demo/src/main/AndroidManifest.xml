@@ -2,6 +2,10 @@
 <!-- This app has no internet permission. That is the point of it. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Only for not being frozen during a download, see KeepAliveService. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
     <queries>
         <intent>
             <action android:name="de.froehlichmedia.downloadbridge.action.FETCH" />
@@ -28,6 +32,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
     </application>
 

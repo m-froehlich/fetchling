@@ -18,6 +18,7 @@ import android.widget.TextView
 import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.fetchling.diagnostics.DiagnosticActivity
 import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
+import de.froehlichmedia.fetchling.diagnostics.Heartbeat
 import java.io.File
 
 /**
@@ -94,6 +95,8 @@ class DemoActivity : Activity(), BridgeClient.Listener
         }
         DiagnosticLog.record("request at ${target.size}: $url")
         showRunning(getString(R.string.waiting))
+        KeepAliveService.start(this)
+        Heartbeat.start()
         client = BridgeClient(this, target, this).also { it.start(bridge, url) }
     }
     
@@ -121,6 +124,8 @@ class DemoActivity : Activity(), BridgeClient.Listener
     override fun onFinished(status: Int)
     {
         client = null
+        KeepAliveService.stop(this)
+        Heartbeat.stop()
         DiagnosticLog.record("finished with status $status, ${PartialFile(file).size} bytes there")
         if (isDestroyed)
         {

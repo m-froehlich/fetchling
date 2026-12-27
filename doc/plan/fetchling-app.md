@@ -81,7 +81,8 @@ here.
 - **During a download:** foreground service with a notification, progress and cancelling; it ends afterwards. If the client has a
   permanent permission, no window of the bridge is visible, and Android may refuse to start the foreground service
   (https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start). The download then goes on without it
-  as long as the client is bound. M1 has to show on a device how well this holds when the user switches to another app.
+  as long as the client is bound. On Android 17 the
+  foreground service was allowed. What does stop is the client: Android freezes it soon after the user has left it (§11).
 - **Home network blocked:** loopback, link-local and private address ranges (IPv4 and IPv6), checked against the resolved IP and
   again for every redirect.
 - No content cache, no telemetry.
@@ -109,7 +110,19 @@ None of this waits for AdaptKey. Conversely, the integration in AdaptKey waits f
 - Fetchling: GPL-3.0-or-later, like AdaptKey (`LICENSE`).
 - Contract spec, AIDL files (`contract/LICENSE`), demo app and diagnostic log: Apache-2.0, so that apps under other licenses can adopt them too.
 
-## 11. Open: verification on a device
+## 11. Verification on a device
+
+**Results (Pixel 9a, Android 17, version 0.1.0, 2026-12-27):**
+
+- Passed: the preset file with the right checksum; 397 MB in 34 s, identical to the original; declining, also with the home key and by
+  swiping the app away; the permanent permission without a further question; cancelling and resuming at 199 of 3447 MB; progress in
+  Fetchling and in its notification, also while the demo is in the background. Android allowed the foreground service even with a permanent permission, when no window of Fetchling is visible.
+- Failed: the download stopped 70 s after the demo had been left, twice, and went on when it was opened again. Android had frozen the
+  demo, which no longer read. After more than two minutes the server gave up. Fetchling itself kept running. In addition the device
+  slept with the screen off.
+- Hence 0.1.1: a foreground service in the demo, a wake lock in Fetchling, and both logs name freezing and sleeping.
+
+**Still open:** 5 again with 0.1.1, cancelling in the notification and in Fetchling from 4, 6, 7, 8 and revoking from 2.
 
 The unit tests run on the JVM with a simulated Android. They cover the rules, the HTTP side, the course of a request and the
 windows, but not the points below, for which two real processes are needed. They are tested with release builds; the diagnostic logs
@@ -122,7 +135,7 @@ of both apps show what happened:
 4. A large file (hundreds of MB): progress in the demo and in the notification, cancelling in the demo, in the notification and in
    Fetchling, resuming each time.
 5. The same with a permanent permission: does the notification appear, and does the download go on when the user switches to another app
-   for a few minutes and when the screen is off? This is the open question from §7.
+   for a few minutes and when the screen is off?
 6. Flight mode during a download ends as a network error after at most a minute, and resuming works.
 7. The demo is killed during a download: Fetchling stops as well.
 8. An address in the home network, such as `https://192.168.178.1/`, is refused.

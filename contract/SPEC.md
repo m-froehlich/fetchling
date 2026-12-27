@@ -131,6 +131,11 @@ user leaves the confirmation without an answer, the bridge MUST treat this as de
 - The bridge SHOULD run a foreground service with a notification during a download. Android may refuse to start it if no
   window of the bridge is visible, which happens for clients with a permanent permission. The download MUST then go on
   without it, as long as the client is bound. Clients MUST expect an interruption at any time and SHOULD resume.
+- The bridge SHOULD keep the device awake while data flows, but not while the client does not read.
+- Android freezes a client soon after the user has left it (about 70 seconds were measured on Android 17). It does not read the
+  stream then, the download stops, and after some minutes the server gives up. The foreground service of the bridge does not prevent
+  that. A client with large files SHOULD therefore run a foreground service of its own during the download, unless Android keeps it
+  running anyway, as it does with the current keyboard.
 - The bridge MUST NOT run in the background without a request.
 - The bridge MAY limit the number of simultaneous requests (`STATUS_BUSY`). It MUST accept at least one per client.
 

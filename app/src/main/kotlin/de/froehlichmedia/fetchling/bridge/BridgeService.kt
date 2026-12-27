@@ -14,11 +14,13 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 import android.os.RemoteException
 import de.froehlichmedia.downloadbridge.IDownload
 import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.downloadbridge.IDownloadCallback
 import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
+import de.froehlichmedia.fetchling.diagnostics.Heartbeat
 import de.froehlichmedia.fetchling.net.Downloader
 import de.froehlichmedia.fetchling.net.RequestRules
 import de.froehlichmedia.fetchling.ui.ConfirmActivity
@@ -35,6 +37,14 @@ class BridgeService : Service()
     private val onChange = Runnable { showProgress() }
     private var inForeground = false
     private var ticks = 0
+    private var lastReceived = -1L
+    
+    /** Keeps the device from sleeping while data flows; a foreground service alone does not. */
+    private val wakeLock by lazy {
+        getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "fetchling:download").apply {
+            setReferenceCounted(false)
+        }
+    }
     
     private val bridge = object : IDownloadBridge.Stub()
     {
@@ -147,6 +157,8 @@ class BridgeService : Service()
             hideProgress()
             return
         }
+        Heartbeat.start()
+        stayAwake(running)
         val notification = notifications.build(running)
         if (!inForeground)
         {
@@ -159,6 +171,17 @@ class BridgeService : Service()
         {
             val process = ActivityManager.RunningAppProcessInfo().also { ActivityManager.getMyMemoryState(it) }
             running.forEach { it.log("${it.received} of ${it.totalSize}, foreground: $inForeground, importance: ${process.importance}") }
+        }
+    }
+    
+    /** Holds the lock only as long as there is progress, so that a client that does not read cannot drain the battery. */
+    private fun stayAwake(running: List<BridgeRequest>)
+    {
+        val received = running.sumOf { it.received }
+        if (received != lastReceived)
+        {
+            lastReceived = received
+            wakeLock.acquire(WAKE_MILLIS)
         }
     }
     
@@ -196,6 +219,12 @@ class BridgeService : Service()
     
     private fun hideProgress()
     {
+        Heartbeat.stop()
+        lastReceived = -1
+        if (wakeLock.isHeld)
+        {
+            wakeLock.release()
+        }
         if (inForeground)
         {
             stopForeground(STOP_FOREGROUND_REMOVE)
@@ -207,6 +236,9 @@ class BridgeService : Service()
     companion object
     {
         private const val PROGRESS_MILLIS = 1000L
+        
+        /** Longer than the network may be silent before a download fails. */
+        private const val WAKE_MILLIS = 90_000L
         
         /** Every how many updates of the progress a line goes to the diagnostic log. */
         private const val LOG_TICKS = 10

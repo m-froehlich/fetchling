@@ -28,4 +28,5 @@
     <string name="busy">Die Bridge ist beschäftigt.</string>
     <string name="failed">Die Bridge ist gescheitert.</string>
     <string name="log">Diagnoselog</string>
+    <string name="keep_alive">Download läuft</string>
 </resources>

@@ -16,6 +16,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowPowerManager
 
 @RunWith(RobolectricTestRunner::class)
 class BridgeServiceTest
@@ -187,10 +188,12 @@ class BridgeServiceTest
         test.fetch(10001, callback)
         test.idle()
         val service = shadowOf(test.service.get())
+        assertTrue(ShadowPowerManager.getLatestWakeLock().isHeld)
         assertEquals("file.zip", service.lastForegroundNotification.extras.getString("android.title"))
         CancelReceiver().onReceive(null, null)
         assertEquals(IDownloadBridge.STATUS_CANCELLED, callback.await())
         test.idle()
         assertTrue(service.isForegroundStopped)
+        assertFalse(ShadowPowerManager.getLatestWakeLock().isHeld)
     }
 }

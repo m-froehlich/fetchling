@@ -4,10 +4,10 @@ Reference implementation: the release process of AdaptKey, which F-Droid builds 
 
 ## Once
 
-1. Create a signing key. It is irreplaceable: without it, no update can ever be installed over an existing version. Keep a backup
-   outside this machine.
-2. Put `release.keystore` and `keystore.properties` into the project folder (`storeFile`, `storePassword`, `keyAlias`,
-   `keyPassword`). Git ignores both.
+1. Create the signing key with `tools/create-signing-key.ps1`. It writes `release.keystore` and `keystore.properties` into the
+   project folder; Git ignores both. The key is Fetchling's own, not AdaptKey's.
+2. Back up both files outside this machine. The key is irreplaceable: without it, no update can ever be installed over an existing
+   version.
 3. After the first release, open a merge request at `fdroiddata` with `metadata/de.froehlichmedia.fetchling.yml` as below. This needs
    the maintainer's GitLab login.
 
@@ -53,4 +53,4 @@ CurrentVersionCode: <versionCode>
 ```
 
 For the reviewers: Fetchling does nothing visible without a client. The demo app in the same repository is one
-(`gradlew :demo:assembleDebug`).
+(`gradlew :demo:assembleRelease`).

@@ -31,13 +31,14 @@ copied into other apps.
 ## Building
 
 ```
-gradlew :app:assembleRelease :demo:assembleDebug testDebugUnitTest
+gradlew assembleRelease testReleaseUnitTest
 ```
 
-This needs JDK 17 or 21 and the Android SDK 35. Without a `keystore.properties` the release APK is unsigned.
+This needs JDK 17 or 21 and the Android SDK 35. Without a `keystore.properties` the APKs are unsigned and cannot be
+installed as they are.
 
 ## License
 
 - Fetchling: GPL-3.0-or-later, see [LICENSE](LICENSE).
-- The interface in `contract/` and the demo in `demo/`: Apache-2.0, see [contract/LICENSE](contract/LICENSE), so that any app can
+- The interface in `contract/`, the demo in `demo/` and the log in `diagnostics/`: Apache-2.0, see [contract/LICENSE](contract/LICENSE), so that any app can
   adopt them.

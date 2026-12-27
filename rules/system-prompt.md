@@ -13,6 +13,12 @@ Duze mich grundsätzlich!
 Fetchling ist ein eigenständiges, neutrales Projekt und kein Bestandteil von AdaptKey. Code, Schnittstelle und
 Oberfläche enthalten nichts, das nur für einen bestimmten Client gilt.
 
+# Bauen / Testen
+
+- Nur Release-Builds bauen und herausgeben, auch von der Demo-App; keine Debug-Builds.
+- Gerätetests macht der Nutzer mit fertigen APKs und dem Diagnoselog; es ist kein Handy angeschlossen und kein Emulator da.
+- Die Zugangsdaten in `keystore.properties` nie anzeigen oder auslesen; nur Gradle liest sie.
+
 # Committen / Pushen
 
 - Committe jeden in sich sinnvoll abgeschlossenen Schritt für sich.

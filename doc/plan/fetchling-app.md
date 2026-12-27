@@ -1,6 +1,7 @@
 # Fetchling — Plan: Download-Bridge als offener Einbahn-Standard
 
-**Status: PLAN (2026-12-27) — besprochen, keine Zeile Code. Offen sind die Punkte in §10.**
+**Status: PLAN (2026-12-27) — besprochen. Die Contract-Spec liegt als Entwurf vor
+(`contract/SPEC.md`), Fetchling selbst hat noch keine Zeile Code.**
 
 Origin: hervorgegangen aus dem AdaptKey-Plan `one-way-download-bridge.md` (Nutzer-Diskussionen 2026-12-22 und
 2026-12-27, dort Thema D-679). Hier steht alles zur Bridge und zur Schnittstelle; im AdaptKey-Repo steht nur noch die
@@ -43,45 +44,45 @@ entsteht am ehesten dort, wo dritte Apps selbst auf eine korrekte Bridge angewie
 
 ## 4. Der Contract
 
-- **Transport:** bound Service mit AIDL oder read-only ContentProvider (offen, §10). Große Dateien laufen zwingend als
-  Stream über `ParcelFileDescriptor`.
-- **Request:** die URL und ein optionaler Start-Offset in Bytes (Default 0), sonst nichts. GET-only, https-only, kein
-  POST, keine Auth-/Cookie-Features. Header-Minimum, keine Identitäts-Extras.
-- **Fortsetzen (Nutzer-Entscheid 2026-12-27):** der Offset wird als HTTP-`Range` weitergereicht, damit ein Abbruch bei
-  370 von 378 MB nicht von vorn beginnt. Die Teildatei liegt beim Client; die Bridge legt nichts auf Disk ab. Die Antwort
-  sagt, ab welchem Offset der Stream wirklich beginnt: ignoriert der Server den `Range`, ist das 0, und der Client
-  verwirft seinen Teil. Eine Prüfsumme gilt immer der ganzen Datei. Gehört von Anfang an in den Contract, weil ein offener
-  Standard sich nachträglich schwer ändert.
-- **Response:** Stream mit tatsächlichem Start-Offset und Gesamtgröße (falls bekannt) oder definierte Fehlercodes
-  (offline, abgebrochen, vom Nutzer abgelehnt, Policy-Verweigerung).
-- **Aufrufer-Identität:** über Binder (`getCallingUid` → PackageManager), nie aus der Anfrage. Ein Client kann sich nicht
-  verkleiden. Auf ihr beruhen Rückfrage und dauerhafte Erlaubnis (§6).
-- **Redirects (Vorschlag):** max. 5 Hops, durchgehend https, jeder Hop muss die Regeln aus §7 und §8 selbst erfüllen.
+Verbindlich ist `contract/SPEC.md` samt den AIDL-Dateien in `contract/aidl/`; hier stehen nur die Entscheidungen und ihre
+Gründe.
+
+- **Transport: AIDL-Service (Nutzer-Entscheid 2026-12-27)** statt ContentProvider: Start-Offset, Gesamtgröße, Fehlercodes und
+  Abbrechen lassen sich sauberer abbilden. Der Inhalt läuft als Stream über einen `ParcelFileDescriptor`.
+- **Request:** URL und Start-Offset, sonst nichts.
+- **Fortsetzen (Nutzer-Entscheid 2026-12-27):** damit ein Abbruch bei 370 von 378 MB nicht von vorn beginnt. Die Teildatei
+  liegt beim Client; die Bridge legt nichts auf Disk ab.
+- **Ende des Streams ist kein Erfolg:** ein Abbruch sieht am Stream genauso aus. Erst `onFinished( STATUS_OK, bytesSent )`
+  bestätigt die vollständige Datei.
+- **Aufrufer-Identität:** über Binder, nie aus der Anfrage. Ein Client kann sich nicht verkleiden.
+- **Redirects:** höchstens 5, durchgehend https, jeder wird neu geprüft; keine zweite Rückfrage.
 
 ## 5. Discovery
 
-- Der Standard definiert einen Action-String; Bridge-Apps deklarieren ihn im Manifest. Clients finden Implementierungen
-  per PackageManager-Query (mit `<queries>` für die Paket-Sichtbarkeit ab API 30).
+- Action-String `de.froehlichmedia.downloadbridge.action.FETCH` (Nutzer-Entscheid 2026-12-27). Er trägt den Namen Fetchling
+  nicht, weil auch fremde Bridges ihn deklarieren.
 - **Kein Broadcast:** spoof- und timing-anfällig, die Antwort müsste ohnehin per PackageManager nachgeprüft werden.
-- Der Action-String trägt den Namen Fetchling nicht, weil auch fremde Bridges ihn deklarieren.
 
 ## 6. Rückfrage und Erlaubnis (Nutzer-Entscheid 2026-12-27)
 
 - Jede Anfrage wird in der Bridge selbst bestätigt, nie in der anfragenden App: "AdaptKey möchte foo.zip von host.example
-  laden. Erlauben?" App-Name und Icon kommen aus der Binder-verifizierten Identität; der Host wird immer angezeigt.
-- Antworten: "Ablehnen", "Einmal erlauben", "Dieser App immer erlauben". Letzteres gilt für alle künftigen Downloads
-  dieser App.
+  laden. Erlauben?" Antworten: "Ablehnen", "Einmal erlauben", "Dieser App immer erlauben".
 - Die Bridge listet die dauerhaft erlaubten Apps; jede Erlaubnis ist dort widerrufbar. Sie hängt an Paketname UND Signatur
-  der anfragenden App, damit eine andere App unter gleichem Namen sie nicht erbt.
+  der anfragenden App.
+- **Weg auf den Bildschirm:** die Bridge schickt dem Client einen `PendingIntent`, den er aus seiner sichtbaren Activity
+  öffnet. Aus dem Hintergrund darf die Bridge selbst kein Fenster öffnen. Clients mit Ziel Android 14 oder neuer müssen das
+  Öffnen ausdrücklich freigeben, sonst wird es ohne Fehlermeldung blockiert
+  (https://developer.android.com/guide/components/activities/background-starts).
 - Verworfen wurde ein 5-Minuten-Zeitfenster: 378 MB in 5 Minuten verlangen dauerhaft rund 10 Mbit/s; der harte Stopp
   träfe genau den Fall, für den es die Bridge gibt.
-- Zu klären in M0: wie die Rückfrage auf den Bildschirm kommt. Android schränkt das Öffnen von Activities aus dem
-  Hintergrund ein; naheliegend ist, dass der Client die Rückfrage aus seiner sichtbaren Activity heraus öffnet.
 
 ## 7. Laufzeit- und Netz-Regeln
 
 - **Default inaktiv:** kein `BOOT_COMPLETED`-Receiver, kein WorkManager, keine Alarme, kein Sync-Adapter.
-- **Während eines Downloads:** Foreground Service mit Notification, Fortschritt und Abbrechen; danach endet er.
+- **Während eines Downloads:** Foreground Service mit Notification, Fortschritt und Abbrechen; danach endet er. Hat der Client
+  eine Dauererlaubnis, ist kein Fenster der Bridge sichtbar, und Android kann den Start des Foreground Service verweigern
+  (https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start). Dann läuft der Download ohne
+  ihn weiter, solange der Client gebunden ist. Wie gut das trägt, wenn der Nutzer die App wechselt, muss M1 am Gerät zeigen.
 - **Heimnetz gesperrt:** Loopback, Link-Local und private Adressbereiche (IPv4 und IPv6), geprüft an der aufgelösten IP
   und bei jedem Redirect-Hop erneut.
 - Kein Content-Cache, keine Telemetrie.
@@ -91,25 +92,21 @@ entsteht am ehesten dort, wo dritte Apps selbst auf eine korrekte Bridge angewie
 - **Was er schließt:** den bequemsten Schmuggel-Pfad, Daten im Query-String (`?data=...`).
 - **Was er NICHT schließt:** Pfad-Segmente und Subdomains tragen Daten genauso gut (`/log/wort1/wort2`,
   `daten.host.example`). Die Form einer URL beweist nie, dass keine Daten darin stecken.
-- Optional in den Einstellungen. Empfehlung: Default AUS, weil Hosts mit signierten URLs (presigned S3, Azure SAS) sonst
-  ausfallen (offen, §10).
+- Optional in den Einstellungen, Default AUS (Nutzer-Entscheid 2026-12-27), weil Hosts mit signierten URLs (presigned S3,
+  Azure SAS) sonst ausfallen.
 
 ## 9. Meilensteine
 
-- **M0 — Contract-Freeze:** die offenen Punkte aus §10 entscheiden, danach die Contract-Spec schreiben.
+- **M0 — Contract-Entwurf:** `contract/SPEC.md` und die AIDL-Dateien. Eingefroren wird Version 1 erst mit der ersten
+  Veröffentlichung (M2), damit Erkenntnisse aus M1 noch einfließen können.
 - **M1 — Fetchling und Demo-App:** alles aus §4 bis §8, mit Tests; GERÄT-Verifikation mit einer großen Datei, inkl.
   Abbruch und Fortsetzen.
 - **M2 — Veröffentlichung:** reproduzierbarer Build, Aufnahme bei F-Droid.
 
 Nichts davon wartet auf AdaptKey. Umgekehrt wartet die Anbindung in AdaptKey auf M2.
 
-## 10. Offene Punkte
+## 10. Lizenzen (Nutzer-Entscheid 2026-12-27)
 
-- AIDL oder ContentProvider. Empfehlung AIDL: Start-Offset, Gesamtgröße, Fehlercodes und Abbrechen lassen sich sauberer
-  abbilden.
-- Action-String. Vorschlag: `de.froehlichmedia.downloadbridge.action.FETCH`.
-- Redirect-Regeln (Vorschlag in §4).
-- Strict-Mode: Default (Empfehlung in §8).
-- Weg der Rückfrage auf den Bildschirm (§6).
-- Lizenz der Schnittstelle: die App steht unter GPL-3.0-or-later wie AdaptKey. Für Spec, AIDL-Dateien und Demo-App wäre
-  eine freizügige Lizenz (z. B. Apache-2.0) zu überlegen, damit auch Apps unter anderen Lizenzen sie übernehmen können.
+- Fetchling: GPL-3.0-or-later, wie AdaptKey (`LICENSE`).
+- Contract-Spec, AIDL-Dateien (`contract/LICENSE`) und Demo-App: Apache-2.0, damit auch Apps unter anderen Lizenzen sie
+  übernehmen können.

@@ -2,7 +2,7 @@
 
 A small Android app that downloads files on behalf of apps that have no internet permission.
 
-**Status: planning.** There is no code yet.
+**Status: planning.** The interface exists as a draft, the app does not exist yet.
 
 ## The idea
 
@@ -17,7 +17,8 @@ still needs a file from the internet now and then, such as a dictionary or a mod
 Fetchling only downloads: https and GET only, no uploads, no cookies, no logins. It keeps no copy of the files and does
 nothing in the background while no download is running.
 
-The interface is meant to be an open standard: any app may use it, and any app may implement it in place of Fetchling.
+The interface is an open standard: any app may use it, and any app may implement it in place of Fetchling. It is described
+in the [Download Bridge Contract](contract/SPEC.md).
 
 ## For app developers
 
@@ -26,4 +27,5 @@ malicious bridge cannot slip you a manipulated file.
 
 ## License
 
-GPL-3.0-or-later, see [LICENSE](LICENSE).
+- Fetchling: GPL-3.0-or-later, see [LICENSE](LICENSE).
+- The interface in `contract/`: Apache-2.0, see [contract/LICENSE](contract/LICENSE), so that any app can adopt it.

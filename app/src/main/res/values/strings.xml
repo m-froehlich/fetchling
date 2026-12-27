@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Fetchling</string>
+    <string name="cancel">Cancel</string>
+    <string name="revoke">Revoke</string>
+
+    <string name="confirm_title">%1$s wants to download a file</string>
+    <string name="confirm_file">File</string>
+    <string name="confirm_host">From</string>
+    <string name="confirm_no_name">(no name)</string>
+    <string name="confirm_once">Allow once</string>
+    <string name="confirm_always">Always allow this app</string>
+    <string name="confirm_decline">Decline</string>
+
+    <string name="download_for">for %1$s</string>
+    <string name="download_percent">%1$s (%2$d %%)</string>
+    <string name="notification_channel">Running downloads</string>
+    <string name="notification_several">Running downloads: %1$d</string>
+
+    <string name="main_version">Version %1$s</string>
+    <string name="main_intro">Fetchling downloads files for apps that have no internet permission. An app asks, you decide, and Fetchling hands the file over. It keeps no copy and does nothing without a request.</string>
+    <string name="main_notifications">Show running downloads as a notification</string>
+    <string name="main_downloads">Running downloads</string>
+    <string name="main_downloads_empty">None at the moment.</string>
+    <string name="main_permissions">Always allowed apps</string>
+    <string name="main_permissions_empty">None. Every app has to ask each time.</string>
+    <string name="main_options">Options</string>
+    <string name="main_strict">Only plain addresses</string>
+    <string name="main_strict_summary">Refuses addresses with parameters (after a “?”), in which an app could hide data. Some downloads do not work without them.</string>
+</resources>

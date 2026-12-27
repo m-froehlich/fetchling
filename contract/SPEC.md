@@ -92,7 +92,8 @@ user leaves the confirmation without an answer, the bridge MUST treat this as de
 - The bridge MUST send `Accept-Encoding: identity` and MUST pass the received bytes on unchanged. Otherwise offsets and
   sizes do not match.
 - It MUST follow at most 5 redirects. Each target MUST meet the rules of section 3 and of this section; in strict mode, also
-  those of strict mode. The user is not asked again for a redirect.
+  those of strict mode; otherwise the request ends with `STATUS_BLOCKED`, or with `STATUS_SERVER_ERROR` after too many redirects.
+  The user is not asked again for a redirect.
 - It MUST NOT connect to loopback, link-local, private, shared (`100.64.0.0/10`), unique local, multicast or unspecified
   addresses, in IPv4 or IPv6, including IPv4 addresses embedded in IPv6. It MUST check the address it really connects to, not
   the result of a separate lookup, and MUST do so for every redirect. Such a request ends with `STATUS_BLOCKED`.
@@ -102,11 +103,13 @@ user leaves the confirmation without an answer, the bridge MUST treat this as de
 
 - After the server has accepted the request, the bridge calls `onStarted()` with the read end of a pipe and writes the file
   to it. If the server refuses, there is no `onStarted()`.
-- `onFinished()` is always the last call and comes exactly once, whether or not there was a stream.
+- `onFinished()` is always the last call and comes exactly once, whether or not there was a stream. The callbacks come from another
+  process and may arrive before `fetch()` has returned.
 - The end of the stream alone does not mean that the file is complete, as a broken connection looks the same. The file is
   complete only with `STATUS_OK`. `onFinished()` may arrive before the client has read everything, so the client reads the
   stream to its end and compares the number of bytes with `bytesSent`.
 - A client MUST treat an unknown status as a failure.
+- A client that has given up a download MUST NOT let its late data get into the file of the next one.
 
 **Resuming.** A client that already has the first bytes of a file passes their number as `offset`.
 

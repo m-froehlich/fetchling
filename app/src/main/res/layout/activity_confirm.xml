@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- filterTouchesWhenObscured: another app must not cover the question and steer the user's tap. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:filterTouchesWhenObscured="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/confirm_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/confirm_title"
+            style="@style/Text.Title"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:id="@+id/confirm_package"
+            style="@style/Text.Secondary" />
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:layout_marginTop="16dp"
+            android:text="@string/confirm_file" />
+
+        <TextView
+            android:id="@+id/confirm_file"
+            style="@style/Text" />
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:layout_marginTop="8dp"
+            android:text="@string/confirm_host" />
+
+        <TextView
+            android:id="@+id/confirm_host"
+            style="@style/Text" />
+
+        <Button
+            android:id="@+id/confirm_once"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/confirm_once" />
+
+        <Button
+            android:id="@+id/confirm_always"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/confirm_always" />
+
+        <Button
+            android:id="@+id/confirm_decline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/confirm_decline" />
+
+    </LinearLayout>
+
+</ScrollView>

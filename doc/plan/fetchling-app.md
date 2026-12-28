@@ -1,7 +1,7 @@
 # Fetchling — plan: download bridge as an open one-way standard
 
-**Status: IN PROGRESS (2026-12-27) — M0 is done as a draft. The code of M1 is complete, with unit tests; the verification on a
-device (§11) is open. M2 is prepared (`doc/recipes/release.md`).**
+**Status: IN PROGRESS (2026-12-28) — M0 is done as a draft, M1 is done and verified on a device (§11). Next is M2, the release
+(`doc/recipes/release.md`).**
 
 Origin: grew out of the AdaptKey plan `one-way-download-bridge.md` (user discussions on 2026-12-22 and 2026-12-27, topic D-679
 there). Everything about the bridge and the interface is in this repository; the AdaptKey repository only keeps the
@@ -122,7 +122,16 @@ None of this waits for AdaptKey. Conversely, the integration in AdaptKey waits f
   slept with the screen off.
 - Hence 0.1.1: a foreground service in the demo, a wake lock in Fetchling, and both logs name freezing and sleeping.
 
-**Still open:** 5 again with 0.1.1, cancelling in the notification and in Fetchling from 4, 6, 7, 8 and revoking from 2.
+**Results with 0.1.1 (same device, 2026-12-28):**
+
+- Passed: 3447 MB in 5 minutes with the demo in the background nearly all the time, without a gap, and with the right checksum;
+  cancelling in the notification; flight mode (network error at once); resuming after both, again with the right checksum over the
+  whole file; `https://192.168.178.1/` refused.
+- The demo was frozen after the download while it calculated the checksum. Hence its foreground service now lasts until the end of
+  the check (demo 0.1.2).
+
+**Not tried on the device:** revoking a permission (2) and cancelling in Fetchling (4), both covered by unit tests, and killing the
+demo during a download (7).
 
 The unit tests run on the JVM with a simulated Android. They cover the rules, the HTTP side, the course of a request and the
 windows, but not the points below, for which two real processes are needed. They are tested with release builds; the diagnostic logs

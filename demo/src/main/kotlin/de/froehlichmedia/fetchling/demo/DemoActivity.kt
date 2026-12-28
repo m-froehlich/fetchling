@@ -124,11 +124,14 @@ class DemoActivity : Activity(), BridgeClient.Listener
     override fun onFinished(status: Int)
     {
         client = null
-        KeepAliveService.stop(this)
-        Heartbeat.stop()
+        if (status != IDownloadBridge.STATUS_OK)
+        {
+            endWork()
+        }
         DiagnosticLog.record("finished with status $status, ${PartialFile(file).size} bytes there")
         if (isDestroyed)
         {
+            endWork()
             return
         }
         val partial = PartialFile(file)
@@ -142,6 +145,13 @@ class DemoActivity : Activity(), BridgeClient.Listener
             }
             else -> showIdle(getString(message(status)))
         }
+    }
+    
+    /** Not before the checksum is known: otherwise Android freezes the app in the middle of checking. */
+    private fun endWork()
+    {
+        KeepAliveService.stop(this)
+        Heartbeat.stop()
     }
     
     /** The step no client may leave out: the bridge is not trusted, only the checksum built into the app is. */
@@ -160,6 +170,7 @@ class DemoActivity : Activity(), BridgeClient.Listener
                 else -> R.string.checksum_wrong
             }
             DiagnosticLog.record("checksum $checksum: ${getString(verdict)}")
+            endWork()
             runOnUiThread { showIdle(getString(R.string.complete, size, checksum, getString(verdict))) }
         }.start()
     }

@@ -8,6 +8,9 @@
     <string name="confirm_file">Fail</string>
     <string name="confirm_to">Rakendusele</string>
     <string name="confirm_no_name">(nimeta)</string>
+    <string name="confirm_extra">Aadress sisaldab lisaandmeid.</string>
+    <string name="confirm_address_show">Näita kogu aadressi</string>
+    <string name="confirm_address_hide">Peida aadress</string>
     <string name="confirm_once">Luba üks kord</string>
     <string name="confirm_always">Luba sellele rakendusele alati</string>
     <string name="confirm_decline">Keeldu</string>

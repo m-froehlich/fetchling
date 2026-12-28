@@ -8,6 +8,9 @@
     <string name="confirm_file">Fișier</string>
     <string name="confirm_to">Către aplicația</string>
     <string name="confirm_no_name">(fără nume)</string>
+    <string name="confirm_extra">Adresa conține informații suplimentare.</string>
+    <string name="confirm_address_show">Afișează adresa completă</string>
+    <string name="confirm_address_hide">Ascunde adresa</string>
     <string name="confirm_once">Permite o dată</string>
     <string name="confirm_always">Permite întotdeauna acestei aplicații</string>
     <string name="confirm_decline">Refuză</string>

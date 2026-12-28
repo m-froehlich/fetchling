@@ -8,6 +8,9 @@
     <string name="confirm_file">Fail</string>
     <string name="confirm_to">Kepada aplikasi</string>
     <string name="confirm_no_name">(tanpa nama)</string>
+    <string name="confirm_extra">Alamat ini mengandungi maklumat tambahan.</string>
+    <string name="confirm_address_show">Tunjukkan alamat penuh</string>
+    <string name="confirm_address_hide">Sembunyikan alamat</string>
     <string name="confirm_once">Benarkan sekali</string>
     <string name="confirm_always">Sentiasa benarkan aplikasi ini</string>
     <string name="confirm_decline">Tolak</string>

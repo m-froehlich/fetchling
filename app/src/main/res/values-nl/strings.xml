@@ -8,6 +8,9 @@
     <string name="confirm_file">Bestand</string>
     <string name="confirm_to">Naar de app</string>
     <string name="confirm_no_name">(zonder naam)</string>
+    <string name="confirm_extra">Het adres bevat aanvullende gegevens.</string>
+    <string name="confirm_address_show">Volledig adres tonen</string>
+    <string name="confirm_address_hide">Adres verbergen</string>
     <string name="confirm_once">Eén keer toestaan</string>
     <string name="confirm_always">Deze app altijd toestaan</string>
     <string name="confirm_decline">Weigeren</string>

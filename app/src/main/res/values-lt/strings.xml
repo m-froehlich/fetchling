@@ -8,6 +8,9 @@
     <string name="confirm_file">Failas</string>
     <string name="confirm_to">Programai</string>
     <string name="confirm_no_name">(be pavadinimo)</string>
+    <string name="confirm_extra">Adrese yra papildomų duomenų.</string>
+    <string name="confirm_address_show">Rodyti visą adresą</string>
+    <string name="confirm_address_hide">Slėpti adresą</string>
     <string name="confirm_once">Leisti vieną kartą</string>
     <string name="confirm_always">Visada leisti šiai programai</string>
     <string name="confirm_decline">Atmesti</string>

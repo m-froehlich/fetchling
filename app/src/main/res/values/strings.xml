@@ -10,6 +10,9 @@
     <string name="confirm_file">File</string>
     <string name="confirm_to">To the app</string>
     <string name="confirm_no_name">(no name)</string>
+    <string name="confirm_extra">The address contains additional information.</string>
+    <string name="confirm_address_show">Show the whole address</string>
+    <string name="confirm_address_hide">Hide the address</string>
     <string name="confirm_once">Allow once</string>
     <string name="confirm_always">Always allow this app</string>
     <string name="confirm_decline">Decline</string>

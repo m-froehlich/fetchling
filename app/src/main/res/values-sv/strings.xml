@@ -8,6 +8,9 @@
     <string name="confirm_file">Fil</string>
     <string name="confirm_to">Till appen</string>
     <string name="confirm_no_name">(utan namn)</string>
+    <string name="confirm_extra">Adressen innehåller ytterligare uppgifter.</string>
+    <string name="confirm_address_show">Visa hela adressen</string>
+    <string name="confirm_address_hide">Dölj adressen</string>
     <string name="confirm_once">Tillåt en gång</string>
     <string name="confirm_always">Tillåt alltid den här appen</string>
     <string name="confirm_decline">Neka</string>

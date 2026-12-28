@@ -8,6 +8,9 @@
     <string name="confirm_file">Datoteka</string>
     <string name="confirm_to">Za aplikaciju</string>
     <string name="confirm_no_name">(bez naziva)</string>
+    <string name="confirm_extra">Adresa sadrži dodatne podatke.</string>
+    <string name="confirm_address_show">Prikaži cijelu adresu</string>
+    <string name="confirm_address_hide">Sakrij adresu</string>
     <string name="confirm_once">Dopusti jednom</string>
     <string name="confirm_always">Uvijek dopusti ovoj aplikaciji</string>
     <string name="confirm_decline">Odbij</string>

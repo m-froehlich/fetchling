@@ -8,6 +8,9 @@
     <string name="confirm_file">Fájl</string>
     <string name="confirm_to">Címzett alkalmazás</string>
     <string name="confirm_no_name">(név nélkül)</string>
+    <string name="confirm_extra">A cím további adatokat tartalmaz.</string>
+    <string name="confirm_address_show">Teljes cím megjelenítése</string>
+    <string name="confirm_address_hide">Cím elrejtése</string>
     <string name="confirm_once">Engedélyezés egyszer</string>
     <string name="confirm_always">Mindig engedélyezem ennek az alkalmazásnak</string>
     <string name="confirm_decline">Elutasítás</string>

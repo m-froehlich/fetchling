@@ -67,6 +67,8 @@ credentials.
 - The confirmation is shown by the bridge, never by the client. It MUST show the name of the client, the host of the address
   and the file name taken from the address. Host names with non-ASCII characters MUST be shown in their ASCII form
   (Punycode), a port other than 443 MUST be shown as well.
+- The confirmation SHOULD point out a query string and let the user see the whole address as it will be sent, because a client can
+  hide data in any part of it.
 - The user can decline, allow the request once, or allow all future downloads of this client. The bridge MUST list the
   permanent permissions and let the user revoke each of them. A permanent permission MUST be bound to the package name and
   the signing certificate of the client.

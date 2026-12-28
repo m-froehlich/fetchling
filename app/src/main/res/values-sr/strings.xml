@@ -8,6 +8,9 @@
     <string name="confirm_file">Датотека</string>
     <string name="confirm_to">За апликацију</string>
     <string name="confirm_no_name">(без назива)</string>
+    <string name="confirm_extra">Адреса садржи додатне податке.</string>
+    <string name="confirm_address_show">Прикажи целу адресу</string>
+    <string name="confirm_address_hide">Сакриј адресу</string>
     <string name="confirm_once">Дозволи једном</string>
     <string name="confirm_always">Увек дозволи овој апликацији</string>
     <string name="confirm_decline">Одбиј</string>

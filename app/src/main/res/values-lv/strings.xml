@@ -8,6 +8,9 @@
     <string name="confirm_file">Fails</string>
     <string name="confirm_to">Lietotnei</string>
     <string name="confirm_no_name">(bez nosaukuma)</string>
+    <string name="confirm_extra">Adrese satur papildu datus.</string>
+    <string name="confirm_address_show">Rādīt visu adresi</string>
+    <string name="confirm_address_hide">Paslēpt adresi</string>
     <string name="confirm_once">Atļaut vienreiz</string>
     <string name="confirm_always">Vienmēr atļaut šai lietotnei</string>
     <string name="confirm_decline">Noraidīt</string>

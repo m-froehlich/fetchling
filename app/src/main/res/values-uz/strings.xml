@@ -8,6 +8,9 @@
     <string name="confirm_file">Fayl</string>
     <string name="confirm_to">Qaysi ilovaga</string>
     <string name="confirm_no_name">(nomsiz)</string>
+    <string name="confirm_extra">Manzilda qo‘shimcha ma’lumotlar bor.</string>
+    <string name="confirm_address_show">To‘liq manzilni ko‘rsatish</string>
+    <string name="confirm_address_hide">Manzilni yashirish</string>
     <string name="confirm_once">Bir marta ruxsat berish</string>
     <string name="confirm_always">Bu ilovaga doim ruxsat berish</string>
     <string name="confirm_decline">Rad etish</string>

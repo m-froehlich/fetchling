@@ -187,6 +187,41 @@ class BridgeServiceTest
     }
     
     @Test
+    fun remembersTheReceivedSizeIfTheServerNamesNone()
+    {
+        test.install(10001, "a.client", "Client")
+        settings.allow(client(10001))
+        test.server.enqueue(MockResponse().setBody("contents").removeHeader("Content-Length"))
+        val whole = TestCallback()
+        test.fetch(10001, whole)
+        assertEquals(IDownloadBridge.STATUS_OK, whole.await())
+        assertEquals(-1L, whole.totalSize)
+        test.server.enqueue(MockResponse().setResponseCode(206).addHeader("Content-Range", "bytes 3-7/*").setBody("tents").removeHeader("Content-Length"))
+        val resumed = TestCallback()
+        test.fetch(10001, resumed, offset = 3)
+        assertEquals(IDownloadBridge.STATUS_OK, resumed.await())
+        assertEquals(listOf(8L, 8L), History(test.context).entries().map { it.size })
+    }
+    
+    @Test
+    fun forgetsAPermissionOnceTheAppComesWithAnotherCertificate()
+    {
+        test.install(10001, "a.client", "A", "aa")
+        test.install(10002, "b.client", "B", "aa")
+        settings.allow(client(10001))
+        settings.allow(client(10002))
+        test.server.enqueue(MockResponse().setBody("a"))
+        val same = TestCallback()
+        test.fetch(10002, same)
+        same.await()
+        test.install(10001, "a.client", "A", "bb")
+        val changed = TestCallback()
+        test.fetch(10001, changed)
+        assertNotNull(changed.confirmation)
+        assertEquals(listOf("b.client"), settings.allowed().map { it.packageName })
+    }
+    
+    @Test
     fun keepsOnlyTheNewestEntries()
     {
         val history = History(test.context)

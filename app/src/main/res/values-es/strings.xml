@@ -8,6 +8,9 @@
     <string name="confirm_file">Archivo</string>
     <string name="confirm_to">Para la aplicación</string>
     <string name="confirm_no_name">(sin nombre)</string>
+    <string name="confirm_extra">La dirección contiene información adicional.</string>
+    <string name="confirm_address_show">Mostrar la dirección completa</string>
+    <string name="confirm_address_hide">Ocultar la dirección</string>
     <string name="confirm_once">Permitir una vez</string>
     <string name="confirm_always">Permitir siempre a esta aplicación</string>
     <string name="confirm_decline">Rechazar</string>

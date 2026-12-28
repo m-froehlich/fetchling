@@ -172,14 +172,15 @@ class MainActivity : Activity()
         val time = DateUtils.getRelativeDateTimeString(this, entry.time, DateUtils.DAY_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0)
         val result = when (entry.status)
         {
-            IDownloadBridge.STATUS_OK -> Formatter.formatShortFileSize(this, entry.size)
+            // Version 1.0.0 stored -1 if the server had not named the size.
+            IDownloadBridge.STATUS_OK -> if (entry.size < 0) "" else Formatter.formatShortFileSize(this, entry.size)
             IDownloadBridge.STATUS_DECLINED -> getString(R.string.result_declined)
             IDownloadBridge.STATUS_CANCELLED -> getString(R.string.result_cancelled)
             IDownloadBridge.STATUS_BLOCKED -> getString(R.string.result_blocked)
             IDownloadBridge.STATUS_NETWORK_ERROR -> getString(R.string.result_network)
             else -> getString(R.string.result_failed)
         }
-        return getString(R.string.main_history_entry, entry.app, entry.host, time, result)
+        return getString(R.string.main_history_entry, entry.app, entry.host, time, result).removeSuffix(", ")
     }
     
     private companion object

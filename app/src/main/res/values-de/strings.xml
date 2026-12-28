@@ -9,6 +9,9 @@
     <string name="confirm_file">Datei</string>
     <string name="confirm_to">An die App</string>
     <string name="confirm_no_name">(ohne Namen)</string>
+    <string name="confirm_extra">Die Adresse enthält zusätzliche Angaben.</string>
+    <string name="confirm_address_show">Ganze Adresse anzeigen</string>
+    <string name="confirm_address_hide">Adresse ausblenden</string>
     <string name="confirm_once">Einmal erlauben</string>
     <string name="confirm_always">Dieser App immer erlauben</string>
     <string name="confirm_decline">Ablehnen</string>

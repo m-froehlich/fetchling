@@ -8,6 +8,9 @@
     <string name="confirm_file">Fayl</string>
     <string name="confirm_to">Hədəf tətbiq</string>
     <string name="confirm_no_name">(adsız)</string>
+    <string name="confirm_extra">Ünvanda əlavə məlumatlar var.</string>
+    <string name="confirm_address_show">Bütün ünvanı göstər</string>
+    <string name="confirm_address_hide">Ünvanı gizlət</string>
     <string name="confirm_once">Bir dəfə icazə ver</string>
     <string name="confirm_always">Bu tətbiqə həmişə icazə ver</string>
     <string name="confirm_decline">Rədd et</string>

@@ -1,6 +1,7 @@
 # Fetchling — plan: findings of the F-Droid test (1.0.1)
 
-**Status: PLAN (2026-12-28) — discussed, no code yet.**
+**Status: IN PROGRESS (2026-12-28) — all three points are implemented and tested on the JVM, the version is raised to 1.0.1. Open: a look
+at the confirmation on the user's phone, then the tag as soon as 1.0.0 is listed at F-Droid.**
 
 Origin: the test report by fearmikey in the merge request at F-Droid
 (https://gitlab.com/fdroid/fdroiddata/-/merge_requests/64700, 2026-12-28). Nothing had to be fixed for the inclusion; the three

@@ -8,6 +8,9 @@
     <string name="confirm_file">Faili</string>
     <string name="confirm_to">Kwa programu</string>
     <string name="confirm_no_name">(bila jina)</string>
+    <string name="confirm_extra">Anwani ina maelezo ya ziada.</string>
+    <string name="confirm_address_show">Onyesha anwani nzima</string>
+    <string name="confirm_address_hide">Ficha anwani</string>
     <string name="confirm_once">Ruhusu mara moja</string>
     <string name="confirm_always">Ruhusu programu hii kila wakati</string>
     <string name="confirm_decline">Kataa</string>

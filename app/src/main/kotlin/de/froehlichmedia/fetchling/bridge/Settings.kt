@@ -34,6 +34,18 @@ class Settings(context: Context)
         editor.apply()
     }
     
+    /**
+     * Deletes permissions of apps that have been installed again with another certificate. They do not apply any more, but would still
+     * be listed.
+     *
+     * @param client the calling client with its present certificates
+     */
+    fun forgetOutdated(client: Client)
+    {
+        client.apps.filter { app -> read(app.packageName)?.let { it.certificate != app.certificate } == true }
+            .forEach { revoke(it.packageName) }
+    }
+    
     fun revoke(packageName: String) = permissions.edit().remove(packageName).apply()
     
     /** @return the permanently allowed apps by name, also those that are no longer installed */

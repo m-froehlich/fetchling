@@ -8,6 +8,9 @@
     <string name="confirm_file">Soubor</string>
     <string name="confirm_to">Do aplikace</string>
     <string name="confirm_no_name">(bez názvu)</string>
+    <string name="confirm_extra">Adresa obsahuje další údaje.</string>
+    <string name="confirm_address_show">Zobrazit celou adresu</string>
+    <string name="confirm_address_hide">Skrýt adresu</string>
     <string name="confirm_once">Povolit jednou</string>
     <string name="confirm_always">Této aplikaci povolit vždy</string>
     <string name="confirm_decline">Odmítnout</string>

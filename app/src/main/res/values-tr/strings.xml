@@ -8,6 +8,9 @@
     <string name="confirm_file">Dosya</string>
     <string name="confirm_to">Hedef uygulama</string>
     <string name="confirm_no_name">(adsız)</string>
+    <string name="confirm_extra">Adres ek bilgiler içeriyor.</string>
+    <string name="confirm_address_show">Adresin tamamını göster</string>
+    <string name="confirm_address_hide">Adresi gizle</string>
     <string name="confirm_once">Bir kez izin ver</string>
     <string name="confirm_always">Bu uygulamaya her zaman izin ver</string>
     <string name="confirm_decline">Reddet</string>

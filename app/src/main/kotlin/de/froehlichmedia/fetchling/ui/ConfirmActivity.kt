@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.ImageView
@@ -17,6 +18,7 @@ import de.froehlichmedia.fetchling.bridge.BridgeRequest
 import de.froehlichmedia.fetchling.bridge.DisplayText
 import de.froehlichmedia.fetchling.bridge.Requests
 import de.froehlichmedia.fetchling.bridge.Settings
+import okhttp3.HttpUrl
 
 /**
  * Asks the user whether a client may download a file. Leaving the window without an answer means no.
@@ -47,6 +49,7 @@ class ConfirmActivity : Activity()
         text(R.id.confirm_package, client.apps.joinToString("\n") { it.packageName })
         text(R.id.confirm_file, DisplayText.fileName(request.url).ifEmpty { getString(R.string.confirm_no_name) })
         text(R.id.confirm_host, DisplayText.host(request.url))
+        prepareAddress(request.url)
         
         findViewById<Button>(R.id.confirm_once).setOnClickListener { answer { request.allow() } }
         findViewById<Button>(R.id.confirm_always).setOnClickListener {
@@ -57,6 +60,23 @@ class ConfirmActivity : Activity()
         }
         findViewById<Button>(R.id.confirm_decline).setOnClickListener { answer { request.decline() } }
         Requests.addListener(onChange)
+    }
+    
+    /**
+     * An app can hide data in an address, not only behind a "?" but in any part of it. So there is a hint, and the whole address can be
+     * unfolded, exactly as it will be sent.
+     */
+    private fun prepareAddress(url: HttpUrl)
+    {
+        findViewById<View>(R.id.confirm_extra).visibility = if (url.query == null) View.GONE else View.VISIBLE
+        text(R.id.confirm_address, url.toString())
+        val address = findViewById<View>(R.id.confirm_address)
+        val toggle = findViewById<Button>(R.id.confirm_address_toggle)
+        toggle.setOnClickListener {
+            val show = address.visibility != View.VISIBLE
+            address.visibility = if (show) View.VISIBLE else View.GONE
+            toggle.setText(if (show) R.string.confirm_address_hide else R.string.confirm_address_show)
+        }
     }
     
     private fun text(id: Int, value: String)

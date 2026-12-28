@@ -8,6 +8,9 @@
     <string name="confirm_file">File</string>
     <string name="confirm_to">Para sa app</string>
     <string name="confirm_no_name">(walang pangalan)</string>
+    <string name="confirm_extra">May karagdagang impormasyon ang address.</string>
+    <string name="confirm_address_show">Ipakita ang buong address</string>
+    <string name="confirm_address_hide">Itago ang address</string>
     <string name="confirm_once">Payagan nang isang beses</string>
     <string name="confirm_always">Palaging payagan ang app na ito</string>
     <string name="confirm_decline">Tanggihan</string>

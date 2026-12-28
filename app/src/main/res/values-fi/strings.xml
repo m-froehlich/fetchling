@@ -8,6 +8,9 @@
     <string name="confirm_file">Tiedosto</string>
     <string name="confirm_to">Sovellukselle</string>
     <string name="confirm_no_name">(ei nimeä)</string>
+    <string name="confirm_extra">Osoite sisältää lisätietoja.</string>
+    <string name="confirm_address_show">Näytä koko osoite</string>
+    <string name="confirm_address_hide">Piilota osoite</string>
     <string name="confirm_once">Salli kerran</string>
     <string name="confirm_always">Salli aina tälle sovellukselle</string>
     <string name="confirm_decline">Hylkää</string>

@@ -8,6 +8,9 @@
     <string name="confirm_file">File</string>
     <string name="confirm_to">Ke aplikasi</string>
     <string name="confirm_no_name">(tanpa nama)</string>
+    <string name="confirm_extra">Alamat ini berisi informasi tambahan.</string>
+    <string name="confirm_address_show">Tampilkan alamat lengkap</string>
+    <string name="confirm_address_hide">Sembunyikan alamat</string>
     <string name="confirm_once">Izinkan sekali</string>
     <string name="confirm_always">Selalu izinkan aplikasi ini</string>
     <string name="confirm_decline">Tolak</string>

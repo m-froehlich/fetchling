@@ -8,6 +8,9 @@
     <string name="confirm_file">Файл</string>
     <string name="confirm_to">Для застосунку</string>
     <string name="confirm_no_name">(без назви)</string>
+    <string name="confirm_extra">Адреса містить додаткові дані.</string>
+    <string name="confirm_address_show">Показати всю адресу</string>
+    <string name="confirm_address_hide">Сховати адресу</string>
     <string name="confirm_once">Дозволити один раз</string>
     <string name="confirm_always">Завжди дозволяти цьому застосунку</string>
     <string name="confirm_decline">Відхилити</string>

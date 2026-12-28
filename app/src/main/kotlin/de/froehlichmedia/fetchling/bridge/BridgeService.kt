@@ -80,6 +80,7 @@ class BridgeService : Service()
             callback.onFinished(if (address == null) check.status else IDownloadBridge.STATUS_INTERNAL_ERROR, 0)
             return NO_DOWNLOAD
         }
+        settings.forgetOutdated(client)
         lateinit var request: BridgeRequest
         val downloader = Downloader(httpClient, strict) { request.log(it) }
         request = BridgeRequest(client, address, offset, callback, downloader, ::remember)
@@ -108,7 +109,9 @@ class BridgeService : Service()
         {
             val file = DisplayText.fileName(request.url)
             val host = DisplayText.host(request.url)
-            history.add(History.Entry(System.currentTimeMillis(), request.client.label, file, host, status, request.totalSize))
+            // Not every server names the size, but a complete file has the size that was received.
+            val size = if (status == IDownloadBridge.STATUS_OK) request.received else request.totalSize
+            history.add(History.Entry(System.currentTimeMillis(), request.client.label, file, host, status, size))
         }
     }
     

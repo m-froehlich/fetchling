@@ -8,6 +8,9 @@
     <string name="confirm_file">Αρχείο</string>
     <string name="confirm_to">Προς την εφαρμογή</string>
     <string name="confirm_no_name">(χωρίς όνομα)</string>
+    <string name="confirm_extra">Η διεύθυνση περιέχει πρόσθετα στοιχεία.</string>
+    <string name="confirm_address_show">Εμφάνιση ολόκληρης της διεύθυνσης</string>
+    <string name="confirm_address_hide">Απόκρυψη της διεύθυνσης</string>
     <string name="confirm_once">Να επιτραπεί μία φορά</string>
     <string name="confirm_always">Να επιτρέπεται πάντα σε αυτή την εφαρμογή</string>
     <string name="confirm_decline">Απόρριψη</string>

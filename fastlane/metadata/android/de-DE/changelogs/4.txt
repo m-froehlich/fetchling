@@ -1,0 +1,3 @@
+Die Rückfrage weist auf zusätzliche Angaben in der Adresse hin und kann die ganze Adresse zeigen.
+Der Verlauf zeigt die Größe auch dann, wenn der Server sie nicht nennt.
+Eine Erlaubnis verschwindet aus der Liste, wenn die App mit anderer Signatur neu installiert wurde.

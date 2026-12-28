@@ -39,9 +39,9 @@ class WindowsTest
     @Before
     fun install() = test.install(10001, "a.client", "Client")
     
-    private fun ask(): ActivityController<ConfirmActivity>
+    private fun ask(path: String = "/file.zip"): ActivityController<ConfirmActivity>
     {
-        test.fetch(10001, callback)
+        test.fetch(10001, callback, path)
         val intent = ConfirmActivity.intent(test.context, test.waiting().id)
         return Robolectric.buildActivity(ConfirmActivity::class.java, intent).setup()
     }
@@ -58,6 +58,41 @@ class WindowsTest
         assertEquals("a.client", window.text(R.id.confirm_package))
         assertEquals("file.zip", window.text(R.id.confirm_file))
         assertEquals("localhost:${test.server.port}", window.text(R.id.confirm_host))
+    }
+    
+    @Test
+    fun pointsOutAdditionalInformationInTheAddress()
+    {
+        assertEquals(View.GONE, ask().get().findViewById<View>(R.id.confirm_extra).visibility)
+        test.waiting().cancel()
+        assertEquals(View.VISIBLE, ask("/file.zip?secret=words").get().findViewById<View>(R.id.confirm_extra).visibility)
+    }
+    
+    @Test
+    fun unfoldsTheWholeAddressAsItIsSent()
+    {
+        val long = "/log/" + "word/".repeat(380) + "\u202efile.zip?secret=w\u00f6rter"
+        val window = ask(long)
+        val address = window.get().findViewById<View>(R.id.confirm_address)
+        assertEquals(View.GONE, address.visibility)
+        window.press(R.id.confirm_address_toggle)
+        assertEquals(View.VISIBLE, address.visibility)
+        val text = window.text(R.id.confirm_address)
+        assertEquals(test.waiting().url.toString(), text)
+        assertTrue(text.endsWith("/%E2%80%AEfile.zip?secret=w%C3%B6rter"))
+        assertTrue(text.all { it in '!'..'~' })
+        window.press(R.id.confirm_address_toggle)
+        assertEquals(View.GONE, address.visibility)
+    }
+    
+    @Test
+    fun leavesOutTheUnknownSizeOfOldEntries()
+    {
+        History(test.context).add(History.Entry(0, "Client", "file", "host.example", IDownloadBridge.STATUS_OK, -1))
+        val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val text = main.findViewById<LinearLayout>(R.id.main_history).getChildAt(0).findViewById<TextView>(R.id.row_subtitle).text
+        assertFalse("-1" in text)
+        assertFalse(text.trim().endsWith(","))
     }
     
     @Test

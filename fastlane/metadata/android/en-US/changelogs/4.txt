@@ -1,0 +1,3 @@
+The question points out additional information in the address and can show the whole address.
+The history shows the size even if the server does not name it.
+A permission disappears from the list when the app has been reinstalled with another signature.

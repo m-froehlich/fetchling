@@ -2,7 +2,7 @@
 
 A small Android app that downloads files on behalf of apps that have no internet permission.
 
-**Status:** version 1.0.0. The APK is in the [releases](https://github.com/m-froehlich/fetchling/releases).
+**Status:** released. The APK is in the [releases](https://github.com/m-froehlich/fetchling/releases).
 
 ## The idea
 

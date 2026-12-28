@@ -159,5 +159,5 @@ of both apps show what happened:
   cleared and switched off.
 - No UI library: the app stays small and easy to review.
 
-**Open on the device (1.0.0):** the look of all windows in light and dark mode, revoking a permission, cancelling in Fetchling.
-Afterwards screenshots for the store.
+**On the device (1.0.0):** confirmation, main window, history and per-app language checked with the store screenshots, in English and
+German. Not reported separately: dark mode, revoking a permission, cancelling in Fetchling.

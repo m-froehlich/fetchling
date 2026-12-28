@@ -13,12 +13,35 @@ Reference implementation: the release process of AdaptKey, which F-Droid builds 
 
 ## Every release
 
-1. The checks of `doc/plan/fetchling-app.md`, section "Open: verification on a device", have passed for what changed.
-2. Raise `versionCode` and `versionName` in `app/build.gradle.kts`, add `fastlane/metadata/android/*/changelogs/<versionCode>.txt`.
-   Commit, tag `v<versionName>`, push both.
-3. Build the APK from a fresh clone at the tag, never from the working folder: cached builds differ from F-Droid's.
-   `gradlew :app:assembleRelease --no-build-cache --no-configuration-cache`
-4. Check it with `apksigner verify --print-certs` and publish it as `Fetchling.apk` in a GitHub release of the same tag.
+The user starts it, for example with "please release the present state". Pushing and tagging are part of it then.
+
+1. **Ready?** Tests and lint are green, the change has been tried on a device where it matters, `versionCode` and `versionName` in
+   `app/build.gradle.kts` are raised, and `fastlane/metadata/android/*/changelogs/<versionCode>.txt` exists in English and German.
+2. **Push** `main`, then an **annotated tag** `v<versionName>` with the message "Fetchling <versionName>", and push it.
+3. **Build** from a fresh `git clone` at the tag, with `local.properties`, `keystore.properties` and `release.keystore` copied in and
+   the latter two removed afterwards:
+   `gradlew :app:assembleRelease --no-build-cache --no-configuration-cache`.
+   Never from the working folder and never from a `git worktree`: a stale build cache once put other code into AdaptKey's APK than
+   F-Droid built from the same source.
+4. **Check** with `apksigner verify --print-certs` (certificate `40b70ade…96e5ff64`) and `aapt2 dump badging` (version). The APK must
+   contain no `version-control-info` entry.
+5. **GitHub release** for the tag, with the asset named exactly `Fetchling.apk`, because the metadata points to that address.
+6. **Download the asset again** and compare its SHA-256 with the local build. Only then is the release done.
+
+F-Droid finds the tag by itself, builds it and compares the result with the asset. Its log is at
+`https://monitor.f-droid.org/builds/log/de.froehlichmedia.fetchling/<versionCode>`.
+
+## The merge request at F-Droid (only for the first version)
+
+- **Order:** tag and GitHub release first, the merge request afterwards; its checks download the asset.
+- **No newer tag while it is open**, or its `checkupdates` check fails. If a new version is needed, update the metadata as well.
+- **Upload the file as it is, through the API** (`glab`), never by copy and paste: that turns the line ends into CRLF, and the checks
+  fail.
+- The metadata has to look exactly as `fdroid rewritemeta` would write it: no quotes around versions, blank lines only where they are
+  below. Only the latest version belongs in `Builds`.
+- `subdir: app` makes `output:` unnecessary. Reviewers expect reproducible builds, R8, fastlane texts and screenshots; all of that is
+  in place.
+- Answers to reviewers are the user's own: draft them and ask before posting.
 
 ## Metadata for fdroiddata
 

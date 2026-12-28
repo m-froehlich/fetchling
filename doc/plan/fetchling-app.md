@@ -1,7 +1,7 @@
 # Fetchling — plan: download bridge as an open one-way standard
 
-**Status: IN PROGRESS (2026-12-28) — M0 is done as a draft, M1 is done and verified on a device (§11). Next is M2, the release
-(`doc/recipes/release.md`).**
+**Status: IN PROGRESS (2026-12-28) — M0 and M1 are done. 1.0.0 is released on GitHub, which freezes version 1 of the contract. The
+inclusion in F-Droid is requested (https://gitlab.com/fdroid/fdroiddata/-/merge_requests/64700); M2 ends with it.**
 
 Origin: grew out of the AdaptKey plan `one-way-download-bridge.md` (user discussions on 2026-12-22 and 2026-12-27, topic D-679
 there). Everything about the bridge and the interface is in this repository; the AdaptKey repository only keeps the

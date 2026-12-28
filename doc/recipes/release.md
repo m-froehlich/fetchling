@@ -42,6 +42,13 @@ F-Droid finds the tag by itself, builds it and compares the result with the asse
 - `subdir: app` makes `output:` unnecessary. Reviewers expect reproducible builds, R8, fastlane texts and screenshots; all of that is
   in place.
 - Answers to reviewers are the user's own: draft them and ask before posting.
+- **The six-month rule:** an app has to be developed in public for six months, unless its author maintains another app on F-Droid. The
+  request names AdaptKey for that.
+- **GitLab's API could not create the branch** ("Deadline Exceeded"), because the fork was months behind. What worked: clone F-Droid's
+  `fdroiddata` with `--shallow-since` a date before the state of the fork, commit the one file on top, and push only that branch to the
+  fork.
+
+The request for 1.0.0 is https://gitlab.com/fdroid/fdroiddata/-/merge_requests/64700, opened on 2026-12-28.
 
 ## Metadata for fdroiddata
 
@@ -60,9 +67,9 @@ Repo: https://github.com/m-froehlich/fetchling.git
 Binaries: https://github.com/m-froehlich/fetchling/releases/download/v%v/Fetchling.apk
 
 Builds:
-  - versionName: <versionName>
-    versionCode: <versionCode>
-    commit: <full hash of the tagged commit>
+  - versionName: 1.0.0
+    versionCode: 3
+    commit: cde2f15f869c7934f0ff4110b40c3b7df4154990
     subdir: app
     gradle:
       - yes
@@ -71,8 +78,8 @@ AllowedAPKSigningKeys: 40b70adec48713fa6d2f8dd3ef8ce3572b659fd52367e2d47cf8a2bb9
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: <versionName>
-CurrentVersionCode: <versionCode>
+CurrentVersion: 1.0.0
+CurrentVersionCode: 3
 ```
 
 For the reviewers: Fetchling does nothing visible without a client. The demo app in the same repository is one

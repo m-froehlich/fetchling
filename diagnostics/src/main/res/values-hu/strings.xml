@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnosztikai napló</string>
+    <string name="diagnostics_share">Megosztás</string>
+    <string name="diagnostics_copy">Másolás</string>
+    <string name="diagnostics_clear">Törlés</string>
+</resources>

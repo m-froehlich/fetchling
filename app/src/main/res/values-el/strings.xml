@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Ακύρωση</string>
+    <string name="revoke">Ανάκληση</string>
+    <string name="options">Επιλογές</string>
+    <string name="confirm_title">Να επιτραπεί η λήψη;</string>
+    <string name="confirm_from">Από</string>
+    <string name="confirm_file">Αρχείο</string>
+    <string name="confirm_to">Προς την εφαρμογή</string>
+    <string name="confirm_no_name">(χωρίς όνομα)</string>
+    <string name="confirm_once">Να επιτραπεί μία φορά</string>
+    <string name="confirm_always">Να επιτρέπεται πάντα σε αυτή την εφαρμογή</string>
+    <string name="confirm_decline">Απόρριψη</string>
+    <string name="download_for">για %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Λήψεις σε εξέλιξη</string>
+    <string name="notification_several">Λήψεις σε εξέλιξη: %1$d</string>
+    <string name="main_tagline">Φέρνει αρχεία για εφαρμογές χωρίς πρόσβαση στο ίντερνετ</string>
+    <string name="main_intro_title">Πώς λειτουργεί</string>
+    <string name="main_intro">Μια εφαρμογή χωρίς άδεια για ίντερνετ ζητά ένα αρχείο. Εσύ αποφασίζεις και το Fetchling παραδίδει το αρχείο. Δεν χρειάζεται καμία ρύθμιση εδώ: η ερώτηση εμφανίζεται από μόνη της μόλις μια εφαρμογή χρειαστεί ένα αρχείο.</string>
+    <string name="main_downloads">Σε εξέλιξη</string>
+    <string name="main_permissions">Επιτρέπονται πάντα</string>
+    <string name="main_permissions_empty">Καμία εφαρμογή. Κάθε μία πρέπει να ρωτά κάθε φορά.</string>
+    <string name="main_history">Ιστορικό</string>
+    <string name="main_history_empty">Δεν έχει γίνει ακόμη καμία λήψη.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Εμφάνιση όλων (%1$d)</string>
+    <string name="main_history_less">Εμφάνιση λιγότερων</string>
+    <string name="main_promises">Σε τι μπορείς να βασιστείς</string>
+    <string name="main_promises_text">Το Fetchling δεν ανεβάζει τίποτα.\nΔεν κατεβάζει τίποτα χωρίς αίτημα.\nΔεν κρατά αντίγραφα των αρχείων.\nΔεν συνδέεται στο οικιακό σου δίκτυο.</string>
+    <string name="main_source">Προβολή του πηγαίου κώδικα</string>
+    <string name="result_declined">απορρίφθηκε</string>
+    <string name="result_cancelled">ακυρώθηκε</string>
+    <string name="result_blocked">αποκλείστηκε</string>
+    <string name="result_network">η σύνδεση χάθηκε</string>
+    <string name="result_failed">απέτυχε</string>
+    <string name="options_notifications_summary">Οι λήψεις σε εξέλιξη μπορούν να εμφανίζονται ως ειδοποίηση, με την πρόοδο και ένα κουμπί ακύρωσης.</string>
+    <string name="options_notifications">Να επιτρέπονται ειδοποιήσεις</string>
+    <string name="options_strict">Μόνο απλές διευθύνσεις</string>
+    <string name="options_strict_summary">Απορρίπτει διευθύνσεις με παραμέτρους (μετά από «?»), στις οποίες μια εφαρμογή θα μπορούσε να κρύψει δεδομένα. Ορισμένες λήψεις δεν λειτουργούν χωρίς αυτές.</string>
+    <string name="options_history">Διατήρηση ιστορικού</string>
+    <string name="options_history_summary">Τα τελευταία 50 αιτήματα με εφαρμογή, αρχείο, διακομιστή και αποτέλεσμα. Μένει σε αυτή τη συσκευή και διαγράφεται όταν το απενεργοποιήσεις.</string>
+    <string name="options_clear">Εκκαθάριση ιστορικού</string>
+    <string name="options_diagnostics">Καταγραφή διαγνωστικών</string>
+    <string name="options_diagnostics_summary">Για την εύρεση σφαλμάτων. Περιέχει ονόματα εφαρμογών, αρχείων και διακομιστών, μένει σε αυτή τη συσκευή όσο δεν το κοινοποιείς και διαγράφεται όταν το απενεργοποιήσεις.</string>
+    <string name="options_log">Εμφάνιση αρχείου καταγραφής</string>
+</resources>

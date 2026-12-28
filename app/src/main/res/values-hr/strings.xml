@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Odustani</string>
+    <string name="revoke">Opozovi</string>
+    <string name="options">Opcije</string>
+    <string name="confirm_title">Dopustiti preuzimanje?</string>
+    <string name="confirm_from">Odakle</string>
+    <string name="confirm_file">Datoteka</string>
+    <string name="confirm_to">Za aplikaciju</string>
+    <string name="confirm_no_name">(bez naziva)</string>
+    <string name="confirm_once">Dopusti jednom</string>
+    <string name="confirm_always">Uvijek dopusti ovoj aplikaciji</string>
+    <string name="confirm_decline">Odbij</string>
+    <string name="download_for">Aplikacija: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Preuzimanja u tijeku</string>
+    <string name="notification_several">Preuzimanja u tijeku: %1$d</string>
+    <string name="main_tagline">Dohvaća datoteke za aplikacije bez pristupa internetu</string>
+    <string name="main_intro_title">Kako radi</string>
+    <string name="main_intro">Aplikacija bez dopuštenja za internet zatraži datoteku. Vi odlučujete, a Fetchling predaje datoteku. Ovdje nema ničega za podešavanje: pitanje se pojavi samo čim nekoj aplikaciji zatreba datoteka.</string>
+    <string name="main_downloads">U tijeku</string>
+    <string name="main_permissions">Uvijek dopušteno</string>
+    <string name="main_permissions_empty">Nijedna aplikacija. Svaka mora pitati svaki put.</string>
+    <string name="main_history">Povijest</string>
+    <string name="main_history_empty">Još ništa nije preuzeto.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Prikaži sve (%1$d)</string>
+    <string name="main_history_less">Prikaži manje</string>
+    <string name="main_promises">Na što se možete osloniti</string>
+    <string name="main_promises_text">Fetchling ništa ne šalje na internet.\nNišta ne preuzima bez zahtjeva.\nNe zadržava kopije datoteka.\nNe povezuje se s vašom kućnom mrežom.</string>
+    <string name="main_source">Pogledaj izvorni kod</string>
+    <string name="result_declined">odbijeno</string>
+    <string name="result_cancelled">otkazano</string>
+    <string name="result_blocked">blokirano</string>
+    <string name="result_network">veza prekinuta</string>
+    <string name="result_failed">neuspješno</string>
+    <string name="options_notifications_summary">Preuzimanja u tijeku mogu se prikazati kao obavijest s napretkom i gumbom za otkazivanje.</string>
+    <string name="options_notifications">Dopusti obavijesti</string>
+    <string name="options_strict">Samo jednostavne adrese</string>
+    <string name="options_strict_summary">Odbija adrese s parametrima (iza znaka „?“), u koje bi aplikacija mogla sakriti podatke. Neka preuzimanja ne rade bez njih.</string>
+    <string name="options_history">Vodi povijest</string>
+    <string name="options_history_summary">Posljednjih 50 zahtjeva: aplikacija, datoteka, poslužitelj i rezultat. Povijest ostaje na ovom uređaju i briše se kada je isključite.</string>
+    <string name="options_clear">Očisti povijest</string>
+    <string name="options_diagnostics">Snimaj dijagnostički zapisnik</string>
+    <string name="options_diagnostics_summary">Za traženje grešaka. Sadrži nazive aplikacija, datoteka i poslužitelja, ostaje na ovom uređaju dok ga ne podijelite i briše se kada ga isključite.</string>
+    <string name="options_log">Prikaži zapisnik</string>
+</resources>

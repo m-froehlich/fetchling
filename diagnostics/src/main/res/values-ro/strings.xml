@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Jurnal de diagnosticare</string>
+    <string name="diagnostics_share">Distribuie</string>
+    <string name="diagnostics_copy">Copiază</string>
+    <string name="diagnostics_clear">Golește</string>
+</resources>

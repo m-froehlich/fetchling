@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Annuleren</string>
+    <string name="revoke">Intrekken</string>
+    <string name="options">Opties</string>
+    <string name="confirm_title">Download toestaan?</string>
+    <string name="confirm_from">Van</string>
+    <string name="confirm_file">Bestand</string>
+    <string name="confirm_to">Naar de app</string>
+    <string name="confirm_no_name">(zonder naam)</string>
+    <string name="confirm_once">Eén keer toestaan</string>
+    <string name="confirm_always">Deze app altijd toestaan</string>
+    <string name="confirm_decline">Weigeren</string>
+    <string name="download_for">voor %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Lopende downloads</string>
+    <string name="notification_several">Lopende downloads: %1$d</string>
+    <string name="main_tagline">Haalt bestanden op voor apps zonder internettoegang</string>
+    <string name="main_intro_title">Zo werkt het</string>
+    <string name="main_intro">Een app zonder internetmachtiging vraagt om een bestand. Jij beslist, en Fetchling geeft het bestand door. Hier valt niets in te stellen: de vraag verschijnt vanzelf zodra een app een bestand nodig heeft.</string>
+    <string name="main_downloads">Nu bezig</string>
+    <string name="main_permissions">Altijd toegestaan</string>
+    <string name="main_permissions_empty">Geen app. Elke app moet het telkens vragen.</string>
+    <string name="main_history">Geschiedenis</string>
+    <string name="main_history_empty">Er is nog niets gedownload.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Alles tonen (%1$d)</string>
+    <string name="main_history_less">Minder tonen</string>
+    <string name="main_promises">Waar je op kunt rekenen</string>
+    <string name="main_promises_text">Fetchling uploadt niets.\nHet downloadt niets zonder verzoek.\nHet bewaart geen kopie van de bestanden.\nHet maakt geen verbinding met je thuisnetwerk.</string>
+    <string name="main_source">Broncode bekijken</string>
+    <string name="result_declined">geweigerd</string>
+    <string name="result_cancelled">geannuleerd</string>
+    <string name="result_blocked">geblokkeerd</string>
+    <string name="result_network">verbinding verbroken</string>
+    <string name="result_failed">mislukt</string>
+    <string name="options_notifications_summary">Lopende downloads kunnen als melding worden getoond, met de voortgang en een knop om te annuleren.</string>
+    <string name="options_notifications">Meldingen toestaan</string>
+    <string name="options_strict">Alleen eenvoudige adressen</string>
+    <string name="options_strict_summary">Weigert adressen met parameters (na een ‘?’), waarin een app gegevens zou kunnen verbergen. Sommige downloads werken niet zonder.</string>
+    <string name="options_history">Geschiedenis bijhouden</string>
+    <string name="options_history_summary">De laatste 50 verzoeken met app, bestand, host en resultaat. Blijft op dit apparaat en wordt verwijderd als je het uitschakelt.</string>
+    <string name="options_clear">Geschiedenis wissen</string>
+    <string name="options_diagnostics">Diagnostisch logboek bijhouden</string>
+    <string name="options_diagnostics_summary">Voor het opsporen van fouten. Het bevat de namen van apps, bestanden en hosts, blijft op dit apparaat zolang je het niet deelt en wordt verwijderd als je het uitschakelt.</string>
+    <string name="options_log">Logboek tonen</string>
+</resources>

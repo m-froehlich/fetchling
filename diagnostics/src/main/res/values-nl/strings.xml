@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostisch logboek</string>
+    <string name="diagnostics_share">Delen</string>
+    <string name="diagnostics_copy">Kopiëren</string>
+    <string name="diagnostics_clear">Wissen</string>
+</resources>

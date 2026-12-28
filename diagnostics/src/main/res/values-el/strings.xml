@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Διαγνωστικό αρχείο καταγραφής</string>
+    <string name="diagnostics_share">Κοινή χρήση</string>
+    <string name="diagnostics_copy">Αντιγραφή</string>
+    <string name="diagnostics_clear">Εκκαθάριση</string>
+</resources>

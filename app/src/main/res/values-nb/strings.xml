@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Avbryt</string>
+    <string name="revoke">Trekk tilbake</string>
+    <string name="options">Innstillinger</string>
+    <string name="confirm_title">Tillate nedlastingen?</string>
+    <string name="confirm_from">Fra</string>
+    <string name="confirm_file">Fil</string>
+    <string name="confirm_to">Til appen</string>
+    <string name="confirm_no_name">(uten navn)</string>
+    <string name="confirm_once">Tillat én gang</string>
+    <string name="confirm_always">Tillat alltid denne appen</string>
+    <string name="confirm_decline">Avslå</string>
+    <string name="download_for">for %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Pågående nedlastinger</string>
+    <string name="notification_several">Pågående nedlastinger: %1$d</string>
+    <string name="main_tagline">Henter filer for apper uten internettilgang</string>
+    <string name="main_intro_title">Slik fungerer det</string>
+    <string name="main_intro">En app uten internettillatelse ber om en fil. Du bestemmer, og Fetchling gir filen videre. Her er det ingenting å sette opp: Spørsmålet dukker opp av seg selv så snart en app trenger en fil.</string>
+    <string name="main_downloads">Pågår nå</string>
+    <string name="main_permissions">Alltid tillatt</string>
+    <string name="main_permissions_empty">Ingen app. Hver app må spørre hver gang.</string>
+    <string name="main_history">Logg</string>
+    <string name="main_history_empty">Ingenting er lastet ned ennå.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Vis alle (%1$d)</string>
+    <string name="main_history_less">Vis færre</string>
+    <string name="main_promises">Dette kan du stole på</string>
+    <string name="main_promises_text">Fetchling laster ikke opp noe.\nDen laster ikke ned noe uten en forespørsel.\nDen beholder ingen kopi av filene.\nDen kobler seg ikke til hjemmenettverket ditt.</string>
+    <string name="main_source">Se kildekoden</string>
+    <string name="result_declined">avslått</string>
+    <string name="result_cancelled">avbrutt</string>
+    <string name="result_blocked">blokkert</string>
+    <string name="result_network">forbindelsen ble brutt</string>
+    <string name="result_failed">mislyktes</string>
+    <string name="options_notifications_summary">Pågående nedlastinger kan vises som et varsel, med fremdrift og en knapp for å avbryte.</string>
+    <string name="options_notifications">Tillat varsler</string>
+    <string name="options_strict">Bare enkle adresser</string>
+    <string name="options_strict_summary">Avslår adresser med parametere (etter et «?»), der en app kunne skjule data. Noen nedlastinger fungerer ikke uten dem.</string>
+    <string name="options_history">Før logg over nedlastinger</string>
+    <string name="options_history_summary">De siste 50 forespørslene med app, fil, vert og resultat. Den blir på denne enheten og slettes når du slår den av.</string>
+    <string name="options_clear">Tøm loggen</string>
+    <string name="options_diagnostics">Ta opp en diagnostikklogg</string>
+    <string name="options_diagnostics_summary">For feilsøking. Den inneholder navn på apper, filer og verter, blir på denne enheten så lenge du ikke deler den, og slettes når du slår den av.</string>
+    <string name="options_log">Vis diagnostikkloggen</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Отмена</string>
+    <string name="revoke">Отозвать</string>
+    <string name="options">Параметры</string>
+    <string name="confirm_title">Разрешить загрузку?</string>
+    <string name="confirm_from">Откуда</string>
+    <string name="confirm_file">Файл</string>
+    <string name="confirm_to">Для приложения</string>
+    <string name="confirm_no_name">(без имени)</string>
+    <string name="confirm_once">Разрешить один раз</string>
+    <string name="confirm_always">Всегда разрешать этому приложению</string>
+    <string name="confirm_decline">Отклонить</string>
+    <string name="download_for">Приложение: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Текущие загрузки</string>
+    <string name="notification_several">Текущие загрузки: %1$d</string>
+    <string name="main_tagline">Скачивает файлы для приложений без доступа в интернет</string>
+    <string name="main_intro_title">Как это работает</string>
+    <string name="main_intro">Приложение без разрешения на интернет запрашивает файл. Вы решаете, и Fetchling передаёт файл. Здесь ничего не нужно настраивать: вопрос появится сам, как только приложению понадобится файл.</string>
+    <string name="main_downloads">Сейчас загружается</string>
+    <string name="main_permissions">Всегда разрешено</string>
+    <string name="main_permissions_empty">Ни одному приложению. Каждое должно спрашивать каждый раз.</string>
+    <string name="main_history">История</string>
+    <string name="main_history_empty">Пока ничего не скачано.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Показать всё (%1$d)</string>
+    <string name="main_history_less">Показать меньше</string>
+    <string name="main_promises">На что можно положиться</string>
+    <string name="main_promises_text">Fetchling ничего не отправляет.\nОн ничего не скачивает без запроса.\nОн не хранит копии файлов.\nОн не подключается к вашей домашней сети.</string>
+    <string name="main_source">Посмотреть исходный код</string>
+    <string name="result_declined">отклонено</string>
+    <string name="result_cancelled">отменено</string>
+    <string name="result_blocked">заблокировано</string>
+    <string name="result_network">соединение потеряно</string>
+    <string name="result_failed">ошибка</string>
+    <string name="options_notifications_summary">Текущие загрузки можно показывать в уведомлении с ходом загрузки и кнопкой отмены.</string>
+    <string name="options_notifications">Разрешить уведомления</string>
+    <string name="options_strict">Только простые адреса</string>
+    <string name="options_strict_summary">Отклоняет адреса с параметрами (после знака «?»), в которых приложение могло бы спрятать данные. Некоторые загрузки без них не работают.</string>
+    <string name="options_history">Вести историю</string>
+    <string name="options_history_summary">Последние 50 запросов: приложение, файл, сервер и результат. История остаётся на этом устройстве и удаляется при отключении.</string>
+    <string name="options_clear">Очистить историю</string>
+    <string name="options_diagnostics">Записывать журнал диагностики</string>
+    <string name="options_diagnostics_summary">Для поиска ошибок. Содержит названия приложений, файлов и серверов, остаётся на этом устройстве, пока вы им не поделитесь, и удаляется при отключении.</string>
+    <string name="options_log">Показать журнал</string>
+</resources>

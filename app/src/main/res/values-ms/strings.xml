@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Batal</string>
+    <string name="revoke">Tarik balik</string>
+    <string name="options">Pilihan</string>
+    <string name="confirm_title">Benarkan muat turun?</string>
+    <string name="confirm_from">Daripada</string>
+    <string name="confirm_file">Fail</string>
+    <string name="confirm_to">Kepada aplikasi</string>
+    <string name="confirm_no_name">(tanpa nama)</string>
+    <string name="confirm_once">Benarkan sekali</string>
+    <string name="confirm_always">Sentiasa benarkan aplikasi ini</string>
+    <string name="confirm_decline">Tolak</string>
+    <string name="download_for">untuk %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Muat turun yang sedang berjalan</string>
+    <string name="notification_several">Muat turun yang sedang berjalan: %1$d</string>
+    <string name="main_tagline">Mengambil fail untuk aplikasi tanpa akses internet</string>
+    <string name="main_intro_title">Cara ia berfungsi</string>
+    <string name="main_intro">Aplikasi tanpa kebenaran internet meminta satu fail. Anda membuat keputusan, dan Fetchling menyerahkan fail itu. Tiada apa-apa yang perlu ditetapkan di sini: soalan muncul sendiri sebaik sahaja aplikasi memerlukan fail.</string>
+    <string name="main_downloads">Sedang berjalan</string>
+    <string name="main_permissions">Sentiasa dibenarkan</string>
+    <string name="main_permissions_empty">Tiada aplikasi. Setiap satu perlu bertanya setiap kali.</string>
+    <string name="main_history">Sejarah</string>
+    <string name="main_history_empty">Belum ada apa-apa yang dimuat turun.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Tunjukkan semua (%1$d)</string>
+    <string name="main_history_less">Tunjukkan kurang</string>
+    <string name="main_promises">Perkara yang boleh anda harapkan</string>
+    <string name="main_promises_text">Fetchling tidak memuat naik apa-apa.\nIa tidak memuat turun apa-apa tanpa permintaan.\nIa tidak menyimpan salinan fail.\nIa tidak menyambung ke rangkaian rumah anda.</string>
+    <string name="main_source">Lihat kod sumber</string>
+    <string name="result_declined">ditolak</string>
+    <string name="result_cancelled">dibatalkan</string>
+    <string name="result_blocked">disekat</string>
+    <string name="result_network">sambungan terputus</string>
+    <string name="result_failed">gagal</string>
+    <string name="options_notifications_summary">Muat turun yang sedang berjalan boleh ditunjukkan sebagai pemberitahuan, dengan kemajuan dan butang untuk membatalkannya.</string>
+    <string name="options_notifications">Benarkan pemberitahuan</string>
+    <string name="options_strict">Alamat ringkas sahaja</string>
+    <string name="options_strict_summary">Menolak alamat dengan parameter (selepas “?”), tempat aplikasi boleh menyembunyikan data. Sesetengah muat turun tidak berfungsi tanpanya.</string>
+    <string name="options_history">Simpan sejarah</string>
+    <string name="options_history_summary">50 permintaan terakhir: aplikasi, fail, pelayan dan hasil. Ia kekal pada peranti ini dan dipadamkan apabila anda mematikannya.</string>
+    <string name="options_clear">Kosongkan sejarah</string>
+    <string name="options_diagnostics">Rakam log diagnostik</string>
+    <string name="options_diagnostics_summary">Untuk mencari ralat. Ia mengandungi nama aplikasi, fail dan pelayan, kekal pada peranti ini selagi anda tidak mengongsinya, dan dipadamkan apabila anda mematikannya.</string>
+    <string name="options_log">Tunjukkan log</string>
+</resources>

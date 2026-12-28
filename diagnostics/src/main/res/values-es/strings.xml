@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Registro de diagnóstico</string>
+    <string name="diagnostics_share">Compartir</string>
+    <string name="diagnostics_copy">Copiar</string>
+    <string name="diagnostics_clear">Borrar</string>
+</resources>

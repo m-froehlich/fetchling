@@ -28,6 +28,12 @@ malicious bridge cannot slip you a manipulated file.
 The app in [demo/](demo) shows a complete client without internet permission. Its `BridgeClient` and `PartialFile` are written to be
 copied into other apps.
 
+## Languages
+
+Fetchling speaks the same 32 languages as [AdaptKey](https://github.com/m-froehlich/adaptkey). Apart from English and German, the
+texts have been translated by an AI and not yet been checked by native speakers. Corrections are welcome, as an issue or a pull
+request; the texts are in `app/src/main/res/values-*/strings.xml`.
+
 ## Building
 
 ```

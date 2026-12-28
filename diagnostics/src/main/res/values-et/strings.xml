@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostikalogi</string>
+    <string name="diagnostics_share">Jaga</string>
+    <string name="diagnostics_copy">Kopeeri</string>
+    <string name="diagnostics_clear">Tühjenda</string>
+</resources>

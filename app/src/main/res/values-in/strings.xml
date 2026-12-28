@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Batal</string>
+    <string name="revoke">Cabut izin</string>
+    <string name="options">Opsi</string>
+    <string name="confirm_title">Izinkan unduhan?</string>
+    <string name="confirm_from">Dari</string>
+    <string name="confirm_file">File</string>
+    <string name="confirm_to">Ke aplikasi</string>
+    <string name="confirm_no_name">(tanpa nama)</string>
+    <string name="confirm_once">Izinkan sekali</string>
+    <string name="confirm_always">Selalu izinkan aplikasi ini</string>
+    <string name="confirm_decline">Tolak</string>
+    <string name="download_for">untuk %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Unduhan yang berjalan</string>
+    <string name="notification_several">Unduhan yang berjalan: %1$d</string>
+    <string name="main_tagline">Mengambil file untuk aplikasi tanpa akses internet</string>
+    <string name="main_intro_title">Cara kerjanya</string>
+    <string name="main_intro">Aplikasi tanpa izin internet meminta sebuah file. Anda yang memutuskan, dan Fetchling menyerahkan filenya. Tidak ada yang perlu diatur di sini: pertanyaan muncul sendiri begitu suatu aplikasi membutuhkan file.</string>
+    <string name="main_downloads">Sedang berjalan</string>
+    <string name="main_permissions">Selalu diizinkan</string>
+    <string name="main_permissions_empty">Tidak ada aplikasi. Setiap aplikasi harus bertanya setiap kali.</string>
+    <string name="main_history">Riwayat</string>
+    <string name="main_history_empty">Belum ada yang diunduh.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Tampilkan semua (%1$d)</string>
+    <string name="main_history_less">Tampilkan lebih sedikit</string>
+    <string name="main_promises">Yang bisa Anda andalkan</string>
+    <string name="main_promises_text">Fetchling tidak mengunggah apa pun.\nTidak mengunduh apa pun tanpa permintaan.\nTidak menyimpan salinan file.\nTidak terhubung ke jaringan rumah Anda.</string>
+    <string name="main_source">Lihat kode sumber</string>
+    <string name="result_declined">ditolak</string>
+    <string name="result_cancelled">dibatalkan</string>
+    <string name="result_blocked">diblokir</string>
+    <string name="result_network">koneksi terputus</string>
+    <string name="result_failed">gagal</string>
+    <string name="options_notifications_summary">Unduhan yang berjalan dapat ditampilkan sebagai notifikasi, lengkap dengan kemajuan dan tombol pembatalan.</string>
+    <string name="options_notifications">Izinkan notifikasi</string>
+    <string name="options_strict">Hanya alamat sederhana</string>
+    <string name="options_strict_summary">Menolak alamat dengan parameter (setelah “?”), tempat aplikasi dapat menyembunyikan data. Beberapa unduhan tidak berfungsi tanpanya.</string>
+    <string name="options_history">Simpan riwayat</string>
+    <string name="options_history_summary">50 permintaan terakhir: aplikasi, file, server, dan hasil. Riwayat tetap di perangkat ini dan dihapus saat Anda menonaktifkannya.</string>
+    <string name="options_clear">Hapus riwayat</string>
+    <string name="options_diagnostics">Rekam log diagnostik</string>
+    <string name="options_diagnostics_summary">Untuk mencari kesalahan. Berisi nama aplikasi, file, dan server, tetap di perangkat ini selama tidak Anda bagikan, dan dihapus saat Anda menonaktifkannya.</string>
+    <string name="options_log">Tampilkan log</string>
+</resources>

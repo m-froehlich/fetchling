@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Дијагностички дневник</string>
+    <string name="diagnostics_share">Подели</string>
+    <string name="diagnostics_copy">Копирај</string>
+    <string name="diagnostics_clear">Очисти</string>
+</resources>

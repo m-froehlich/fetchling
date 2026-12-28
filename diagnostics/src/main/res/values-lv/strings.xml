@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostikas žurnāls</string>
+    <string name="diagnostics_share">Kopīgot</string>
+    <string name="diagnostics_copy">Kopēt</string>
+    <string name="diagnostics_clear">Notīrīt</string>
+</resources>

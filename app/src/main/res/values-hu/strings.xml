@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Mégse</string>
+    <string name="revoke">Visszavonás</string>
+    <string name="options">Beállítások</string>
+    <string name="confirm_title">Engedélyezed a letöltést?</string>
+    <string name="confirm_from">Forrás</string>
+    <string name="confirm_file">Fájl</string>
+    <string name="confirm_to">Címzett alkalmazás</string>
+    <string name="confirm_no_name">(név nélkül)</string>
+    <string name="confirm_once">Engedélyezés egyszer</string>
+    <string name="confirm_always">Mindig engedélyezem ennek az alkalmazásnak</string>
+    <string name="confirm_decline">Elutasítás</string>
+    <string name="download_for">Alkalmazás: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Folyamatban lévő letöltések</string>
+    <string name="notification_several">Folyamatban lévő letöltések: %1$d</string>
+    <string name="main_tagline">Fájlokat hoz internet-hozzáférés nélküli alkalmazásoknak</string>
+    <string name="main_intro_title">Így működik</string>
+    <string name="main_intro">Egy internetengedély nélküli alkalmazás fájlt kér. Te döntesz, a Fetchling pedig átadja a fájlt. Itt nincs mit beállítani: a kérdés magától megjelenik, amint egy alkalmazásnak fájlra van szüksége.</string>
+    <string name="main_downloads">Most folyamatban</string>
+    <string name="main_permissions">Mindig engedélyezett</string>
+    <string name="main_permissions_empty">Egyik alkalmazás sem. Mindegyiknek minden alkalommal kérdeznie kell.</string>
+    <string name="main_history">Előzmények</string>
+    <string name="main_history_empty">Még semmi sem lett letöltve.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Összes megjelenítése (%1$d)</string>
+    <string name="main_history_less">Kevesebb megjelenítése</string>
+    <string name="main_promises">Amire számíthatsz</string>
+    <string name="main_promises_text">A Fetchling semmit sem tölt fel.\nKérés nélkül semmit sem tölt le.\nNem tart meg másolatot a fájlokról.\nNem csatlakozik az otthoni hálózatodhoz.</string>
+    <string name="main_source">Forráskód megtekintése</string>
+    <string name="result_declined">elutasítva</string>
+    <string name="result_cancelled">megszakítva</string>
+    <string name="result_blocked">letiltva</string>
+    <string name="result_network">a kapcsolat megszakadt</string>
+    <string name="result_failed">sikertelen</string>
+    <string name="options_notifications_summary">A folyamatban lévő letöltések értesítésként is megjeleníthetők, állapotjelzővel és megszakító gombbal.</string>
+    <string name="options_notifications">Értesítések engedélyezése</string>
+    <string name="options_strict">Csak egyszerű címek</string>
+    <string name="options_strict_summary">Elutasítja a paramétereket tartalmazó címeket (a „?” után), amelyekben egy alkalmazás adatokat rejthetne el. Egyes letöltések nem működnek nélkülük.</string>
+    <string name="options_history">Előzmények vezetése</string>
+    <string name="options_history_summary">Az utolsó 50 kérés: alkalmazás, fájl, kiszolgáló és eredmény. Ezen az eszközön marad, és kikapcsoláskor törlődik.</string>
+    <string name="options_clear">Előzmények törlése</string>
+    <string name="options_diagnostics">Diagnosztikai napló rögzítése</string>
+    <string name="options_diagnostics_summary">Hibakereséshez. Alkalmazások, fájlok és kiszolgálók nevét tartalmazza, ezen az eszközön marad, amíg meg nem osztod, és kikapcsoláskor törlődik.</string>
+    <string name="options_log">Napló megjelenítése</string>
+</resources>

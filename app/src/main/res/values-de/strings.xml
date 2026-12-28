@@ -49,6 +49,4 @@
     <string name="options_diagnostics">Diagnoselog aufzeichnen</string>
     <string name="options_diagnostics_summary">Für die Fehlersuche. Es enthält die Namen von Apps, Dateien und Hosts, bleibt auf diesem Gerät, solange du es nicht teilst, und wird beim Ausschalten gelöscht.</string>
     <string name="options_log">Log anzeigen</string>
-    <string name="options_version">Fetchling %1$s, freie Software unter der GPL 3.0</string>
-    <string name="options_licenses">Enthält OkHttp, Okio und die Kotlin-Bibliothek (Apache License 2.0)</string>
 </resources>

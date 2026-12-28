@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Dziennik diagnostyczny</string>
+    <string name="diagnostics_share">Udostępnij</string>
+    <string name="diagnostics_copy">Kopiuj</string>
+    <string name="diagnostics_clear">Wyczyść</string>
+</resources>

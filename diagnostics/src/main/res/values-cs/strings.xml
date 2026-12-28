@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostický protokol</string>
+    <string name="diagnostics_share">Sdílet</string>
+    <string name="diagnostics_copy">Kopírovat</string>
+    <string name="diagnostics_clear">Vymazat</string>
+</resources>

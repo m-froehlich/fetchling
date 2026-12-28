@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Kanselahin</string>
+    <string name="revoke">Bawiin</string>
+    <string name="options">Mga opsyon</string>
+    <string name="confirm_title">Payagan ang pag-download?</string>
+    <string name="confirm_from">Mula sa</string>
+    <string name="confirm_file">File</string>
+    <string name="confirm_to">Para sa app</string>
+    <string name="confirm_no_name">(walang pangalan)</string>
+    <string name="confirm_once">Payagan nang isang beses</string>
+    <string name="confirm_always">Palaging payagan ang app na ito</string>
+    <string name="confirm_decline">Tanggihan</string>
+    <string name="download_for">para sa %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Mga kasalukuyang download</string>
+    <string name="notification_several">Mga kasalukuyang download: %1$d</string>
+    <string name="main_tagline">Kumukuha ng mga file para sa mga app na walang access sa internet</string>
+    <string name="main_intro_title">Paano ito gumagana</string>
+    <string name="main_intro">Humihingi ng file ang isang app na walang pahintulot sa internet. Ikaw ang magpapasya, at ibibigay ng Fetchling ang file. Walang kailangang i-set up dito: kusang lalabas ang tanong kapag kailangan ng app ng file.</string>
+    <string name="main_downloads">Kasalukuyang tumatakbo</string>
+    <string name="main_permissions">Palaging pinapayagan</string>
+    <string name="main_permissions_empty">Walang app. Kailangang magtanong ang bawat isa sa bawat pagkakataon.</string>
+    <string name="main_history">Kasaysayan</string>
+    <string name="main_history_empty">Wala pang na-download.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Ipakita lahat (%1$d)</string>
+    <string name="main_history_less">Ipakita ang mas kaunti</string>
+    <string name="main_promises">Ang maaasahan mo</string>
+    <string name="main_promises_text">Walang ina-upload ang Fetchling.\nWala itong dina-download nang walang kahilingan.\nHindi ito nagtatago ng kopya ng mga file.\nHindi ito kumokonekta sa network mo sa bahay.</string>
+    <string name="main_source">Tingnan ang source code</string>
+    <string name="result_declined">tinanggihan</string>
+    <string name="result_cancelled">kinansela</string>
+    <string name="result_blocked">hinarang</string>
+    <string name="result_network">naputol ang koneksyon</string>
+    <string name="result_failed">nabigo</string>
+    <string name="options_notifications_summary">Maaaring ipakita bilang notification ang mga kasalukuyang download, kasama ang progreso at button para kanselahin.</string>
+    <string name="options_notifications">Payagan ang mga notification</string>
+    <string name="options_strict">Mga simpleng address lang</string>
+    <string name="options_strict_summary">Tinatanggihan ang mga address na may parameter (pagkatapos ng “?”), kung saan maaaring magtago ng data ang isang app. May mga download na hindi gumagana nang wala ang mga ito.</string>
+    <string name="options_history">Magtago ng kasaysayan</string>
+    <string name="options_history_summary">Ang huling 50 kahilingan: app, file, server, at resulta. Nananatili ito sa device na ito at binubura kapag in-off mo.</string>
+    <string name="options_clear">Linisin ang kasaysayan</string>
+    <string name="options_diagnostics">Mag-record ng diagnostic log</string>
+    <string name="options_diagnostics_summary">Para sa paghahanap ng mga sira. Naglalaman ito ng mga pangalan ng app, file, at server, nananatili sa device na ito hangga\'t hindi mo ibinabahagi, at binubura kapag in-off mo.</string>
+    <string name="options_log">Ipakita ang log</string>
+</resources>

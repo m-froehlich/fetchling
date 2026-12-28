@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Atšaukti</string>
+    <string name="revoke">Panaikinti</string>
+    <string name="options">Parinktys</string>
+    <string name="confirm_title">Leisti atsisiųsti?</string>
+    <string name="confirm_from">Iš kur</string>
+    <string name="confirm_file">Failas</string>
+    <string name="confirm_to">Programai</string>
+    <string name="confirm_no_name">(be pavadinimo)</string>
+    <string name="confirm_once">Leisti vieną kartą</string>
+    <string name="confirm_always">Visada leisti šiai programai</string>
+    <string name="confirm_decline">Atmesti</string>
+    <string name="download_for">Programa: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Vykstantys atsisiuntimai</string>
+    <string name="notification_several">Vykstantys atsisiuntimai: %1$d</string>
+    <string name="main_tagline">Parsiunčia failus programoms, neturinčioms interneto prieigos</string>
+    <string name="main_intro_title">Kaip tai veikia</string>
+    <string name="main_intro">Interneto leidimo neturinti programa paprašo failo. Jūs nusprendžiate, o „Fetchling“ perduoda failą. Čia nieko nereikia nustatyti: klausimas pasirodo pats, kai tik kuriai nors programai prireikia failo.</string>
+    <string name="main_downloads">Vyksta dabar</string>
+    <string name="main_permissions">Visada leidžiama</string>
+    <string name="main_permissions_empty">Nė vienai programai. Kiekviena turi klausti kiekvieną kartą.</string>
+    <string name="main_history">Istorija</string>
+    <string name="main_history_empty">Dar nieko neatsisiųsta.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Rodyti viską (%1$d)</string>
+    <string name="main_history_less">Rodyti mažiau</string>
+    <string name="main_promises">Kuo galite pasikliauti</string>
+    <string name="main_promises_text">„Fetchling“ nieko neišsiunčia.\nBe prašymo nieko neatsisiunčia.\nNesaugo jokių failų kopijų.\nNesijungia prie jūsų namų tinklo.</string>
+    <string name="main_source">Peržiūrėti pradinį kodą</string>
+    <string name="result_declined">atmesta</string>
+    <string name="result_cancelled">atšaukta</string>
+    <string name="result_blocked">užblokuota</string>
+    <string name="result_network">ryšys nutrūko</string>
+    <string name="result_failed">nepavyko</string>
+    <string name="options_notifications_summary">Vykstantys atsisiuntimai gali būti rodomi pranešime su eiga ir atšaukimo mygtuku.</string>
+    <string name="options_notifications">Leisti pranešimus</string>
+    <string name="options_strict">Tik paprasti adresai</string>
+    <string name="options_strict_summary">Atmeta adresus su parametrais (po ženklo „?“), kuriuose programa galėtų paslėpti duomenis. Kai kurie atsisiuntimai be jų neveikia.</string>
+    <string name="options_history">Vesti istoriją</string>
+    <string name="options_history_summary">Paskutiniai 50 prašymų: programa, failas, serveris ir rezultatas. Istorija lieka šiame įrenginyje ir ištrinama ją išjungus.</string>
+    <string name="options_clear">Išvalyti istoriją</string>
+    <string name="options_diagnostics">Įrašyti diagnostikos žurnalą</string>
+    <string name="options_diagnostics_summary">Klaidoms ieškoti. Jame yra programų, failų ir serverių pavadinimai, jis lieka šiame įrenginyje, kol juo nepasidalijate, ir ištrinamas jį išjungus.</string>
+    <string name="options_log">Rodyti žurnalą</string>
+</resources>

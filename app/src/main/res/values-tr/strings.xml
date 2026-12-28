@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">İptal</string>
+    <string name="revoke">İzni kaldır</string>
+    <string name="options">Seçenekler</string>
+    <string name="confirm_title">İndirmeye izin verilsin mi?</string>
+    <string name="confirm_from">Kaynak</string>
+    <string name="confirm_file">Dosya</string>
+    <string name="confirm_to">Hedef uygulama</string>
+    <string name="confirm_no_name">(adsız)</string>
+    <string name="confirm_once">Bir kez izin ver</string>
+    <string name="confirm_always">Bu uygulamaya her zaman izin ver</string>
+    <string name="confirm_decline">Reddet</string>
+    <string name="download_for">Uygulama: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Süren indirmeler</string>
+    <string name="notification_several">Süren indirmeler: %1$d</string>
+    <string name="main_tagline">İnternet erişimi olmayan uygulamalar için dosya getirir</string>
+    <string name="main_intro_title">Nasıl çalışır</string>
+    <string name="main_intro">İnternet izni olmayan bir uygulama dosya ister. Kararı sen verirsin, Fetchling de dosyayı teslim eder. Burada ayarlanacak bir şey yok: Bir uygulamanın dosyaya ihtiyacı olduğunda soru kendiliğinden görünür.</string>
+    <string name="main_downloads">Şu anda sürüyor</string>
+    <string name="main_permissions">Her zaman izinli</string>
+    <string name="main_permissions_empty">Hiçbir uygulama. Her biri her seferinde sormak zorunda.</string>
+    <string name="main_history">Geçmiş</string>
+    <string name="main_history_empty">Henüz hiçbir şey indirilmedi.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Tümünü göster (%1$d)</string>
+    <string name="main_history_less">Daha az göster</string>
+    <string name="main_promises">Neye güvenebilirsin</string>
+    <string name="main_promises_text">Fetchling hiçbir şey yüklemez.\nİstek olmadan hiçbir şey indirmez.\nDosyaların kopyasını saklamaz.\nEv ağına bağlanmaz.</string>
+    <string name="main_source">Kaynak kodunu görüntüle</string>
+    <string name="result_declined">reddedildi</string>
+    <string name="result_cancelled">iptal edildi</string>
+    <string name="result_blocked">engellendi</string>
+    <string name="result_network">bağlantı koptu</string>
+    <string name="result_failed">başarısız</string>
+    <string name="options_notifications_summary">Süren indirmeler, ilerleme durumu ve iptal düğmesiyle birlikte bildirim olarak gösterilebilir.</string>
+    <string name="options_notifications">Bildirimlere izin ver</string>
+    <string name="options_strict">Yalnızca basit adresler</string>
+    <string name="options_strict_summary">Bir uygulamanın veri gizleyebileceği parametreler içeren adresleri (“?” işaretinden sonra) reddeder. Bazı indirmeler bunlar olmadan çalışmaz.</string>
+    <string name="options_history">Geçmişi tut</string>
+    <string name="options_history_summary">Son 50 istek: uygulama, dosya, sunucu ve sonuç. Bu cihazda kalır ve kapattığında silinir.</string>
+    <string name="options_clear">Geçmişi temizle</string>
+    <string name="options_diagnostics">Tanılama günlüğü kaydet</string>
+    <string name="options_diagnostics_summary">Hata aramak için. Uygulama, dosya ve sunucu adlarını içerir, sen paylaşmadıkça bu cihazda kalır ve kapattığında silinir.</string>
+    <string name="options_log">Günlüğü göster</string>
+</resources>

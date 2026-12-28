@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Zrušit</string>
+    <string name="revoke">Odebrat</string>
+    <string name="options">Možnosti</string>
+    <string name="confirm_title">Povolit stažení?</string>
+    <string name="confirm_from">Odkud</string>
+    <string name="confirm_file">Soubor</string>
+    <string name="confirm_to">Do aplikace</string>
+    <string name="confirm_no_name">(bez názvu)</string>
+    <string name="confirm_once">Povolit jednou</string>
+    <string name="confirm_always">Této aplikaci povolit vždy</string>
+    <string name="confirm_decline">Odmítnout</string>
+    <string name="download_for">Aplikace: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Probíhající stahování</string>
+    <string name="notification_several">Probíhající stahování: %1$d</string>
+    <string name="main_tagline">Stahuje soubory pro aplikace bez přístupu k internetu</string>
+    <string name="main_intro_title">Jak to funguje</string>
+    <string name="main_intro">Aplikace bez oprávnění k internetu požádá o soubor. Vy rozhodnete a Fetchling soubor předá. Není tu co nastavovat: dotaz se objeví sám, jakmile některá aplikace potřebuje soubor.</string>
+    <string name="main_downloads">Právě probíhá</string>
+    <string name="main_permissions">Vždy povoleno</string>
+    <string name="main_permissions_empty">Žádná aplikace. Každá se musí pokaždé zeptat.</string>
+    <string name="main_history">Historie</string>
+    <string name="main_history_empty">Zatím se nic nestáhlo.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Zobrazit vše (%1$d)</string>
+    <string name="main_history_less">Zobrazit méně</string>
+    <string name="main_promises">Na co se můžete spolehnout</string>
+    <string name="main_promises_text">Fetchling nic neodesílá.\nBez žádosti nic nestahuje.\nNeuchovává žádné kopie souborů.\nNepřipojuje se k vaší domácí síti.</string>
+    <string name="main_source">Zobrazit zdrojový kód</string>
+    <string name="result_declined">odmítnuto</string>
+    <string name="result_cancelled">zrušeno</string>
+    <string name="result_blocked">zablokováno</string>
+    <string name="result_network">spojení přerušeno</string>
+    <string name="result_failed">nezdařilo se</string>
+    <string name="options_notifications_summary">Probíhající stahování lze zobrazit jako oznámení s průběhem a tlačítkem pro zrušení.</string>
+    <string name="options_notifications">Povolit oznámení</string>
+    <string name="options_strict">Jen jednoduché adresy</string>
+    <string name="options_strict_summary">Odmítá adresy s parametry (za znakem „?“), do kterých by aplikace mohla ukrýt data. Některá stahování bez nich nefungují.</string>
+    <string name="options_history">Vést historii</string>
+    <string name="options_history_summary">Posledních 50 žádostí: aplikace, soubor, hostitel a výsledek. Historie zůstává v tomto zařízení a po vypnutí se smaže.</string>
+    <string name="options_clear">Vymazat historii</string>
+    <string name="options_diagnostics">Zaznamenávat diagnostický protokol</string>
+    <string name="options_diagnostics_summary">Pro hledání chyb. Obsahuje názvy aplikací, souborů a hostitelů, zůstává v tomto zařízení, dokud ho nesdílíte, a po vypnutí se smaže.</string>
+    <string name="options_log">Zobrazit protokol</string>
+</resources>

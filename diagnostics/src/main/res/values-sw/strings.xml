@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Kumbukumbu ya uchunguzi</string>
+    <string name="diagnostics_share">Shiriki</string>
+    <string name="diagnostics_copy">Nakili</string>
+    <string name="diagnostics_clear">Safisha</string>
+</resources>

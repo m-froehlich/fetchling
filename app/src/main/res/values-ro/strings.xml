@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Anulează</string>
+    <string name="revoke">Revocă</string>
+    <string name="options">Opțiuni</string>
+    <string name="confirm_title">Permiți descărcarea?</string>
+    <string name="confirm_from">De la</string>
+    <string name="confirm_file">Fișier</string>
+    <string name="confirm_to">Către aplicația</string>
+    <string name="confirm_no_name">(fără nume)</string>
+    <string name="confirm_once">Permite o dată</string>
+    <string name="confirm_always">Permite întotdeauna acestei aplicații</string>
+    <string name="confirm_decline">Refuză</string>
+    <string name="download_for">pentru %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Descărcări în curs</string>
+    <string name="notification_several">Descărcări în curs: %1$d</string>
+    <string name="main_tagline">Aduce fișiere pentru aplicații fără acces la internet</string>
+    <string name="main_intro_title">Cum funcționează</string>
+    <string name="main_intro">O aplicație fără permisiune pentru internet cere un fișier. Tu decizi, iar Fetchling îi predă fișierul. Aici nu e nimic de configurat: întrebarea apare singură imediat ce o aplicație are nevoie de un fișier.</string>
+    <string name="main_downloads">În curs</string>
+    <string name="main_permissions">Permise întotdeauna</string>
+    <string name="main_permissions_empty">Nicio aplicație. Fiecare trebuie să întrebe de fiecare dată.</string>
+    <string name="main_history">Istoric</string>
+    <string name="main_history_empty">Încă nu s-a descărcat nimic.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Afișează tot (%1$d)</string>
+    <string name="main_history_less">Afișează mai puțin</string>
+    <string name="main_promises">Pe ce te poți baza</string>
+    <string name="main_promises_text">Fetchling nu încarcă nimic pe internet.\nNu descarcă nimic fără o cerere.\nNu păstrează nicio copie a fișierelor.\nNu se conectează la rețeaua ta de acasă.</string>
+    <string name="main_source">Vezi codul sursă</string>
+    <string name="result_declined">refuzată</string>
+    <string name="result_cancelled">anulată</string>
+    <string name="result_blocked">blocată</string>
+    <string name="result_network">conexiune pierdută</string>
+    <string name="result_failed">eșuată</string>
+    <string name="options_notifications_summary">Descărcările în curs pot fi afișate ca notificare, cu progresul lor și un buton pentru anulare.</string>
+    <string name="options_notifications">Permite notificările</string>
+    <string name="options_strict">Doar adrese simple</string>
+    <string name="options_strict_summary">Refuză adresele cu parametri (după un „?”), în care o aplicație ar putea ascunde date. Unele descărcări nu funcționează fără ei.</string>
+    <string name="options_history">Păstrează un istoric</string>
+    <string name="options_history_summary">Ultimele 50 de cereri cu aplicația, fișierul, gazda și rezultatul. Rămâne pe acest dispozitiv și este șters când îl dezactivezi.</string>
+    <string name="options_clear">Golește istoricul</string>
+    <string name="options_diagnostics">Înregistrează un jurnal de diagnosticare</string>
+    <string name="options_diagnostics_summary">Pentru găsirea erorilor. Conține numele aplicațiilor, fișierelor și gazdelor, rămâne pe acest dispozitiv cât timp nu îl distribui și este șters când îl dezactivezi.</string>
+    <string name="options_log">Afișează jurnalul</string>
+</resources>

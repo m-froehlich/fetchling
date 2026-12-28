@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Annuler</string>
+    <string name="revoke">Révoquer</string>
+    <string name="options">Options</string>
+    <string name="confirm_title">Autoriser le téléchargement ?</string>
+    <string name="confirm_from">Depuis</string>
+    <string name="confirm_file">Fichier</string>
+    <string name="confirm_to">Vers l\'application</string>
+    <string name="confirm_no_name">(sans nom)</string>
+    <string name="confirm_once">Autoriser une fois</string>
+    <string name="confirm_always">Toujours autoriser cette application</string>
+    <string name="confirm_decline">Refuser</string>
+    <string name="download_for">pour %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Téléchargements en cours</string>
+    <string name="notification_several">Téléchargements en cours: %1$d</string>
+    <string name="main_tagline">Récupère des fichiers pour les applications sans accès à Internet</string>
+    <string name="main_intro_title">Comment ça marche</string>
+    <string name="main_intro">Une application sans autorisation Internet demande un fichier. Vous décidez, et Fetchling lui remet le fichier. Il n\'y a rien à configurer ici : la question apparaît d\'elle-même dès qu\'une application a besoin d\'un fichier.</string>
+    <string name="main_downloads">En cours</string>
+    <string name="main_permissions">Toujours autorisées</string>
+    <string name="main_permissions_empty">Aucune application. Chacune doit demander à chaque fois.</string>
+    <string name="main_history">Historique</string>
+    <string name="main_history_empty">Rien n\'a encore été téléchargé.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Tout afficher (%1$d)</string>
+    <string name="main_history_less">Afficher moins</string>
+    <string name="main_promises">Ce sur quoi vous pouvez compter</string>
+    <string name="main_promises_text">Fetchling n\'envoie rien.\nIl ne télécharge rien sans demande.\nIl ne garde aucune copie des fichiers.\nIl ne se connecte pas à votre réseau domestique.</string>
+    <string name="main_source">Voir le code source</string>
+    <string name="result_declined">refusé</string>
+    <string name="result_cancelled">annulé</string>
+    <string name="result_blocked">bloqué</string>
+    <string name="result_network">connexion perdue</string>
+    <string name="result_failed">échec</string>
+    <string name="options_notifications_summary">Les téléchargements en cours peuvent être affichés dans une notification, avec leur progression et un bouton pour les annuler.</string>
+    <string name="options_notifications">Autoriser les notifications</string>
+    <string name="options_strict">Adresses simples uniquement</string>
+    <string name="options_strict_summary">Refuse les adresses avec des paramètres (après un « ? »), dans lesquels une application pourrait cacher des données. Certains téléchargements ne fonctionnent pas sans eux.</string>
+    <string name="options_history">Conserver un historique</string>
+    <string name="options_history_summary">Les 50 dernières demandes avec l\'application, le fichier, l\'hôte et le résultat. Il reste sur cet appareil et est supprimé lorsque vous le désactivez.</string>
+    <string name="options_clear">Effacer l\'historique</string>
+    <string name="options_diagnostics">Enregistrer un journal de diagnostic</string>
+    <string name="options_diagnostics_summary">Pour rechercher des erreurs. Il contient les noms des applications, des fichiers et des hôtes, reste sur cet appareil tant que vous ne le partagez pas et est supprimé lorsque vous le désactivez.</string>
+    <string name="options_log">Afficher le journal</string>
+</resources>

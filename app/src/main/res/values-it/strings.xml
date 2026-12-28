@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Annulla</string>
+    <string name="revoke">Revoca</string>
+    <string name="options">Opzioni</string>
+    <string name="confirm_title">Consentire il download?</string>
+    <string name="confirm_from">Da</string>
+    <string name="confirm_file">File</string>
+    <string name="confirm_to">All\'app</string>
+    <string name="confirm_no_name">(senza nome)</string>
+    <string name="confirm_once">Consenti una volta</string>
+    <string name="confirm_always">Consenti sempre a questa app</string>
+    <string name="confirm_decline">Rifiuta</string>
+    <string name="download_for">per %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Download in corso</string>
+    <string name="notification_several">Download in corso: %1$d</string>
+    <string name="main_tagline">Recupera file per le app senza accesso a internet</string>
+    <string name="main_intro_title">Come funziona</string>
+    <string name="main_intro">Un\'app senza autorizzazione a internet chiede un file. Tu decidi, e Fetchling le consegna il file. Qui non c\'è nulla da configurare: la domanda compare da sola appena un\'app ha bisogno di un file.</string>
+    <string name="main_downloads">In corso</string>
+    <string name="main_permissions">Sempre consentite</string>
+    <string name="main_permissions_empty">Nessuna app. Ognuna deve chiedere ogni volta.</string>
+    <string name="main_history">Cronologia</string>
+    <string name="main_history_empty">Finora non è stato scaricato nulla.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Mostra tutto (%1$d)</string>
+    <string name="main_history_less">Mostra meno</string>
+    <string name="main_promises">Su cosa puoi contare</string>
+    <string name="main_promises_text">Fetchling non carica nulla in rete.\nNon scarica nulla senza una richiesta.\nNon conserva copie dei file.\nNon si collega alla tua rete domestica.</string>
+    <string name="main_source">Vedi il codice sorgente</string>
+    <string name="result_declined">rifiutato</string>
+    <string name="result_cancelled">annullato</string>
+    <string name="result_blocked">bloccato</string>
+    <string name="result_network">connessione persa</string>
+    <string name="result_failed">non riuscito</string>
+    <string name="options_notifications_summary">I download in corso possono essere mostrati come notifica, con l\'avanzamento e un pulsante per annullarli.</string>
+    <string name="options_notifications">Consenti le notifiche</string>
+    <string name="options_strict">Solo indirizzi semplici</string>
+    <string name="options_strict_summary">Rifiuta gli indirizzi con parametri (dopo un «?»), nei quali un\'app potrebbe nascondere dati. Alcuni download non funzionano senza.</string>
+    <string name="options_history">Conserva una cronologia</string>
+    <string name="options_history_summary">Le ultime 50 richieste con app, file, host e risultato. Resta su questo dispositivo e viene eliminata quando la disattivi.</string>
+    <string name="options_clear">Svuota la cronologia</string>
+    <string name="options_diagnostics">Registra un log di diagnostica</string>
+    <string name="options_diagnostics_summary">Per cercare errori. Contiene i nomi di app, file e host, resta su questo dispositivo finché non lo condividi e viene eliminato quando lo disattivi.</string>
+    <string name="options_log">Mostra il log</string>
+</resources>

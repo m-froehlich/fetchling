@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Journal de diagnostic</string>
+    <string name="diagnostics_share">Partager</string>
+    <string name="diagnostics_copy">Copier</string>
+    <string name="diagnostics_clear">Effacer</string>
+</resources>

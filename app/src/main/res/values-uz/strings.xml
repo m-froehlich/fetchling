@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Bekor qilish</string>
+    <string name="revoke">Ruxsatni olish</string>
+    <string name="options">Parametrlar</string>
+    <string name="confirm_title">Yuklab olishga ruxsat berilsinmi?</string>
+    <string name="confirm_from">Manba</string>
+    <string name="confirm_file">Fayl</string>
+    <string name="confirm_to">Qaysi ilovaga</string>
+    <string name="confirm_no_name">(nomsiz)</string>
+    <string name="confirm_once">Bir marta ruxsat berish</string>
+    <string name="confirm_always">Bu ilovaga doim ruxsat berish</string>
+    <string name="confirm_decline">Rad etish</string>
+    <string name="download_for">Ilova: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Joriy yuklab olishlar</string>
+    <string name="notification_several">Joriy yuklab olishlar: %1$d</string>
+    <string name="main_tagline">Internetga ruxsati yo‘q ilovalar uchun fayllarni olib keladi</string>
+    <string name="main_intro_title">Bu qanday ishlaydi</string>
+    <string name="main_intro">Internetga ruxsati yo‘q ilova fayl so‘raydi. Siz qaror qilasiz, Fetchling esa faylni topshiradi. Bu yerda hech narsani sozlash shart emas: ilovaga fayl kerak bo‘lishi bilan savol o‘zi paydo bo‘ladi.</string>
+    <string name="main_downloads">Hozir yuklanmoqda</string>
+    <string name="main_permissions">Doim ruxsat berilgan</string>
+    <string name="main_permissions_empty">Hech bir ilova. Har biri har safar so‘rashi kerak.</string>
+    <string name="main_history">Tarix</string>
+    <string name="main_history_empty">Hali hech narsa yuklab olinmagan.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Hammasini ko‘rsatish (%1$d)</string>
+    <string name="main_history_less">Kamroq ko‘rsatish</string>
+    <string name="main_promises">Nimaga ishonishingiz mumkin</string>
+    <string name="main_promises_text">Fetchling internetga hech narsa yubormaydi.\nSo‘rovsiz hech narsa yuklab olmaydi.\nFayllarning nusxasini saqlamaydi.\nUy tarmog‘ingizga ulanmaydi.</string>
+    <string name="main_source">Manba kodini ko‘rish</string>
+    <string name="result_declined">rad etildi</string>
+    <string name="result_cancelled">bekor qilindi</string>
+    <string name="result_blocked">bloklandi</string>
+    <string name="result_network">aloqa uzildi</string>
+    <string name="result_failed">amalga oshmadi</string>
+    <string name="options_notifications_summary">Joriy yuklab olishlarni bildirishnomada jarayoni va bekor qilish tugmasi bilan ko‘rsatish mumkin.</string>
+    <string name="options_notifications">Bildirishnomalarga ruxsat berish</string>
+    <string name="options_strict">Faqat oddiy manzillar</string>
+    <string name="options_strict_summary">Ilova ma’lumot yashirishi mumkin bo‘lgan parametrli manzillarni (“?” belgisidan keyin) rad etadi. Ayrim yuklab olishlar ularsiz ishlamaydi.</string>
+    <string name="options_history">Tarixni saqlash</string>
+    <string name="options_history_summary">Oxirgi 50 ta so‘rov: ilova, fayl, server va natija. U shu qurilmada qoladi va o‘chirib qo‘yganingizda yo‘q qilinadi.</string>
+    <string name="options_clear">Tarixni tozalash</string>
+    <string name="options_diagnostics">Diagnostika jurnalini yozish</string>
+    <string name="options_diagnostics_summary">Xatolarni topish uchun. Unda ilovalar, fayllar va serverlarning nomlari bor, siz ulashmaguningizcha shu qurilmada qoladi va o‘chirib qo‘yganingizda yo‘q qilinadi.</string>
+    <string name="options_log">Jurnalni ko‘rsatish</string>
+</resources>

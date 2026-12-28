@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostiklogg</string>
+    <string name="diagnostics_share">Dela</string>
+    <string name="diagnostics_copy">Kopiera</string>
+    <string name="diagnostics_clear">Rensa</string>
+</resources>

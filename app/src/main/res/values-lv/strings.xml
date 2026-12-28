@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Atcelt</string>
+    <string name="revoke">Atsaukt atļauju</string>
+    <string name="options">Opcijas</string>
+    <string name="confirm_title">Vai atļaut lejupielādi?</string>
+    <string name="confirm_from">No kurienes</string>
+    <string name="confirm_file">Fails</string>
+    <string name="confirm_to">Lietotnei</string>
+    <string name="confirm_no_name">(bez nosaukuma)</string>
+    <string name="confirm_once">Atļaut vienreiz</string>
+    <string name="confirm_always">Vienmēr atļaut šai lietotnei</string>
+    <string name="confirm_decline">Noraidīt</string>
+    <string name="download_for">Lietotne: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Notiekošās lejupielādes</string>
+    <string name="notification_several">Notiekošās lejupielādes: %1$d</string>
+    <string name="main_tagline">Atnes failus lietotnēm bez piekļuves internetam</string>
+    <string name="main_intro_title">Kā tas darbojas</string>
+    <string name="main_intro">Lietotne bez interneta atļaujas pieprasa failu. Jūs izlemjat, un Fetchling nodod failu. Šeit nekas nav jāiestata: jautājums parādās pats, tiklīdz kādai lietotnei vajadzīgs fails.</string>
+    <string name="main_downloads">Pašlaik notiek</string>
+    <string name="main_permissions">Vienmēr atļauts</string>
+    <string name="main_permissions_empty">Nevienai lietotnei. Katrai jājautā katru reizi.</string>
+    <string name="main_history">Vēsture</string>
+    <string name="main_history_empty">Vēl nekas nav lejupielādēts.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Rādīt visu (%1$d)</string>
+    <string name="main_history_less">Rādīt mazāk</string>
+    <string name="main_promises">Uz ko varat paļauties</string>
+    <string name="main_promises_text">Fetchling neko neaugšupielādē.\nTas neko nelejupielādē bez pieprasījuma.\nTas neglabā failu kopijas.\nTas nesavienojas ar jūsu mājas tīklu.</string>
+    <string name="main_source">Skatīt pirmkodu</string>
+    <string name="result_declined">noraidīts</string>
+    <string name="result_cancelled">atcelts</string>
+    <string name="result_blocked">bloķēts</string>
+    <string name="result_network">savienojums zudis</string>
+    <string name="result_failed">neizdevās</string>
+    <string name="options_notifications_summary">Notiekošās lejupielādes var rādīt paziņojumā ar norisi un atcelšanas pogu.</string>
+    <string name="options_notifications">Atļaut paziņojumus</string>
+    <string name="options_strict">Tikai vienkāršas adreses</string>
+    <string name="options_strict_summary">Noraida adreses ar parametriem (aiz zīmes “?”), kuros lietotne varētu paslēpt datus. Dažas lejupielādes bez tiem nedarbojas.</string>
+    <string name="options_history">Glabāt vēsturi</string>
+    <string name="options_history_summary">Pēdējie 50 pieprasījumi: lietotne, fails, serveris un rezultāts. Vēsture paliek šajā ierīcē un tiek dzēsta, kad to izslēdzat.</string>
+    <string name="options_clear">Notīrīt vēsturi</string>
+    <string name="options_diagnostics">Ierakstīt diagnostikas žurnālu</string>
+    <string name="options_diagnostics_summary">Kļūdu meklēšanai. Tajā ir lietotņu, failu un serveru nosaukumi, tas paliek šajā ierīcē, kamēr to nekopīgojat, un tiek dzēsts, kad to izslēdzat.</string>
+    <string name="options_log">Rādīt žurnālu</string>
+</resources>

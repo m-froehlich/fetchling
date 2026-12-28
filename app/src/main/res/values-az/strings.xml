@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Ləğv et</string>
+    <string name="revoke">İcazəni geri al</string>
+    <string name="options">Seçimlər</string>
+    <string name="confirm_title">Yükləməyə icazə verilsin?</string>
+    <string name="confirm_from">Mənbə</string>
+    <string name="confirm_file">Fayl</string>
+    <string name="confirm_to">Hədəf tətbiq</string>
+    <string name="confirm_no_name">(adsız)</string>
+    <string name="confirm_once">Bir dəfə icazə ver</string>
+    <string name="confirm_always">Bu tətbiqə həmişə icazə ver</string>
+    <string name="confirm_decline">Rədd et</string>
+    <string name="download_for">Tətbiq: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Davam edən yükləmələr</string>
+    <string name="notification_several">Davam edən yükləmələr: %1$d</string>
+    <string name="main_tagline">İnternetə çıxışı olmayan tətbiqlər üçün fayllar gətirir</string>
+    <string name="main_intro_title">Necə işləyir</string>
+    <string name="main_intro">İnternet icazəsi olmayan tətbiq fayl istəyir. Siz qərar verirsiniz, Fetchling isə faylı təhvil verir. Burada tənzimləməli heç nə yoxdur: tətbiqə fayl lazım olan kimi sual özü görünür.</string>
+    <string name="main_downloads">Hazırda davam edir</string>
+    <string name="main_permissions">Həmişə icazəli</string>
+    <string name="main_permissions_empty">Heç bir tətbiq. Hər biri hər dəfə soruşmalıdır.</string>
+    <string name="main_history">Tarixçə</string>
+    <string name="main_history_empty">Hələ heç nə yüklənməyib.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Hamısını göstər (%1$d)</string>
+    <string name="main_history_less">Daha az göstər</string>
+    <string name="main_promises">Nəyə arxalana bilərsiniz</string>
+    <string name="main_promises_text">Fetchling internetə heç nə göndərmir.\nSorğu olmadan heç nə yükləmir.\nFaylların surətini saxlamır.\nEv şəbəkənizə qoşulmur.</string>
+    <string name="main_source">Mənbə koduna bax</string>
+    <string name="result_declined">rədd edildi</string>
+    <string name="result_cancelled">ləğv edildi</string>
+    <string name="result_blocked">bloklandı</string>
+    <string name="result_network">bağlantı kəsildi</string>
+    <string name="result_failed">alınmadı</string>
+    <string name="options_notifications_summary">Davam edən yükləmələr gedişatı və ləğv düyməsi ilə birlikdə bildiriş kimi göstərilə bilər.</string>
+    <string name="options_notifications">Bildirişlərə icazə ver</string>
+    <string name="options_strict">Yalnız sadə ünvanlar</string>
+    <string name="options_strict_summary">Tətbiqin məlumat gizlədə biləcəyi parametrli ünvanları (“?” işarəsindən sonra) rədd edir. Bəzi yükləmələr onlarsız işləmir.</string>
+    <string name="options_history">Tarixçəni saxla</string>
+    <string name="options_history_summary">Son 50 sorğu: tətbiq, fayl, server və nəticə. Bu cihazda qalır və söndürdükdə silinir.</string>
+    <string name="options_clear">Tarixçəni təmizlə</string>
+    <string name="options_diagnostics">Diaqnostika jurnalı yaz</string>
+    <string name="options_diagnostics_summary">Xətaları axtarmaq üçün. Tətbiqlərin, faylların və serverlərin adlarını ehtiva edir, siz paylaşmadıqca bu cihazda qalır və söndürdükdə silinir.</string>
+    <string name="options_log">Jurnalı göstər</string>
+</resources>

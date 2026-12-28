@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Log diagnostik</string>
+    <string name="diagnostics_share">Bagikan</string>
+    <string name="diagnostics_copy">Salin</string>
+    <string name="diagnostics_clear">Bersihkan</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Ghairi</string>
+    <string name="revoke">Ondoa ruhusa</string>
+    <string name="options">Chaguo</string>
+    <string name="confirm_title">Ungependa kuruhusu upakuaji?</string>
+    <string name="confirm_from">Kutoka</string>
+    <string name="confirm_file">Faili</string>
+    <string name="confirm_to">Kwa programu</string>
+    <string name="confirm_no_name">(bila jina)</string>
+    <string name="confirm_once">Ruhusu mara moja</string>
+    <string name="confirm_always">Ruhusu programu hii kila wakati</string>
+    <string name="confirm_decline">Kataa</string>
+    <string name="download_for">kwa %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Upakuaji unaoendelea</string>
+    <string name="notification_several">Upakuaji unaoendelea: %1$d</string>
+    <string name="main_tagline">Huleta faili kwa programu zisizo na ufikiaji wa intaneti</string>
+    <string name="main_intro_title">Jinsi inavyofanya kazi</string>
+    <string name="main_intro">Programu isiyo na ruhusa ya intaneti huomba faili. Wewe ndiye unayeamua, kisha Fetchling hukabidhi faili hiyo. Hakuna cha kuweka hapa: swali hujitokeza lenyewe mara tu programu inapohitaji faili.</string>
+    <string name="main_downloads">Inaendelea sasa</string>
+    <string name="main_permissions">Zinazoruhusiwa kila wakati</string>
+    <string name="main_permissions_empty">Hakuna programu. Kila moja lazima iulize kila mara.</string>
+    <string name="main_history">Historia</string>
+    <string name="main_history_empty">Bado hakuna kilichopakuliwa.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Onyesha zote (%1$d)</string>
+    <string name="main_history_less">Onyesha chache</string>
+    <string name="main_promises">Unachoweza kutegemea</string>
+    <string name="main_promises_text">Fetchling haipakii chochote kwenye intaneti.\nHaipakui chochote bila ombi.\nHaihifadhi nakala za faili.\nHaiunganishi na mtandao wa nyumbani kwako.</string>
+    <string name="main_source">Tazama msimbo chanzo</string>
+    <string name="result_declined">imekataliwa</string>
+    <string name="result_cancelled">imeghairiwa</string>
+    <string name="result_blocked">imezuiwa</string>
+    <string name="result_network">muunganisho umekatika</string>
+    <string name="result_failed">imeshindwa</string>
+    <string name="options_notifications_summary">Upakuaji unaoendelea unaweza kuonyeshwa kama arifa, pamoja na maendeleo na kitufe cha kughairi.</string>
+    <string name="options_notifications">Ruhusu arifa</string>
+    <string name="options_strict">Anwani rahisi pekee</string>
+    <string name="options_strict_summary">Hukataa anwani zenye vigezo (baada ya “?”), ambamo programu inaweza kuficha data. Baadhi ya upakuaji haufanyi kazi bila vigezo hivyo.</string>
+    <string name="options_history">Weka historia</string>
+    <string name="options_history_summary">Maombi 50 ya mwisho: programu, faili, seva na matokeo. Hubaki kwenye kifaa hiki na hufutwa unapoizima.</string>
+    <string name="options_clear">Futa historia</string>
+    <string name="options_diagnostics">Rekodi kumbukumbu ya uchunguzi</string>
+    <string name="options_diagnostics_summary">Kwa ajili ya kutafuta hitilafu. Ina majina ya programu, faili na seva, hubaki kwenye kifaa hiki mradi hujaishiriki, na hufutwa unapoizima.</string>
+    <string name="options_log">Onyesha kumbukumbu</string>
+</resources>

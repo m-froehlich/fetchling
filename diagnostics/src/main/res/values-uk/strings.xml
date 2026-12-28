@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Журнал діагностики</string>
+    <string name="diagnostics_share">Поділитися</string>
+    <string name="diagnostics_copy">Копіювати</string>
+    <string name="diagnostics_clear">Очистити</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Annuller</string>
+    <string name="revoke">Tilbagekald</string>
+    <string name="options">Indstillinger</string>
+    <string name="confirm_title">Tillad download?</string>
+    <string name="confirm_from">Fra</string>
+    <string name="confirm_file">Fil</string>
+    <string name="confirm_to">Til appen</string>
+    <string name="confirm_no_name">(uden navn)</string>
+    <string name="confirm_once">Tillad én gang</string>
+    <string name="confirm_always">Tillad altid denne app</string>
+    <string name="confirm_decline">Afvis</string>
+    <string name="download_for">til %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Igangværende downloads</string>
+    <string name="notification_several">Igangværende downloads: %1$d</string>
+    <string name="main_tagline">Henter filer til apps uden internetadgang</string>
+    <string name="main_intro_title">Sådan virker det</string>
+    <string name="main_intro">En app uden internettilladelse beder om en fil. Du bestemmer, og Fetchling giver filen videre. Her er intet at sætte op: Spørgsmålet dukker op af sig selv, så snart en app har brug for en fil.</string>
+    <string name="main_downloads">I gang nu</string>
+    <string name="main_permissions">Altid tilladt</string>
+    <string name="main_permissions_empty">Ingen app. Hver app skal spørge hver gang.</string>
+    <string name="main_history">Historik</string>
+    <string name="main_history_empty">Der er ikke hentet noget endnu.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Vis alle (%1$d)</string>
+    <string name="main_history_less">Vis færre</string>
+    <string name="main_promises">Det kan du stole på</string>
+    <string name="main_promises_text">Fetchling uploader intet.\nDen henter intet uden en anmodning.\nDen gemmer ingen kopi af filerne.\nDen opretter ikke forbindelse til dit hjemmenetværk.</string>
+    <string name="main_source">Se kildekoden</string>
+    <string name="result_declined">afvist</string>
+    <string name="result_cancelled">annulleret</string>
+    <string name="result_blocked">blokeret</string>
+    <string name="result_network">forbindelsen blev afbrudt</string>
+    <string name="result_failed">mislykket</string>
+    <string name="options_notifications_summary">Igangværende downloads kan vises som en notifikation med status og en knap til at annullere.</string>
+    <string name="options_notifications">Tillad notifikationer</string>
+    <string name="options_strict">Kun enkle adresser</string>
+    <string name="options_strict_summary">Afviser adresser med parametre (efter et “?”), hvor en app kunne skjule data. Nogle downloads virker ikke uden dem.</string>
+    <string name="options_history">Gem en historik</string>
+    <string name="options_history_summary">De seneste 50 anmodninger med app, fil, vært og resultat. Den bliver på denne enhed og slettes, når du slår den fra.</string>
+    <string name="options_clear">Ryd historikken</string>
+    <string name="options_diagnostics">Optag en diagnostiklog</string>
+    <string name="options_diagnostics_summary">Til fejlsøgning. Den indeholder navne på apps, filer og værter, bliver på denne enhed, så længe du ikke deler den, og slettes, når du slår den fra.</string>
+    <string name="options_log">Vis loggen</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Откажи</string>
+    <string name="revoke">Опозови</string>
+    <string name="options">Опције</string>
+    <string name="confirm_title">Дозволити преузимање?</string>
+    <string name="confirm_from">Одакле</string>
+    <string name="confirm_file">Датотека</string>
+    <string name="confirm_to">За апликацију</string>
+    <string name="confirm_no_name">(без назива)</string>
+    <string name="confirm_once">Дозволи једном</string>
+    <string name="confirm_always">Увек дозволи овој апликацији</string>
+    <string name="confirm_decline">Одбиј</string>
+    <string name="download_for">Апликација: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Преузимања у току</string>
+    <string name="notification_several">Преузимања у току: %1$d</string>
+    <string name="main_tagline">Доноси датотеке за апликације без приступа интернету</string>
+    <string name="main_intro_title">Како ради</string>
+    <string name="main_intro">Апликација без дозволе за интернет затражи датотеку. Ви одлучујете, а Fetchling предаје датотеку. Овде нема шта да се подешава: питање се појави само чим некој апликацији затреба датотека.</string>
+    <string name="main_downloads">У току</string>
+    <string name="main_permissions">Увек дозвољено</string>
+    <string name="main_permissions_empty">Ниједна апликација. Свака мора да пита сваки пут.</string>
+    <string name="main_history">Историја</string>
+    <string name="main_history_empty">Још ништа није преузето.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Прикажи све (%1$d)</string>
+    <string name="main_history_less">Прикажи мање</string>
+    <string name="main_promises">На шта можете да се ослоните</string>
+    <string name="main_promises_text">Fetchling ништа не шаље на интернет.\nНишта не преузима без захтева.\nНе задржава копије датотека.\nНе повезује се са вашом кућном мрежом.</string>
+    <string name="main_source">Погледај изворни код</string>
+    <string name="result_declined">одбијено</string>
+    <string name="result_cancelled">отказано</string>
+    <string name="result_blocked">блокирано</string>
+    <string name="result_network">веза прекинута</string>
+    <string name="result_failed">неуспешно</string>
+    <string name="options_notifications_summary">Преузимања у току могу да се прикажу као обавештење са напретком и дугметом за отказивање.</string>
+    <string name="options_notifications">Дозволи обавештења</string>
+    <string name="options_strict">Само једноставне адресе</string>
+    <string name="options_strict_summary">Одбија адресе са параметрима (иза знака „?“), у које би апликација могла да сакрије податке. Нека преузимања не раде без њих.</string>
+    <string name="options_history">Води историју</string>
+    <string name="options_history_summary">Последњих 50 захтева: апликација, датотека, сервер и резултат. Историја остаје на овом уређају и брише се када је искључите.</string>
+    <string name="options_clear">Очисти историју</string>
+    <string name="options_diagnostics">Снимај дијагностички дневник</string>
+    <string name="options_diagnostics_summary">За тражење грешака. Садржи називе апликација, датотека и сервера, остаје на овом уређају док га не поделите и брише се када га искључите.</string>
+    <string name="options_log">Прикажи дневник</string>
+</resources>

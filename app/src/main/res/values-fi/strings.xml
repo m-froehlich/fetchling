@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Peruuta</string>
+    <string name="revoke">Kumoa lupa</string>
+    <string name="options">Asetukset</string>
+    <string name="confirm_title">Sallitaanko lataus?</string>
+    <string name="confirm_from">Lähde</string>
+    <string name="confirm_file">Tiedosto</string>
+    <string name="confirm_to">Sovellukselle</string>
+    <string name="confirm_no_name">(ei nimeä)</string>
+    <string name="confirm_once">Salli kerran</string>
+    <string name="confirm_always">Salli aina tälle sovellukselle</string>
+    <string name="confirm_decline">Hylkää</string>
+    <string name="download_for">Sovellus: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Käynnissä olevat lataukset</string>
+    <string name="notification_several">Käynnissä olevat lataukset: %1$d</string>
+    <string name="main_tagline">Noutaa tiedostoja sovelluksille, joilla ei ole internetyhteyttä</string>
+    <string name="main_intro_title">Näin se toimii</string>
+    <string name="main_intro">Sovellus, jolla ei ole internetoikeutta, pyytää tiedostoa. Sinä päätät, ja Fetchling luovuttaa tiedoston. Täällä ei tarvitse määrittää mitään: kysymys ilmestyy itsestään, kun jokin sovellus tarvitsee tiedoston.</string>
+    <string name="main_downloads">Käynnissä nyt</string>
+    <string name="main_permissions">Aina sallitut</string>
+    <string name="main_permissions_empty">Ei sovelluksia. Jokaisen on kysyttävä joka kerta.</string>
+    <string name="main_history">Historia</string>
+    <string name="main_history_empty">Mitään ei ole vielä ladattu.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Näytä kaikki (%1$d)</string>
+    <string name="main_history_less">Näytä vähemmän</string>
+    <string name="main_promises">Tähän voit luottaa</string>
+    <string name="main_promises_text">Fetchling ei lähetä mitään verkkoon.\nSe ei lataa mitään ilman pyyntöä.\nSe ei säilytä kopioita tiedostoista.\nSe ei muodosta yhteyttä kotiverkkoosi.</string>
+    <string name="main_source">Näytä lähdekoodi</string>
+    <string name="result_declined">hylätty</string>
+    <string name="result_cancelled">peruutettu</string>
+    <string name="result_blocked">estetty</string>
+    <string name="result_network">yhteys katkesi</string>
+    <string name="result_failed">epäonnistui</string>
+    <string name="options_notifications_summary">Käynnissä olevat lataukset voidaan näyttää ilmoituksena, jossa on edistyminen ja peruutuspainike.</string>
+    <string name="options_notifications">Salli ilmoitukset</string>
+    <string name="options_strict">Vain yksinkertaiset osoitteet</string>
+    <string name="options_strict_summary">Hylkää osoitteet, joissa on parametreja (merkin ”?” jälkeen) ja joihin sovellus voisi piilottaa tietoja. Jotkin lataukset eivät toimi ilman niitä.</string>
+    <string name="options_history">Pidä historiaa</string>
+    <string name="options_history_summary">Viimeiset 50 pyyntöä: sovellus, tiedosto, palvelin ja tulos. Historia pysyy tällä laitteella ja poistetaan, kun kytket sen pois.</string>
+    <string name="options_clear">Tyhjennä historia</string>
+    <string name="options_diagnostics">Tallenna diagnostiikkaloki</string>
+    <string name="options_diagnostics_summary">Vikojen etsimiseen. Loki sisältää sovellusten, tiedostojen ja palvelinten nimiä, pysyy tällä laitteella, ellet jaa sitä, ja poistetaan, kun kytket sen pois.</string>
+    <string name="options_log">Näytä loki</string>
+</resources>

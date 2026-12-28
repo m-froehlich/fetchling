@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Скасувати</string>
+    <string name="revoke">Відкликати</string>
+    <string name="options">Параметри</string>
+    <string name="confirm_title">Дозволити завантаження?</string>
+    <string name="confirm_from">Звідки</string>
+    <string name="confirm_file">Файл</string>
+    <string name="confirm_to">Для застосунку</string>
+    <string name="confirm_no_name">(без назви)</string>
+    <string name="confirm_once">Дозволити один раз</string>
+    <string name="confirm_always">Завжди дозволяти цьому застосунку</string>
+    <string name="confirm_decline">Відхилити</string>
+    <string name="download_for">Застосунок: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Поточні завантаження</string>
+    <string name="notification_several">Поточні завантаження: %1$d</string>
+    <string name="main_tagline">Завантажує файли для застосунків без доступу до інтернету</string>
+    <string name="main_intro_title">Як це працює</string>
+    <string name="main_intro">Застосунок без дозволу на інтернет просить файл. Ви вирішуєте, і Fetchling передає файл. Тут нічого не треба налаштовувати: запитання з’явиться саме, щойно застосунку знадобиться файл.</string>
+    <string name="main_downloads">Зараз завантажується</string>
+    <string name="main_permissions">Завжди дозволено</string>
+    <string name="main_permissions_empty">Жодному застосунку. Кожен має питати щоразу.</string>
+    <string name="main_history">Історія</string>
+    <string name="main_history_empty">Поки що нічого не завантажено.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Показати все (%1$d)</string>
+    <string name="main_history_less">Показати менше</string>
+    <string name="main_promises">На що можна покластися</string>
+    <string name="main_promises_text">Fetchling нічого не надсилає.\nВін нічого не завантажує без запиту.\nВін не зберігає копій файлів.\nВін не підключається до вашої домашньої мережі.</string>
+    <string name="main_source">Переглянути вихідний код</string>
+    <string name="result_declined">відхилено</string>
+    <string name="result_cancelled">скасовано</string>
+    <string name="result_blocked">заблоковано</string>
+    <string name="result_network">з’єднання втрачено</string>
+    <string name="result_failed">помилка</string>
+    <string name="options_notifications_summary">Поточні завантаження можна показувати у сповіщенні з перебігом і кнопкою скасування.</string>
+    <string name="options_notifications">Дозволити сповіщення</string>
+    <string name="options_strict">Лише прості адреси</string>
+    <string name="options_strict_summary">Відхиляє адреси з параметрами (після знака «?»), у яких застосунок міг би сховати дані. Деякі завантаження без них не працюють.</string>
+    <string name="options_history">Вести історію</string>
+    <string name="options_history_summary">Останні 50 запитів: застосунок, файл, сервер і результат. Історія залишається на цьому пристрої та видаляється після вимкнення.</string>
+    <string name="options_clear">Очистити історію</string>
+    <string name="options_diagnostics">Записувати журнал діагностики</string>
+    <string name="options_diagnostics_summary">Для пошуку помилок. Містить назви застосунків, файлів і серверів, залишається на цьому пристрої, доки ви ним не поділитеся, і видаляється після вимкнення.</string>
+    <string name="options_log">Показати журнал</string>
+</resources>

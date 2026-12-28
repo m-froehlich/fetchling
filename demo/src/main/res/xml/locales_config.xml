@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The languages of the apps, for choosing one per app in Android's settings (from Android 13 on). -->
+<!-- The languages of the app, for choosing one per app in Android's settings (from Android 13 on). -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="de" />

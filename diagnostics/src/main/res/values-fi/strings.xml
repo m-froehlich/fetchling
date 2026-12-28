@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostiikkaloki</string>
+    <string name="diagnostics_share">Jaa</string>
+    <string name="diagnostics_copy">Kopioi</string>
+    <string name="diagnostics_clear">Tyhjennä</string>
+</resources>

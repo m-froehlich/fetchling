@@ -38,6 +38,9 @@ why that happened the last times. Off by default in Fetchling, always on in the 
 
 ## Pitfalls
 
+- **Indonesian lives in `values-in`**, the old code that Android expects for resources, but is `id` in `locales_config.xml`.
+- **New texts need all 32 languages.** Lint fails on a missing one. Names are never put into the middle of a sentence, as many
+  languages would have to inflect them.
 - **Android freezes the client, not the bridge.** See `contract/SPEC.md`, section 7. `KeepAliveService` in the demo prevents it.
 - **One connection pool per download.** With a shared pool that keeps no idle connections, OkHttp closed connections too early, and
   about 8 % of small downloads failed. The test `deliversManySmallFiles` guards against that.

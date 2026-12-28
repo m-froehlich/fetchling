@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostika jurnali</string>
+    <string name="diagnostics_share">Ulashish</string>
+    <string name="diagnostics_copy">Nusxalash</string>
+    <string name="diagnostics_clear">Tozalash</string>
+</resources>

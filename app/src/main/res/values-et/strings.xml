@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Loobu</string>
+    <string name="revoke">Tühista luba</string>
+    <string name="options">Valikud</string>
+    <string name="confirm_title">Kas lubada allalaadimine?</string>
+    <string name="confirm_from">Allikas</string>
+    <string name="confirm_file">Fail</string>
+    <string name="confirm_to">Rakendusele</string>
+    <string name="confirm_no_name">(nimeta)</string>
+    <string name="confirm_once">Luba üks kord</string>
+    <string name="confirm_always">Luba sellele rakendusele alati</string>
+    <string name="confirm_decline">Keeldu</string>
+    <string name="download_for">Rakendus: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Käimasolevad allalaadimised</string>
+    <string name="notification_several">Käimasolevad allalaadimised: %1$d</string>
+    <string name="main_tagline">Toob faile rakendustele, millel pole internetiühendust</string>
+    <string name="main_intro_title">Kuidas see töötab</string>
+    <string name="main_intro">Rakendus, millel pole internetiluba, küsib faili. Sina otsustad ja Fetchling annab faili edasi. Siin pole midagi seadistada: küsimus ilmub ise, niipea kui mõni rakendus faili vajab.</string>
+    <string name="main_downloads">Praegu käimas</string>
+    <string name="main_permissions">Alati lubatud</string>
+    <string name="main_permissions_empty">Mitte ükski rakendus. Igaüks peab iga kord küsima.</string>
+    <string name="main_history">Ajalugu</string>
+    <string name="main_history_empty">Veel pole midagi alla laaditud.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Näita kõiki (%1$d)</string>
+    <string name="main_history_less">Näita vähem</string>
+    <string name="main_promises">Millele võid kindel olla</string>
+    <string name="main_promises_text">Fetchling ei laadi midagi üles.\nSee ei laadi ilma päringuta midagi alla.\nSee ei säilita failidest koopiaid.\nSee ei loo ühendust sinu koduvõrguga.</string>
+    <string name="main_source">Vaata lähtekoodi</string>
+    <string name="result_declined">keeldutud</string>
+    <string name="result_cancelled">tühistatud</string>
+    <string name="result_blocked">blokeeritud</string>
+    <string name="result_network">ühendus katkes</string>
+    <string name="result_failed">ebaõnnestus</string>
+    <string name="options_notifications_summary">Käimasolevaid allalaadimisi saab näidata teavitusena koos edenemise ja tühistamisnupuga.</string>
+    <string name="options_notifications">Luba teavitused</string>
+    <string name="options_strict">Ainult lihtsad aadressid</string>
+    <string name="options_strict_summary">Keeldub parameetritega aadressidest (pärast märki „?“), millesse rakendus võiks andmeid peita. Mõni allalaadimine ilma nendeta ei tööta.</string>
+    <string name="options_history">Pea ajalugu</string>
+    <string name="options_history_summary">Viimased 50 päringut: rakendus, fail, server ja tulemus. Ajalugu jääb sellesse seadmesse ja kustutatakse, kui selle välja lülitad.</string>
+    <string name="options_clear">Tühjenda ajalugu</string>
+    <string name="options_diagnostics">Salvesta diagnostikalogi</string>
+    <string name="options_diagnostics_summary">Vigade otsimiseks. Logi sisaldab rakenduste, failide ja serverite nimesid, jääb sellesse seadmesse, kuni sa seda ei jaga, ja kustutatakse, kui selle välja lülitad.</string>
+    <string name="options_log">Näita logi</string>
+</resources>

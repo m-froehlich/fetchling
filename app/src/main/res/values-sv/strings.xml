@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Avbryt</string>
+    <string name="revoke">Återkalla</string>
+    <string name="options">Alternativ</string>
+    <string name="confirm_title">Tillåta nedladdningen?</string>
+    <string name="confirm_from">Från</string>
+    <string name="confirm_file">Fil</string>
+    <string name="confirm_to">Till appen</string>
+    <string name="confirm_no_name">(utan namn)</string>
+    <string name="confirm_once">Tillåt en gång</string>
+    <string name="confirm_always">Tillåt alltid den här appen</string>
+    <string name="confirm_decline">Neka</string>
+    <string name="download_for">för %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Pågående nedladdningar</string>
+    <string name="notification_several">Pågående nedladdningar: %1$d</string>
+    <string name="main_tagline">Hämtar filer åt appar utan internetåtkomst</string>
+    <string name="main_intro_title">Så fungerar det</string>
+    <string name="main_intro">En app utan internetbehörighet ber om en fil. Du bestämmer, och Fetchling lämnar över filen. Här finns inget att ställa in: frågan visas av sig själv så snart en app behöver en fil.</string>
+    <string name="main_downloads">Pågår nu</string>
+    <string name="main_permissions">Alltid tillåtna</string>
+    <string name="main_permissions_empty">Ingen app. Varje app måste fråga varje gång.</string>
+    <string name="main_history">Historik</string>
+    <string name="main_history_empty">Inget har laddats ner ännu.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Visa alla (%1$d)</string>
+    <string name="main_history_less">Visa färre</string>
+    <string name="main_promises">Det här kan du lita på</string>
+    <string name="main_promises_text">Fetchling laddar inte upp något.\nDen laddar inte ner något utan en begäran.\nDen behåller ingen kopia av filerna.\nDen ansluter inte till ditt hemnätverk.</string>
+    <string name="main_source">Visa källkoden</string>
+    <string name="result_declined">nekad</string>
+    <string name="result_cancelled">avbruten</string>
+    <string name="result_blocked">blockerad</string>
+    <string name="result_network">anslutningen bröts</string>
+    <string name="result_failed">misslyckades</string>
+    <string name="options_notifications_summary">Pågående nedladdningar kan visas som en avisering med förlopp och en knapp för att avbryta.</string>
+    <string name="options_notifications">Tillåt aviseringar</string>
+    <string name="options_strict">Endast enkla adresser</string>
+    <string name="options_strict_summary">Nekar adresser med parametrar (efter ett ”?”), där en app skulle kunna gömma data. Vissa nedladdningar fungerar inte utan dem.</string>
+    <string name="options_history">Spara historik</string>
+    <string name="options_history_summary">De senaste 50 begärandena med app, fil, värd och resultat. Historiken stannar på den här enheten och raderas när du stänger av den.</string>
+    <string name="options_clear">Rensa historiken</string>
+    <string name="options_diagnostics">Spela in en diagnostiklogg</string>
+    <string name="options_diagnostics_summary">För felsökning. Den innehåller namn på appar, filer och värdar, stannar på den här enheten så länge du inte delar den och raderas när du stänger av den.</string>
+    <string name="options_log">Visa loggen</string>
+</resources>

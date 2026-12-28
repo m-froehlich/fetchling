@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Anuluj</string>
+    <string name="revoke">Cofnij zgodę</string>
+    <string name="options">Opcje</string>
+    <string name="confirm_title">Zezwolić na pobieranie?</string>
+    <string name="confirm_from">Skąd</string>
+    <string name="confirm_file">Plik</string>
+    <string name="confirm_to">Do aplikacji</string>
+    <string name="confirm_no_name">(bez nazwy)</string>
+    <string name="confirm_once">Zezwól raz</string>
+    <string name="confirm_always">Zawsze zezwalaj tej aplikacji</string>
+    <string name="confirm_decline">Odrzuć</string>
+    <string name="download_for">Aplikacja: %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Trwające pobierania</string>
+    <string name="notification_several">Trwające pobierania: %1$d</string>
+    <string name="main_tagline">Pobiera pliki dla aplikacji bez dostępu do internetu</string>
+    <string name="main_intro_title">Jak to działa</string>
+    <string name="main_intro">Aplikacja bez uprawnienia do internetu prosi o plik. Decyzja należy do Ciebie, a Fetchling przekazuje plik. Nie trzeba tu niczego ustawiać: pytanie pojawia się samo, gdy tylko jakaś aplikacja potrzebuje pliku.</string>
+    <string name="main_downloads">W toku</string>
+    <string name="main_permissions">Zawsze dozwolone</string>
+    <string name="main_permissions_empty">Żadna aplikacja. Każda musi pytać za każdym razem.</string>
+    <string name="main_history">Historia</string>
+    <string name="main_history_empty">Niczego jeszcze nie pobrano.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Pokaż wszystko (%1$d)</string>
+    <string name="main_history_less">Pokaż mniej</string>
+    <string name="main_promises">Na czym możesz polegać</string>
+    <string name="main_promises_text">Fetchling niczego nie wysyła.\nNiczego nie pobiera bez prośby.\nNie zachowuje kopii plików.\nNie łączy się z Twoją siecią domową.</string>
+    <string name="main_source">Zobacz kod źródłowy</string>
+    <string name="result_declined">odrzucono</string>
+    <string name="result_cancelled">anulowano</string>
+    <string name="result_blocked">zablokowano</string>
+    <string name="result_network">utracono połączenie</string>
+    <string name="result_failed">niepowodzenie</string>
+    <string name="options_notifications_summary">Trwające pobierania mogą być widoczne jako powiadomienie z postępem i przyciskiem anulowania.</string>
+    <string name="options_notifications">Zezwól na powiadomienia</string>
+    <string name="options_strict">Tylko proste adresy</string>
+    <string name="options_strict_summary">Odrzuca adresy z parametrami (po znaku „?”), w których aplikacja mogłaby ukryć dane. Niektóre pobierania bez nich nie działają.</string>
+    <string name="options_history">Prowadź historię</string>
+    <string name="options_history_summary">Ostatnie 50 próśb: aplikacja, plik, host i wynik. Historia pozostaje na tym urządzeniu i jest usuwana po wyłączeniu.</string>
+    <string name="options_clear">Wyczyść historię</string>
+    <string name="options_diagnostics">Zapisuj dziennik diagnostyczny</string>
+    <string name="options_diagnostics_summary">Do szukania błędów. Zawiera nazwy aplikacji, plików i hostów, pozostaje na tym urządzeniu, dopóki go nie udostępnisz, i jest usuwany po wyłączeniu.</string>
+    <string name="options_log">Pokaż dziennik</string>
+</resources>

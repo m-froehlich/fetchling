@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Cancelar</string>
+    <string name="revoke">Revocar</string>
+    <string name="options">Opciones</string>
+    <string name="confirm_title">¿Permitir la descarga?</string>
+    <string name="confirm_from">Desde</string>
+    <string name="confirm_file">Archivo</string>
+    <string name="confirm_to">Para la aplicación</string>
+    <string name="confirm_no_name">(sin nombre)</string>
+    <string name="confirm_once">Permitir una vez</string>
+    <string name="confirm_always">Permitir siempre a esta aplicación</string>
+    <string name="confirm_decline">Rechazar</string>
+    <string name="download_for">para %1$s</string>
+    <string name="download_progress">%1$s, %2$s / %3$s</string>
+    <string name="notification_channel">Descargas en curso</string>
+    <string name="notification_several">Descargas en curso: %1$d</string>
+    <string name="main_tagline">Trae archivos para aplicaciones sin acceso a internet</string>
+    <string name="main_intro_title">Cómo funciona</string>
+    <string name="main_intro">Una aplicación sin permiso de internet pide un archivo. Tú decides, y Fetchling le entrega el archivo. Aquí no hay nada que configurar: la pregunta aparece sola en cuanto una aplicación necesita un archivo.</string>
+    <string name="main_downloads">En curso</string>
+    <string name="main_permissions">Siempre permitidas</string>
+    <string name="main_permissions_empty">Ninguna aplicación. Cada una tiene que preguntar siempre.</string>
+    <string name="main_history">Historial</string>
+    <string name="main_history_empty">Todavía no se ha descargado nada.</string>
+    <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Mostrar todo (%1$d)</string>
+    <string name="main_history_less">Mostrar menos</string>
+    <string name="main_promises">En qué puedes confiar</string>
+    <string name="main_promises_text">Fetchling no sube nada.\nNo descarga nada sin una solicitud.\nNo guarda ninguna copia de los archivos.\nNo se conecta a tu red doméstica.</string>
+    <string name="main_source">Ver el código fuente</string>
+    <string name="result_declined">rechazada</string>
+    <string name="result_cancelled">cancelada</string>
+    <string name="result_blocked">bloqueada</string>
+    <string name="result_network">conexión perdida</string>
+    <string name="result_failed">fallida</string>
+    <string name="options_notifications_summary">Las descargas en curso se pueden mostrar como notificación, con su progreso y un botón para cancelarlas.</string>
+    <string name="options_notifications">Permitir notificaciones</string>
+    <string name="options_strict">Solo direcciones simples</string>
+    <string name="options_strict_summary">Rechaza direcciones con parámetros (después de un «?»), en los que una aplicación podría ocultar datos. Algunas descargas no funcionan sin ellos.</string>
+    <string name="options_history">Guardar un historial</string>
+    <string name="options_history_summary">Las últimas 50 solicitudes con aplicación, archivo, servidor y resultado. Permanece en este dispositivo y se elimina al desactivarlo.</string>
+    <string name="options_clear">Borrar el historial</string>
+    <string name="options_diagnostics">Grabar un registro de diagnóstico</string>
+    <string name="options_diagnostics_summary">Para buscar fallos. Contiene los nombres de aplicaciones, archivos y servidores, permanece en este dispositivo mientras no lo compartas y se elimina al desactivarlo.</string>
+    <string name="options_log">Mostrar el registro</string>
+</resources>

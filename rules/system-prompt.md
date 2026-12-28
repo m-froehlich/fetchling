@@ -16,6 +16,8 @@ Oberfläche enthalten nichts, das nur für einen bestimmten Client gilt.
 # Bauen / Testen
 
 - Nur Release-Builds bauen und herausgeben, auch von der Demo-App; keine Debug-Builds.
+- Fertige APKs bleiben, wo Gradle sie ablegt: `app/build/outputs/apk/release/Fetchling.apk` und
+  `demo/build/outputs/apk/release/Fetchling-Demo.apk`. Keine eigenen Ordner je Version anlegen.
 - Gerätetests macht der Nutzer mit fertigen APKs und dem Diagnoselog; es ist kein Handy angeschlossen und kein Emulator da.
 - Die Zugangsdaten in `keystore.properties` nie anzeigen oder auslesen; nur Gradle liest sie.
 

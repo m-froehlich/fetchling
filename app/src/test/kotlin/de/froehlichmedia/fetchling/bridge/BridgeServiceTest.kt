@@ -171,6 +171,30 @@ class BridgeServiceTest
     }
     
     @Test
+    fun remembersWhatHappenedWithoutTheWholeAddress()
+    {
+        test.install(10001, "a.client", "Client")
+        test.server.enqueue(MockResponse().setBody("contents"))
+        val callback = TestCallback()
+        test.fetch(10001, callback, "/secret/file.zip?data=words")
+        test.waiting().allow()
+        callback.await()
+        test.fetch(10001, TestCallback())
+        test.waiting().decline()
+        val entries = History(test.context).entries()
+        assertEquals(listOf(IDownloadBridge.STATUS_DECLINED, IDownloadBridge.STATUS_OK), entries.map { it.status })
+        assertEquals(History.Entry(entries[1].time, "Client", "file.zip", "localhost:${test.server.port}", 0, 8), entries[1])
+    }
+    
+    @Test
+    fun keepsOnlyTheNewestEntries()
+    {
+        val history = History(test.context)
+        repeat(60) { history.add(History.Entry(it.toLong(), "Client", "file", "host.example", 0, 1)) }
+        assertEquals((59L downTo 10L).toList(), history.entries().map { it.time })
+    }
+    
+    @Test
     fun refusesUnknownCallers()
     {
         val callback = TestCallback()

@@ -1,31 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Fetchling" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
-        <item name="android:windowLightStatusBar">true</item>
-    </style>
+    <style name="Theme.Fetchling" parent="Theme.Design" />
 
-    <style name="Theme.Fetchling.Dialog" parent="@android:style/Theme.DeviceDefault.Light.Dialog.NoActionBar" />
-
-    <style name="Text" parent="">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
-        <item name="android:textAlignment">viewStart</item>
-    </style>
-
-    <style name="Text.Title">
-        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
-    </style>
-
-    <style name="Text.Heading">
-        <item name="android:layout_marginTop">24dp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:accessibilityHeading" tools:targetApi="p" xmlns:tools="http://schemas.android.com/tools">true</item>
-    </style>
-
-    <style name="Text.Secondary">
-        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
-    </style>
+    <style name="Theme.Fetchling.Dialog" parent="Theme.Design.Dialog" />
 
 </resources>

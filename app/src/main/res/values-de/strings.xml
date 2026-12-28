@@ -2,31 +2,53 @@
 <resources>
     <string name="cancel">Abbrechen</string>
     <string name="revoke">Entziehen</string>
+    <string name="options">Optionen</string>
 
-    <string name="confirm_title">%1$s möchte eine Datei herunterladen</string>
+    <string name="confirm_title">Download erlauben?</string>
+    <string name="confirm_from">Von</string>
     <string name="confirm_file">Datei</string>
-    <string name="confirm_host">Von</string>
+    <string name="confirm_to">An die App</string>
     <string name="confirm_no_name">(ohne Namen)</string>
     <string name="confirm_once">Einmal erlauben</string>
     <string name="confirm_always">Dieser App immer erlauben</string>
     <string name="confirm_decline">Ablehnen</string>
 
     <string name="download_for">für %1$s</string>
-    <string name="download_percent">%1$s (%2$d %%)</string>
+    <string name="download_progress">%1$s, %2$s von %3$s</string>
     <string name="notification_channel">Laufende Downloads</string>
     <string name="notification_several">Laufende Downloads: %1$d</string>
 
-    <string name="main_version">Version %1$s</string>
-    <string name="main_intro">Fetchling lädt Dateien für Apps herunter, die keine Internet-Berechtigung haben. Eine App fragt an, du entscheidest, und Fetchling reicht die Datei weiter. Es behält keine Kopie und tut ohne Anfrage nichts.</string>
-    <string name="main_notifications">Laufende Downloads als Benachrichtigung zeigen</string>
-    <string name="main_downloads">Laufende Downloads</string>
-    <string name="main_downloads_empty">Zurzeit keine.</string>
-    <string name="main_permissions">Immer erlaubte Apps</string>
-    <string name="main_permissions_empty">Keine. Jede App muss jedes Mal fragen.</string>
-    <string name="main_options">Optionen</string>
-    <string name="main_strict">Nur einfache Adressen</string>
-    <string name="main_strict_summary">Lehnt Adressen mit Parametern (hinter einem „?“) ab, in denen eine App Daten verstecken könnte. Manche Downloads funktionieren nicht ohne sie.</string>
-    <string name="main_diagnostics">Diagnoselog aufzeichnen</string>
-    <string name="main_diagnostics_summary">Für die Fehlersuche. Es enthält die Namen von Apps, Dateien und Hosts, bleibt auf diesem Gerät, solange du es nicht teilst, und wird beim Ausschalten gelöscht.</string>
-    <string name="main_log">Log anzeigen</string>
+    <string name="main_tagline">Holt Dateien für Apps ohne Internetzugriff</string>
+    <string name="main_intro_title">So funktioniert es</string>
+    <string name="main_intro">Eine App ohne Internet-Berechtigung fragt nach einer Datei. Du entscheidest, und Fetchling reicht die Datei weiter. Hier ist nichts einzurichten: Die Frage erscheint von selbst, sobald eine App eine Datei braucht.</string>
+    <string name="main_downloads">Läuft gerade</string>
+    <string name="main_permissions">Immer erlaubt</string>
+    <string name="main_permissions_empty">Keine App. Jede muss jedes Mal fragen.</string>
+    <string name="main_history">Verlauf</string>
+    <string name="main_history_empty">Bisher wurde nichts heruntergeladen.</string>
+    <string name="main_history_entry">%1$s von %2$s\n%3$s, %4$s</string>
+    <string name="main_history_all">Alle %1$d anzeigen</string>
+    <string name="main_history_less">Weniger anzeigen</string>
+    <string name="main_promises">Worauf du dich verlassen kannst</string>
+    <string name="main_promises_text">Fetchling lädt nichts hoch.\nEs lädt nichts ohne Anfrage herunter.\nEs behält keine Kopie der Dateien.\nEs verbindet sich nicht mit deinem Heimnetz.</string>
+    <string name="main_source">Quellcode ansehen</string>
+
+    <string name="result_declined">abgelehnt</string>
+    <string name="result_cancelled">abgebrochen</string>
+    <string name="result_blocked">verweigert</string>
+    <string name="result_network">Verbindung verloren</string>
+    <string name="result_failed">fehlgeschlagen</string>
+
+    <string name="options_notifications_summary">Laufende Downloads lassen sich als Benachrichtigung zeigen, mit Fortschritt und einem Knopf zum Abbrechen.</string>
+    <string name="options_notifications">Benachrichtigungen erlauben</string>
+    <string name="options_strict">Nur einfache Adressen</string>
+    <string name="options_strict_summary">Lehnt Adressen mit Parametern (hinter einem „?“) ab, in denen eine App Daten verstecken könnte. Manche Downloads funktionieren nicht ohne sie.</string>
+    <string name="options_history">Verlauf führen</string>
+    <string name="options_history_summary">Die letzten 50 Anfragen mit App, Datei, Host und Ergebnis. Er bleibt auf diesem Gerät und wird beim Ausschalten gelöscht.</string>
+    <string name="options_clear">Verlauf leeren</string>
+    <string name="options_diagnostics">Diagnoselog aufzeichnen</string>
+    <string name="options_diagnostics_summary">Für die Fehlersuche. Es enthält die Namen von Apps, Dateien und Hosts, bleibt auf diesem Gerät, solange du es nicht teilst, und wird beim Ausschalten gelöscht.</string>
+    <string name="options_log">Log anzeigen</string>
+    <string name="options_version">Fetchling %1$s, freie Software unter der GPL 3.0</string>
+    <string name="options_licenses">Enthält OkHttp, Okio und die Kotlin-Bibliothek (Apache License 2.0)</string>
 </resources>

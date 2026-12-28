@@ -148,3 +148,16 @@ of both apps show what happened:
 6. Flight mode during a download ends as a network error after at most a minute, and resuming works.
 7. The demo is killed during a download: Fetchling stops as well.
 8. An address in the home network, such as `https://192.168.178.1/`, is refused.
+
+## 12. Appearance and version (user decisions 2026-12-28)
+
+- The first release is **1.0.0**: a version below 1 looks unfinished, and the contract is frozen with it.
+- The appearance is meant to inspire trust: solid and technical, neither home-made nor showy. One accent colour, no effects, names of
+  files and hosts in a fixed-width font.
+- The confirmation shows the way of the file, from the host to the app, as a line in one direction.
+- A **history** of the last 50 requests lets everyone check what went through the bridge. On by default, on the device only, can be
+  cleared and switched off.
+- No UI library: the app stays small and easy to review.
+
+**Open on the device (1.0.0):** the look of all windows in light and dark mode, revoking a permission, cancelling in Fetchling.
+Afterwards screenshots for the store.

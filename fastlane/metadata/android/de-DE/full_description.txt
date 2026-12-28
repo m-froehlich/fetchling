@@ -5,6 +5,7 @@ Eine App fragt nach einer Datei, und Fetchling fragt dich: welche App, welche Da
 * Nur Downloads: keine Uploads, keine Cookies, keine Anmeldungen, keine Telemetrie
 * Nur verschlüsselte Verbindungen, und keine in dein Heimnetz
 * Behält keine Kopie der Dateien
+* Ein Verlauf zeigt, welche App was geladen hat; er bleibt auf deinem Gerät
 * Tut ohne Anfrage nichts, weder im Hintergrund noch nach einem Neustart
 * Setzt abgebrochene Downloads fort
 

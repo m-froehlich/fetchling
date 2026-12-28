@@ -33,6 +33,7 @@ class BridgeService : Service()
 {
     private val main = Handler(Looper.getMainLooper())
     private val settings by lazy { Settings(this) }
+    private val history by lazy { History(this) }
     private val notifications by lazy { DownloadNotification(this) }
     private val onChange = Runnable { showProgress() }
     private var inForeground = false
@@ -81,7 +82,7 @@ class BridgeService : Service()
         }
         lateinit var request: BridgeRequest
         val downloader = Downloader(httpClient, strict) { request.log(it) }
-        request = BridgeRequest(client, address, offset, callback, downloader)
+        request = BridgeRequest(client, address, offset, callback, downloader, ::remember)
         request.log("${client.label} wants ${DisplayText.fileName(address)} from ${address.host} at $offset, allowed: ${settings.isAllowed(client)}")
         if (!Requests.add(request))
         {
@@ -98,6 +99,17 @@ class BridgeService : Service()
             ask(request, callback)
         }
         return request.handle
+    }
+    
+    private fun remember(request: BridgeRequest, status: Int)
+    {
+        // The client only came too often; the user has seen nothing of it.
+        if (status != IDownloadBridge.STATUS_BUSY)
+        {
+            val file = DisplayText.fileName(request.url)
+            val host = DisplayText.host(request.url)
+            history.add(History.Entry(System.currentTimeMillis(), request.client.label, file, host, status, request.totalSize))
+        }
     }
     
     /** Android does not let this app open a window from here, so the client does it with this PendingIntent. */

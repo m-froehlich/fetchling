@@ -9,6 +9,7 @@ most of the code implements one of its rules.
 | `app`      | Fetchling                                                                                                 | GPL-3.0    |
 | `demo`     | A client; `BridgeClient` and `PartialFile` are the template for other apps                                | Apache-2.0 |
 | `diagnostics` | The diagnostic log and its window, used by both apps                                                 | Apache-2.0 |
+| `design`   | Colours, icons and styles of both apps; resources only                                                    | Apache-2.0 |
 
 ## Fetchling (`app`)
 
@@ -18,12 +19,14 @@ most of the code implements one of its rules.
     cannot get around it.
   - `Downloader` does one download: redirects, ranges, status. OkHttp follows no redirect by itself, so that every hop is checked.
 - **`bridge`** is the Android side.
-  - `BridgeService` is the entry point for clients, `Client` identifies them, `Settings` holds the permanent permissions.
+  - `BridgeService` is the entry point for clients, `Client` identifies them, `Settings` holds the permanent permissions,
+    `History` the last 50 requests.
   - `BridgeRequest` is one request with its states WAITING, RUNNING and ENDED. All ways to its end lead through `finish()`, so that
     a client is told exactly once.
   - `Requests` holds the active requests in memory. Nothing survives the process.
   - `PipeOutput` writes to the client without blocking for good if it does not read.
-- **`ui`**: `ConfirmActivity` asks the user, `MainActivity` shows downloads, permissions and options. Framework widgets only.
+- **`ui`**: `ConfirmActivity` asks the user, `MainActivity` shows downloads, permissions and history, `OptionsActivity`
+  the rest. Framework widgets only, with colours and shapes from `design`.
 
 The only library in the APK besides Kotlin's is OkHttp. `HttpURLConnection` would have saved it, but offers no way to check the
 address a connection really goes to.

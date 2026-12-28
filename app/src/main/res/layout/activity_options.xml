@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/Text.Title"
+            android:text="@string/options" />
+
+        <LinearLayout
+            android:id="@+id/options_notifications_card"
+            style="@style/Card">
+
+            <TextView
+                style="@style/Text"
+                android:text="@string/options_notifications_summary" />
+
+            <Button
+                android:id="@+id/options_notifications"
+                style="@style/Button"
+                android:layout_marginTop="12dp"
+                android:text="@string/options_notifications" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <Switch
+                android:id="@+id/options_strict"
+                style="@style/Option"
+                android:text="@string/options_strict" />
+
+            <TextView
+                style="@style/Text.Secondary"
+                android:text="@string/options_strict_summary" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <Switch
+                android:id="@+id/options_history"
+                style="@style/Option"
+                android:text="@string/options_history" />
+
+            <TextView
+                style="@style/Text.Secondary"
+                android:text="@string/options_history_summary" />
+
+            <Button
+                android:id="@+id/options_clear"
+                style="@style/Button"
+                android:layout_marginTop="12dp"
+                android:text="@string/options_clear" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <Switch
+                android:id="@+id/options_diagnostics"
+                style="@style/Option"
+                android:text="@string/options_diagnostics" />
+
+            <TextView
+                style="@style/Text.Secondary"
+                android:text="@string/options_diagnostics_summary" />
+
+            <Button
+                android:id="@+id/options_log"
+                style="@style/Button"
+                android:layout_marginTop="12dp"
+                android:text="@string/options_log" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/options_version"
+            style="@style/Text.Secondary"
+            android:layout_marginTop="16dp"
+            android:textAlignment="center" />
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:textAlignment="center"
+            android:text="@string/options_licenses" />
+
+    </LinearLayout>
+
+</ScrollView>

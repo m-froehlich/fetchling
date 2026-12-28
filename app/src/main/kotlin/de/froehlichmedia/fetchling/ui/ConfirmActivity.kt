@@ -6,8 +6,6 @@ package de.froehlichmedia.fetchling.ui
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.WindowManager
@@ -44,8 +42,8 @@ class ConfirmActivity : Activity()
         setFinishOnTouchOutside(false)
         
         val client = request.client
-        findViewById<ImageView>(R.id.confirm_icon).setImageDrawable(icon(client.apps.first().packageName))
-        text(R.id.confirm_title, getString(R.string.confirm_title, client.label))
+        findViewById<ImageView>(R.id.confirm_icon).setImageDrawable(Rows.icon(this, client.apps.first().packageName))
+        text(R.id.confirm_app, client.label)
         text(R.id.confirm_package, client.apps.joinToString("\n") { it.packageName })
         text(R.id.confirm_file, DisplayText.fileName(request.url).ifEmpty { getString(R.string.confirm_no_name) })
         text(R.id.confirm_host, DisplayText.host(request.url))
@@ -64,15 +62,6 @@ class ConfirmActivity : Activity()
     private fun text(id: Int, value: String)
     {
         findViewById<TextView>(id).text = value
-    }
-    
-    private fun icon(packageName: String): Drawable = try
-    {
-        packageManager.getApplicationIcon(packageName)
-    }
-    catch (_: PackageManager.NameNotFoundException)
-    {
-        packageManager.defaultActivityIcon
     }
     
     private fun answer(action: () -> Unit)

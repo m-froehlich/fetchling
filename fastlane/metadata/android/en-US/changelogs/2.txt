@@ -1,1 +1,0 @@
-Downloads go on while the screen is off.

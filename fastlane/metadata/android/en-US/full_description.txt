@@ -5,6 +5,7 @@ An app asks for a file, and Fetchling asks you: which app, which file, from whic
 * Downloads only: no uploads, no cookies, no logins, no telemetry
 * Encrypted connections only, and none into your home network
 * Keeps no copy of the files
+* A history shows which app has downloaded what; it stays on your device
 * Does nothing without a request, neither in the background nor after a restart
 * Resumes interrupted downloads
 

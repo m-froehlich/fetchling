@@ -2,7 +2,7 @@
 
 A small Android app that downloads files on behalf of apps that have no internet permission.
 
-**Status: in development.** App, demo and interface are there, but not yet released.
+**Status:** version 1.0.0 is about to be released.
 
 ## The idea
 
@@ -40,5 +40,6 @@ installed as they are.
 ## License
 
 - Fetchling: GPL-3.0-or-later, see [LICENSE](LICENSE).
-- The interface in `contract/`, the demo in `demo/` and the log in `diagnostics/`: Apache-2.0, see [contract/LICENSE](contract/LICENSE), so that any app can
+- The interface in `contract/`, the demo in `demo/`, the log in `diagnostics/` and the
+  design in `design/`: Apache-2.0, see [contract/LICENSE](contract/LICENSE), so that any app can
   adopt them.

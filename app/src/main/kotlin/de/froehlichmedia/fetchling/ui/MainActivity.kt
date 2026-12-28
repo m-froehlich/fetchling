@@ -3,66 +3,54 @@
 
 package de.froehlichmedia.fetchling.ui
 
-import android.Manifest
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.format.DateUtils
+import android.text.format.Formatter
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.Switch
+import android.widget.ProgressBar
 import android.widget.TextView
-import de.froehlichmedia.fetchling.BuildConfig
+import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.fetchling.R
+import de.froehlichmedia.fetchling.bridge.BridgeRequest
 import de.froehlichmedia.fetchling.bridge.DisplayText
 import de.froehlichmedia.fetchling.bridge.DownloadNotification
+import de.froehlichmedia.fetchling.bridge.History
 import de.froehlichmedia.fetchling.bridge.Requests
 import de.froehlichmedia.fetchling.bridge.Settings
-import de.froehlichmedia.fetchling.diagnostics.DiagnosticActivity
-import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
+import de.froehlichmedia.fetchling.design.R as Design
 
 /**
- * Explains the app, shows the running downloads and lets the user take back permissions.
+ * Shows what goes through the bridge: running downloads, permanent permissions and the history.
  */
 class MainActivity : Activity()
 {
     private val main = Handler(Looper.getMainLooper())
     private val settings by lazy { Settings(this) }
+    private val history by lazy { History(this) }
     private val refresh = Runnable { showDownloads() }
-    private val onChange = Runnable {
-        showDownloads()
-        showPermissions()
-    }
+    private val onChange = Runnable { showAll() }
+    
+    /** The rows of the running downloads. They stay while the progress changes, so that a tap on a button is never lost. */
+    private var downloads = emptyMap<Int, View>()
+    private var wholeHistory = false
     
     override fun onCreate(savedInstanceState: Bundle?)
     {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        findViewById<TextView>(R.id.main_version).text = getString(R.string.main_version, BuildConfig.VERSION_NAME)
-        findViewById<Switch>(R.id.main_strict).apply {
-            isChecked = settings.strict
-            setOnCheckedChangeListener { _, checked -> settings.strict = checked }
-        }
-        val log = findViewById<Button>(R.id.main_log)
-        log.isEnabled = DiagnosticLog.enabled
-        log.setOnClickListener { startActivity(Intent(this, DiagnosticActivity::class.java)) }
-        findViewById<Switch>(R.id.main_diagnostics).apply {
-            isChecked = DiagnosticLog.enabled
-            setOnCheckedChangeListener { _, checked ->
-                DiagnosticLog.enabled = checked
-                log.isEnabled = checked
-            }
-        }
-        findViewById<Button>(R.id.main_notifications).setOnClickListener {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            {
-                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
-            }
+        findViewById<View>(R.id.main_options).setOnClickListener { startActivity(Intent(this, OptionsActivity::class.java)) }
+        findViewById<View>(R.id.main_source).setOnClickListener { openSource() }
+        findViewById<View>(R.id.main_history_all).setOnClickListener {
+            wholeHistory = !wholeHistory
+            showHistory()
         }
     }
     
@@ -70,15 +58,7 @@ class MainActivity : Activity()
     {
         super.onStart()
         Requests.addListener(onChange)
-        onChange.run()
-    }
-    
-    override fun onResume()
-    {
-        super.onResume()
-        val missing = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        findViewById<View>(R.id.main_notifications).visibility = if (missing) View.VISIBLE else View.GONE
+        showAll()
     }
     
     override fun onStop()
@@ -88,22 +68,70 @@ class MainActivity : Activity()
         super.onStop()
     }
     
+    private fun openSource()
+    {
+        try
+        {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE)))
+        }
+        catch (_: ActivityNotFoundException)
+        {
+            // Without a browser there is nothing to open; the address is in the store entry as well.
+        }
+    }
+    
+    private fun showAll()
+    {
+        showDownloads()
+        showPermissions()
+        showHistory()
+        val used = settings.allowed().isNotEmpty() || history.entries().isNotEmpty() || downloads.isNotEmpty()
+        show(R.id.main_intro, !used)
+    }
+    
+    private fun show(id: Int, visible: Boolean)
+    {
+        findViewById<View>(id).visibility = if (visible) View.VISIBLE else View.GONE
+    }
+    
     private fun showDownloads()
     {
         main.removeCallbacks(refresh)
         val running = Requests.running()
-        val list = findViewById<LinearLayout>(R.id.main_downloads)
-        list.removeAllViews()
-        running.forEach { request ->
-            val name = DisplayText.fileName(request.url).ifEmpty { DisplayText.host(request.url) }
-            val percent = DownloadNotification.percent(request)
-            val title = if (percent == null) name else getString(R.string.download_percent, name, percent)
-            addRow(list, title, getString(R.string.download_for, request.client.label), R.string.cancel) { request.cancel() }
+        if (running.map { it.id } != downloads.keys.toList())
+        {
+            val list = findViewById<LinearLayout>(R.id.main_downloads)
+            list.removeAllViews()
+            downloads = running.associate { it.id to addDownload(list, it) }
         }
-        findViewById<View>(R.id.main_downloads_empty).visibility = if (running.isEmpty()) View.VISIBLE else View.GONE
+        running.forEach { showProgress(downloads.getValue(it.id), it) }
+        show(R.id.main_downloads_card, running.isNotEmpty())
         if (running.isNotEmpty())
         {
             main.postDelayed(refresh, REFRESH_MILLIS)
+        }
+    }
+    
+    private fun addDownload(list: LinearLayout, request: BridgeRequest): View
+    {
+        val row = Rows.add(list, Rows.icon(this, request.client.apps.first().packageName), name(request), "")
+        Rows.action(row, R.string.cancel) { request.cancel() }
+        return row
+    }
+    
+    private fun name(request: BridgeRequest) = DisplayText.fileName(request.url).ifEmpty { DisplayText.host(request.url) }
+    
+    private fun showProgress(row: View, request: BridgeRequest)
+    {
+        val app = getString(R.string.download_for, request.client.label)
+        val received = Formatter.formatShortFileSize(this, request.received)
+        row.findViewById<TextView>(R.id.row_subtitle).text =
+            if (request.totalSize > 0) getString(R.string.download_progress, app, received, Formatter.formatShortFileSize(this, request.totalSize)) else app
+        row.findViewById<ProgressBar>(R.id.row_progress).apply {
+            val percent = DownloadNotification.percent(request)
+            visibility = View.VISIBLE
+            isIndeterminate = percent == null
+            progress = percent ?: 0
         }
     }
     
@@ -113,29 +141,51 @@ class MainActivity : Activity()
         val list = findViewById<LinearLayout>(R.id.main_permissions)
         list.removeAllViews()
         allowed.forEach { app ->
-            addRow(list, app.label, app.packageName, R.string.revoke) {
+            val row = Rows.add(list, Rows.icon(this, app.packageName), app.label, app.packageName)
+            Rows.action(row, R.string.revoke) {
                 settings.revoke(app.packageName)
                 showPermissions()
             }
         }
-        findViewById<View>(R.id.main_permissions_empty).visibility = if (allowed.isEmpty()) View.VISIBLE else View.GONE
+        show(R.id.main_permissions_empty, allowed.isEmpty())
     }
     
-    private fun addRow(list: ViewGroup, title: String, subtitle: String, action: Int, onAction: () -> Unit)
+    private fun showHistory()
     {
-        val row = layoutInflater.inflate(R.layout.row, list, false)
-        row.findViewById<TextView>(R.id.row_title).text = title
-        row.findViewById<TextView>(R.id.row_subtitle).text = subtitle
-        row.findViewById<Button>(R.id.row_action).apply {
-            setText(action)
-            contentDescription = "${getString(action)}: $title"
-            setOnClickListener { onAction() }
+        val entries = history.entries()
+        val list = findViewById<LinearLayout>(R.id.main_history)
+        list.removeAllViews()
+        entries.take(if (wholeHistory) entries.size else SHORT_HISTORY).forEach { entry ->
+            val done = entry.status == IDownloadBridge.STATUS_OK
+            val icon = getDrawable(if (done) Design.drawable.ic_check else Design.drawable.ic_cross)
+            Rows.add(list, icon, entry.file.ifEmpty { entry.host }, describe(entry))
         }
-        list.addView(row)
+        show(R.id.main_history_card, history.enabled)
+        show(R.id.main_history_empty, entries.isEmpty())
+        show(R.id.main_history_all, entries.size > SHORT_HISTORY)
+        findViewById<Button>(R.id.main_history_all).text =
+            if (wholeHistory) getString(R.string.main_history_less) else getString(R.string.main_history_all, entries.size)
+    }
+    
+    private fun describe(entry: History.Entry): String
+    {
+        val time = DateUtils.getRelativeDateTimeString(this, entry.time, DateUtils.DAY_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0)
+        val result = when (entry.status)
+        {
+            IDownloadBridge.STATUS_OK -> Formatter.formatShortFileSize(this, entry.size)
+            IDownloadBridge.STATUS_DECLINED -> getString(R.string.result_declined)
+            IDownloadBridge.STATUS_CANCELLED -> getString(R.string.result_cancelled)
+            IDownloadBridge.STATUS_BLOCKED -> getString(R.string.result_blocked)
+            IDownloadBridge.STATUS_NETWORK_ERROR -> getString(R.string.result_network)
+            else -> getString(R.string.result_failed)
+        }
+        return getString(R.string.main_history_entry, entry.app, entry.host, time, result)
     }
     
     private companion object
     {
         const val REFRESH_MILLIS = 1000L
+        const val SHORT_HISTORY = 5
+        const val SOURCE = "https://github.com/m-froehlich/fetchling"
     }
 }

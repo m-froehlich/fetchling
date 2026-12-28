@@ -45,6 +45,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.OptionsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
         <!-- Opened only through the PendingIntent that a client receives. -->
         <activity
             android:name=".ui.ConfirmActivity"

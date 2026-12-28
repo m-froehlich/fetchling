@@ -28,6 +28,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":design"))
+    
     testImplementation(libs.junit4)
     testImplementation(libs.robolectric)
 }

@@ -1,6 +1,6 @@
 # Download Bridge Contract
 
-**Version 1, draft.** It is frozen with the first release of Fetchling; until then it may still change.
+**Version 1.** It is frozen with the release of Fetchling 1.0.0. Section 8 says how it may grow.
 
 A *download bridge* is an Android app that downloads files on behalf of apps without internet permission (*clients*). This
 document defines the interface between the two. Any app may use it, and any app may implement it. Fetchling is the reference
@@ -97,7 +97,8 @@ user leaves the confirmation without an answer, the bridge MUST treat this as de
 - It MUST NOT connect to loopback, link-local, private, shared (`100.64.0.0/10`), unique local, multicast or unspecified
   addresses, in IPv4 or IPv6, including IPv4 addresses embedded in IPv6. It MUST check the address it really connects to, not
   the result of a separate lookup, and MUST do so for every redirect. Such a request ends with `STATUS_BLOCKED`.
-- The bridge MUST NOT store the contents of the file.
+- The bridge MUST NOT store the contents of the file. It MAY keep a history for the user, on the device only, which the user can
+  clear and switch off. Whole addresses do not belong in it, only host and file name.
 
 ## 6. Response
 

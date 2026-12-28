@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The line from the server to the app, with an arrow at its end. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="2dp"
+        android:gravity="center_horizontal|fill_vertical"
+        android:bottom="2dp">
+        <shape>
+            <solid android:color="@color/accent" />
+        </shape>
+    </item>
+    <item
+        android:width="12dp"
+        android:height="8dp"
+        android:drawable="@drawable/route_end"
+        android:gravity="center_horizontal|bottom" />
+</layer-list>

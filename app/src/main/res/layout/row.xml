@@ -5,7 +5,14 @@
     android:baselineAligned="false"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingVertical="4dp">
+    android:paddingTop="12dp">
+
+    <ImageView
+        android:id="@+id/row_icon"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginEnd="12dp"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -21,11 +28,22 @@
             android:id="@+id/row_subtitle"
             style="@style/Text.Secondary" />
 
+        <ProgressBar
+            android:id="@+id/row_progress"
+            style="@android:style/Widget.DeviceDefault.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:progressTint="@color/accent"
+            android:visibility="gone" />
+
     </LinearLayout>
 
     <Button
         android:id="@+id/row_action"
+        style="@style/Button.Plain"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_marginStart="4dp"
+        android:paddingHorizontal="8dp"
+        android:visibility="gone" />
 
 </LinearLayout>

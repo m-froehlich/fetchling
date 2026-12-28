@@ -10,6 +10,7 @@ import android.widget.TextView
 import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.fetchling.R
 import de.froehlichmedia.fetchling.bridge.Client
+import de.froehlichmedia.fetchling.bridge.History
 import de.froehlichmedia.fetchling.bridge.Settings
 import de.froehlichmedia.fetchling.bridge.TestBridge
 import de.froehlichmedia.fetchling.bridge.TestCallback
@@ -53,7 +54,7 @@ class WindowsTest
     fun showsWhoWantsWhatFromWhere()
     {
         val window = ask()
-        assertTrue(window.text(R.id.confirm_title).startsWith("Client "))
+        assertEquals("Client", window.text(R.id.confirm_app))
         assertEquals("a.client", window.text(R.id.confirm_package))
         assertEquals("file.zip", window.text(R.id.confirm_file))
         assertEquals("localhost:${test.server.port}", window.text(R.id.confirm_host))
@@ -84,6 +85,33 @@ class WindowsTest
         assertEquals(0, list.childCount)
         assertEquals(View.VISIBLE, main.findViewById<View>(R.id.main_permissions_empty).visibility)
         assertFalse(settings.isAllowed(client))
+    }
+    
+    @Test
+    fun showsTheHistory()
+    {
+        val history = History(test.context)
+        repeat(7) { history.add(History.Entry(0, "Client", "file$it", "host.example", IDownloadBridge.STATUS_OK, 1000)) }
+        val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val list = main.findViewById<LinearLayout>(R.id.main_history)
+        assertEquals(5, list.childCount)
+        assertEquals("file6", list.getChildAt(0).findViewById<TextView>(R.id.row_title).text)
+        main.findViewById<Button>(R.id.main_history_all).performClick()
+        assertEquals(7, list.childCount)
+        assertEquals(View.GONE, main.findViewById<View>(R.id.main_intro).visibility)
+    }
+    
+    @Test
+    fun switchingTheHistoryOffDeletesIt()
+    {
+        val history = History(test.context)
+        history.add(History.Entry(0, "Client", "file", "host.example", IDownloadBridge.STATUS_OK, 1000))
+        val options = Robolectric.buildActivity(OptionsActivity::class.java).setup().get()
+        options.findViewById<View>(R.id.options_history).performClick()
+        assertFalse(history.enabled)
+        assertEquals(emptyList<History.Entry>(), history.entries())
+        val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        assertEquals(View.GONE, main.findViewById<View>(R.id.main_history_card).visibility)
     }
     
     @Test

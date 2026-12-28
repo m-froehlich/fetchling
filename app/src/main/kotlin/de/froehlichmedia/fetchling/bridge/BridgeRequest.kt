@@ -25,13 +25,15 @@ import okhttp3.HttpUrl
  * @param offset the number of bytes the client already has
  * @param callback receives the result
  * @param downloader does the work once the user has agreed
+ * @param onEnd is told the final status
  */
 class BridgeRequest(
     val client: Client,
     val url: HttpUrl,
     private val offset: Long,
     private val callback: IDownloadCallback,
-    private val downloader: Downloader
+    private val downloader: Downloader,
+    private val onEnd: (BridgeRequest, Int) -> Unit
 ) : IBinder.DeathRecipient
 {
     enum class State
@@ -185,6 +187,7 @@ class BridgeRequest(
             return
         }
         log("finished with status $status after $bytesSent bytes")
+        onEnd(this, status)
         Requests.remove(this)
         try
         {

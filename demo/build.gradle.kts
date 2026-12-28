@@ -23,8 +23,8 @@ android {
         applicationId = "de.froehlichmedia.fetchling.demo"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.1.2"
+        versionCode = 4
+        versionName = "1.0.0"
     }
     
     signingConfigs {
@@ -75,6 +75,7 @@ android {
 
 dependencies {
     implementation(project(":contract"))
+    implementation(project(":design"))
     implementation(project(":diagnostics"))
     
     testImplementation(libs.junit4)

@@ -26,6 +26,9 @@ The user starts it, for example with "please release the present state". Pushing
 4. **Check** with `apksigner verify --print-certs` (certificate `40b70ade…96e5ff64`) and `aapt2 dump badging` (version). The APK must
    contain no `version-control-info` entry.
 5. **GitHub release** for the tag, with the asset named exactly `Fetchling.apk`, because the metadata points to that address.
+   Attach `Fetchling-Demo.apk` to every release as well, so that the text needs no reference to another version and
+   `releases/latest/download/Fetchling-Demo.apk` always works. If `demo`, `contract`, `design` and `diagnostics` have no code changes,
+   take the file from the previous release; otherwise raise the demo's version and build it with `:demo:assembleRelease` as in step 3.
 6. **Download the asset again** and compare its SHA-256 with the local build. Only then is the release done.
 
 F-Droid finds the tag by itself, builds it and compares the result with the asset. Its log is at

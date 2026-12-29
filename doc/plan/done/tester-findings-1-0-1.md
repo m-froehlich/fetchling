@@ -1,7 +1,7 @@
 # Fetchling — plan: findings of the F-Droid test (1.0.1)
 
-**Status: IN PROGRESS (2026-12-28) — all three points are implemented and tested on the JVM, the version is raised to 1.0.1. Open: a look
-at the confirmation on the user's phone, then the tag as soon as 1.0.0 is listed at F-Droid.**
+**Status: DONE (2026-12-29) — all three points are implemented, the user confirmed the confirmation on the phone, and 1.0.1 is released
+on GitHub.**
 
 Origin: the test report by fearmikey in the merge request at F-Droid
 (https://gitlab.com/fdroid/fdroiddata/-/merge_requests/64700, 2026-12-28). Nothing had to be fixed for the inclusion; the three
@@ -43,6 +43,7 @@ points below were marked as small and optional. All three have been confirmed in
 ## Release
 
 - Commits on `main` do not affect F-Droid, as the build of 1.0.0 is bound to its commit. Only a new **tag** starts something there.
-- **The tag `v1.0.1` waits** until 1.0.0 is listed at https://f-droid.org/packages/de.froehlichmedia.fetchling/.
+- **The tag `v1.0.1` was set on 2026-12-29, before 1.0.0 was listed** (user decision). The running build cycle at F-Droid already had its
+  metadata with 1.0.0 by then, so the tag could not disturb it.
 - Version 1.0.1 (`versionCode` 4), changelogs `4.txt`, a short look at the confirmation on the user's phone, then
   `doc/recipes/release.md`.

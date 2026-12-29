@@ -2,7 +2,8 @@
 
 **Status: IN PROGRESS (2026-12-28) — M0 and M1 are done. 1.0.0 is released on GitHub, which freezes version 1 of the contract. The
 merge request at F-Droid (https://gitlab.com/fdroid/fdroiddata/-/merge_requests/64700) was tested and merged on 2026-12-28; M2 ends
-when the app is listed there. The tester's findings are in `tester-findings-1-0-1.md`.**
+when the app is listed there. The tester's findings are in `tester-findings-1-0-1.md`; 1.0.1 with them was released on GitHub
+on 2026-12-29.**
 
 Origin: grew out of the AdaptKey plan `one-way-download-bridge.md` (user discussions on 2026-12-22 and 2026-12-27, topic D-679
 there). Everything about the bridge and the interface is in this repository; the AdaptKey repository only keeps the

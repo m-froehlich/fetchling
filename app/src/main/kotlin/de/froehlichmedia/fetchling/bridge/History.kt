@@ -23,7 +23,7 @@ class History(context: Context)
      * @property host where it came from
      * @property status one of the STATUS constants of the contract
      * @property size the size of the whole file, or -1 if it never became known
-     * @property packages the package names of the client, empty in entries from before version 1.0.2
+     * @property packages the package names of the client, empty in entries from before version 1.0.3
      */
     data class Entry(
         val time: Long, val app: String, val file: String, val host: String, val status: Int, val size: Long, val packages: String = ""

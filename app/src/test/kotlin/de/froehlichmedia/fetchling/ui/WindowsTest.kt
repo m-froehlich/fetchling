@@ -136,11 +136,13 @@ class WindowsTest
     }
     
     @Test
-    fun offersNoChoiceForASingleApp()
+    fun offersTheChoiceAsSoonAsThereIsAnEntry()
     {
+        val empty = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        assertEquals(View.GONE, empty.findViewById<View>(R.id.main_history_apps).visibility)
         History(test.context).add(History.Entry(0, "a", "file", "host.example", IDownloadBridge.STATUS_OK, 1000, "a.client"))
         val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
-        assertEquals(View.GONE, main.findViewById<View>(R.id.main_history_apps).visibility)
+        assertEquals(View.VISIBLE, main.findViewById<View>(R.id.main_history_apps).visibility)
     }
     
     @Test

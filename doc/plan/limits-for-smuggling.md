@@ -1,6 +1,6 @@
 # Fetchling — plan: limits against smuggling data out in requests
 
-**Status: IN PROGRESS (2026-12-31) — implemented as version 1.0.2 with unit tests; the test on the user's phone (§12) and the release are
+**Status: IN PROGRESS (2026-12-31) — implemented as version 1.0.3 (1.0.2 only existed for the first test) with unit tests; the test on the user's phone (§12) and the release are
 left. The tag `v1.0.1` stays where it is.**
 
 Origin: the F-Droid tester's remark on `…/file.zip?secret=…` (see `tester-findings-1-0-1.md`) and the feasibility study that followed.
@@ -102,7 +102,7 @@ without a question, looking at the path only:
 ## 8. History
 
 - 50 entries **per app** instead of 50 altogether.
-- A choice above the list, "All apps" or one of them, visible as soon as there are several. At first this was a tap on an entry, which
+- A choice above the list, "All apps" or one of them, visible as soon as there is an entry. At first this was a tap on an entry, which
   the user did not find in the test.
 - For that, an entry also stores the package name. Old entries without one are assigned by the name of the app.
 
@@ -134,7 +134,7 @@ without a question, looking at the path only:
 3. The question with its reasons, the settings and the hosts under "Always allowed".
 4. History per app with the filter. Tests: one app does not push out another; old entries.
 5. `contract/SPEC.md`, `doc/arch/00-overview.md`, texts in all languages, store text and README.
-6. Version 1.0.2 (`versionCode` 5) with changelogs, release build, then a test on the user's phone. Release by `doc/recipes/release.md`
+6. Version 1.0.3 (`versionCode` 6) with changelogs, release build, then a test on the user's phone. Release by `doc/recipes/release.md`
    only when the user starts it.
 
 ## 12. Test on the device

@@ -179,7 +179,7 @@ class MainActivity : Activity()
         showHistory()
     }
     
-    /** Offers the apps in the history for choosing one, if there are several. */
+    /** Offers the apps in the history for choosing one. Also shown for a single app, so that the choice is known before it is needed. */
     private fun showHistoryApps(all: List<History.Entry>)
     {
         val apps = mutableListOf<History.Entry>()
@@ -191,7 +191,7 @@ class MainActivity : Activity()
         }
         apps.sortBy { it.app.lowercase() }
         // The history may have been cleared in the meantime.
-        filter = filter?.takeIf { shown -> apps.size > 1 && apps.any { it.isSameApp(shown) } }
+        filter = filter?.takeIf { shown -> apps.any { it.isSameApp(shown) } }
         historyApps = apps
         val names = listOf(getString(R.string.main_history_apps)) +
             apps.map { entry -> if (apps.count { it.app == entry.app } > 1) "${entry.app} (${entry.packages})" else entry.app }
@@ -204,7 +204,7 @@ class MainActivity : Activity()
             }
             choice.setSelection(filter?.let { shown -> apps.indexOfFirst { it.isSameApp(shown) } + 1 } ?: 0)
         }
-        show(R.id.main_history_apps, apps.size > 1)
+        show(R.id.main_history_apps, apps.isNotEmpty())
     }
     
     private fun showHistory()

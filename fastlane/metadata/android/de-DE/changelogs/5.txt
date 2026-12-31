@@ -1,0 +1,2 @@
+Fetchling fragt auch bei einer immer erlaubten App erneut nach: bei einem neuen Host, nach 5 Downloads am Tag und bei ungewöhnlichen Anfragen. Das Limit lässt sich ändern oder abschalten, die Frage bei ungewöhnlichen Anfragen ebenso.
+Der Verlauf behält 50 Einträge je App, und ein Tipp auf einen Eintrag zeigt nur dessen App.

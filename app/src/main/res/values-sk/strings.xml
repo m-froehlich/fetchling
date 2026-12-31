@@ -4,6 +4,9 @@
     <string name="revoke">Odobrať</string>
     <string name="options">Možnosti</string>
     <string name="confirm_title">Povoliť sťahovanie?</string>
+    <string name="confirm_reason_host">Tento hostiteľ zatiaľ nie je pre túto aplikáciu povolený.</string>
+    <string name="confirm_reason_limit">Táto aplikácia dnes už sťahovala mnohokrát.</string>
+    <string name="confirm_reason_unusual">Táto žiadosť je nezvyčajná. Aplikácia by v nej mohla ukryť údaje.</string>
     <string name="confirm_from">Odkiaľ</string>
     <string name="confirm_file">Súbor</string>
     <string name="confirm_to">Do aplikácie</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Zobraziť všetko (%1$d)</string>
     <string name="main_history_less">Zobraziť menej</string>
+    <string name="main_history_apps">Zobraziť všetky aplikácie</string>
     <string name="main_promises">Na čo sa môžete spoľahnúť</string>
-    <string name="main_promises_text">Fetchling nič neodosiela.\nBez žiadosti nič nesťahuje.\nNeuchováva žiadne kópie súborov.\nNepripája sa k vašej domácej sieti.</string>
+    <string name="main_promises_text">Fetchling neodosiela nič okrem adresy, o ktorú aplikácia žiada.\nBez žiadosti nič nesťahuje.\nNeuchováva žiadne kópie súborov.\nNepripája sa k vašej domácej sieti.</string>
     <string name="main_source">Zobraziť zdrojový kód</string>
     <string name="result_declined">odmietnuté</string>
     <string name="result_cancelled">zrušené</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Povoliť upozornenia</string>
     <string name="options_strict">Iba jednoduché adresy</string>
     <string name="options_strict_summary">Odmieta adresy s parametrami (za znakom „?“), do ktorých by aplikácia mohla ukryť údaje. Niektoré sťahovania bez nich nefungujú.</string>
+    <string name="options_limit">Znova sa opýtať po toľkých sťahovaniach za deň</string>
+    <string name="options_limit_summary">Počíta sa pre každú aplikáciu, ktorá je vždy povolená. Aplikácia môže s každou žiadosťou odoslať údaje; toto obmedzuje ich množstvo.</string>
+    <string name="options_limit_never">Nikdy</string>
+    <string name="options_unusual">Znova sa opýtať pri nezvyčajných žiadostiach</string>
+    <string name="options_unusual_summary">Opýta sa aj napriek trvalému povoleniu, napríklad keď je adresa veľmi dlhá, pretože by v nej aplikácia mohla ukryť údaje. Obmedzuje to množstvo, ale neodhalí každý pokus.</string>
     <string name="options_history">Viesť históriu</string>
-    <string name="options_history_summary">Posledných 50 žiadostí: aplikácia, súbor, hostiteľ a výsledok. História zostáva v tomto zariadení a po vypnutí sa vymaže.</string>
+    <string name="options_history_summary">Posledných 50 žiadostí každej aplikácie: súbor, hostiteľ a výsledok. História zostáva v tomto zariadení a po vypnutí sa vymaže.</string>
     <string name="options_clear">Vymazať históriu</string>
     <string name="options_diagnostics">Zaznamenávať diagnostický protokol</string>
     <string name="options_diagnostics_summary">Na hľadanie chýb. Obsahuje názvy aplikácií, súborov a hostiteľov, zostáva v tomto zariadení, kým ho nezdieľate, a po vypnutí sa vymaže.</string>

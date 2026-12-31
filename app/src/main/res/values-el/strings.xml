@@ -4,6 +4,9 @@
     <string name="revoke">Ανάκληση</string>
     <string name="options">Επιλογές</string>
     <string name="confirm_title">Να επιτραπεί η λήψη;</string>
+    <string name="confirm_reason_host">Αυτός ο διακομιστής δεν έχει επιτραπεί ακόμη για αυτή την εφαρμογή.</string>
+    <string name="confirm_reason_limit">Αυτή η εφαρμογή έχει κάνει ήδη πολλές λήψεις σήμερα.</string>
+    <string name="confirm_reason_unusual">Αυτό το αίτημα είναι ασυνήθιστο. Μια εφαρμογή θα μπορούσε να κρύψει δεδομένα σε αυτό.</string>
     <string name="confirm_from">Από</string>
     <string name="confirm_file">Αρχείο</string>
     <string name="confirm_to">Προς την εφαρμογή</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Εμφάνιση όλων (%1$d)</string>
     <string name="main_history_less">Εμφάνιση λιγότερων</string>
+    <string name="main_history_apps">Εμφάνιση όλων των εφαρμογών</string>
     <string name="main_promises">Σε τι μπορείς να βασιστείς</string>
-    <string name="main_promises_text">Το Fetchling δεν ανεβάζει τίποτα.\nΔεν κατεβάζει τίποτα χωρίς αίτημα.\nΔεν κρατά αντίγραφα των αρχείων.\nΔεν συνδέεται στο οικιακό σου δίκτυο.</string>
+    <string name="main_promises_text">Το Fetchling δεν στέλνει τίποτα εκτός από τη διεύθυνση που ζητά η εφαρμογή.\nΔεν κατεβάζει τίποτα χωρίς αίτημα.\nΔεν κρατά αντίγραφα των αρχείων.\nΔεν συνδέεται στο οικιακό σου δίκτυο.</string>
     <string name="main_source">Προβολή του πηγαίου κώδικα</string>
     <string name="result_declined">απορρίφθηκε</string>
     <string name="result_cancelled">ακυρώθηκε</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Να επιτρέπονται ειδοποιήσεις</string>
     <string name="options_strict">Μόνο απλές διευθύνσεις</string>
     <string name="options_strict_summary">Απορρίπτει διευθύνσεις με παραμέτρους (μετά από «?»), στις οποίες μια εφαρμογή θα μπορούσε να κρύψει δεδομένα. Ορισμένες λήψεις δεν λειτουργούν χωρίς αυτές.</string>
+    <string name="options_limit">Νέα ερώτηση μετά από τόσες λήψεις την ημέρα</string>
+    <string name="options_limit_summary">Μετράει για κάθε εφαρμογή που επιτρέπεται πάντα. Μια εφαρμογή μπορεί να στέλνει δεδομένα με κάθε αίτημα· αυτό περιορίζει την ποσότητα.</string>
+    <string name="options_limit_never">Ποτέ</string>
+    <string name="options_unusual">Νέα ερώτηση για ασυνήθιστα αιτήματα</string>
+    <string name="options_unusual_summary">Ρωτά παρά τη μόνιμη άδεια, για παράδειγμα αν μια διεύθυνση είναι πολύ μεγάλη, επειδή μια εφαρμογή θα μπορούσε να κρύψει δεδομένα σε αυτήν. Αυτό περιορίζει την ποσότητα, αλλά δεν εντοπίζει κάθε προσπάθεια.</string>
     <string name="options_history">Διατήρηση ιστορικού</string>
-    <string name="options_history_summary">Τα τελευταία 50 αιτήματα με εφαρμογή, αρχείο, διακομιστή και αποτέλεσμα. Μένει σε αυτή τη συσκευή και διαγράφεται όταν το απενεργοποιήσεις.</string>
+    <string name="options_history_summary">Τα τελευταία 50 αιτήματα κάθε εφαρμογής με αρχείο, διακομιστή και αποτέλεσμα. Μένει σε αυτή τη συσκευή και διαγράφεται όταν το απενεργοποιήσεις.</string>
     <string name="options_clear">Εκκαθάριση ιστορικού</string>
     <string name="options_diagnostics">Καταγραφή διαγνωστικών</string>
     <string name="options_diagnostics_summary">Για την εύρεση σφαλμάτων. Περιέχει ονόματα εφαρμογών, αρχείων και διακομιστών, μένει σε αυτή τη συσκευή όσο δεν το κοινοποιείς και διαγράφεται όταν το απενεργοποιήσεις.</string>

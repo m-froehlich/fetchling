@@ -4,6 +4,9 @@
     <string name="revoke">Révoquer</string>
     <string name="options">Options</string>
     <string name="confirm_title">Autoriser le téléchargement ?</string>
+    <string name="confirm_reason_host">Cet hôte n\'est pas encore autorisé pour cette application.</string>
+    <string name="confirm_reason_limit">Cette application a déjà effectué de nombreux téléchargements aujourd\'hui.</string>
+    <string name="confirm_reason_unusual">Cette demande est inhabituelle. Une application pourrait y cacher des données.</string>
     <string name="confirm_from">Depuis</string>
     <string name="confirm_file">Fichier</string>
     <string name="confirm_to">Vers l\'application</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Tout afficher (%1$d)</string>
     <string name="main_history_less">Afficher moins</string>
+    <string name="main_history_apps">Afficher toutes les applications</string>
     <string name="main_promises">Ce sur quoi vous pouvez compter</string>
-    <string name="main_promises_text">Fetchling n\'envoie rien.\nIl ne télécharge rien sans demande.\nIl ne garde aucune copie des fichiers.\nIl ne se connecte pas à votre réseau domestique.</string>
+    <string name="main_promises_text">Fetchling n\'envoie rien d\'autre que l\'adresse demandée par l\'application.\nIl ne télécharge rien sans demande.\nIl ne garde aucune copie des fichiers.\nIl ne se connecte pas à votre réseau domestique.</string>
     <string name="main_source">Voir le code source</string>
     <string name="result_declined">refusé</string>
     <string name="result_cancelled">annulé</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Autoriser les notifications</string>
     <string name="options_strict">Adresses simples uniquement</string>
     <string name="options_strict_summary">Refuse les adresses avec des paramètres (après un « ? »), dans lesquels une application pourrait cacher des données. Certains téléchargements ne fonctionnent pas sans eux.</string>
+    <string name="options_limit">Redemander après ce nombre de téléchargements par jour</string>
+    <string name="options_limit_summary">Compte pour chaque application toujours autorisée. Une application peut envoyer des données avec chaque demande ; cela en limite la quantité.</string>
+    <string name="options_limit_never">Jamais</string>
+    <string name="options_unusual">Redemander en cas de demande inhabituelle</string>
+    <string name="options_unusual_summary">Demande malgré une autorisation permanente, par exemple si une adresse est très longue, car une application pourrait y cacher des données. Cela limite la quantité, mais ne détecte pas toutes les tentatives.</string>
     <string name="options_history">Conserver un historique</string>
-    <string name="options_history_summary">Les 50 dernières demandes avec l\'application, le fichier, l\'hôte et le résultat. Il reste sur cet appareil et est supprimé lorsque vous le désactivez.</string>
+    <string name="options_history_summary">Les 50 dernières demandes de chaque application avec le fichier, l\'hôte et le résultat. Il reste sur cet appareil et est supprimé lorsque vous le désactivez.</string>
     <string name="options_clear">Effacer l\'historique</string>
     <string name="options_diagnostics">Enregistrer un journal de diagnostic</string>
     <string name="options_diagnostics_summary">Pour rechercher des erreurs. Il contient les noms des applications, des fichiers et des hôtes, reste sur cet appareil tant que vous ne le partagez pas et est supprimé lorsque vous le désactivez.</string>

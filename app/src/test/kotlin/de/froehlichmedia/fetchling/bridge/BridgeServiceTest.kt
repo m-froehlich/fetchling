@@ -28,6 +28,8 @@ class BridgeServiceTest
     
     private fun client(uid: Int) = Client.of(test.context.packageManager, uid)!!
     
+    private fun allow(uid: Int) = settings.allow(client(uid), "localhost:${test.server.port}")
+    
     @Test
     fun asksBeforeAnythingGoesToTheNetwork()
     {
@@ -61,7 +63,7 @@ class BridgeServiceTest
     fun doesNotAskAnAllowedClientAgain()
     {
         test.install(10001, "a.client", "Client")
-        settings.allow(client(10001))
+        allow(10001)
         test.server.enqueue(MockResponse().setResponseCode(206).addHeader("Content-Range", "bytes 3-7/8").setBody("tents"))
         val callback = TestCallback()
         test.fetch(10001, callback, offset = 3)
@@ -75,7 +77,7 @@ class BridgeServiceTest
     fun asksAgainIfTheCertificateChangedOrThePermissionWasRevoked()
     {
         test.install(10001, "a.client", "Client", "aa")
-        settings.allow(client(10001))
+        allow(10001)
         test.install(10001, "a.client", "Client", "bb")
         assertFalse(settings.isAllowed(client(10001)))
         test.install(10001, "a.client", "Client", "aa")
@@ -90,11 +92,11 @@ class BridgeServiceTest
         test.install(10001, "a.client", "A")
         test.install(10001, "b.client", "B")
         shadowOf(test.context.packageManager).setPackagesForUid(10001, "a.client")
-        settings.allow(client(10001))
+        allow(10001)
         shadowOf(test.context.packageManager).setPackagesForUid(10001, "a.client", "b.client")
         assertEquals("A, B", client(10001).label)
         assertFalse(settings.isAllowed(client(10001)))
-        settings.allow(client(10001))
+        allow(10001)
         assertTrue(settings.isAllowed(client(10001)))
     }
     
@@ -121,7 +123,7 @@ class BridgeServiceTest
     fun cancelsARunningDownload()
     {
         test.install(10001, "a.client", "Client")
-        settings.allow(client(10001))
+        allow(10001)
         test.server.enqueue(MockResponse().setBody("a".repeat(100_000)).throttleBody(100, 1, TimeUnit.SECONDS))
         val callback = TestCallback()
         val handle = test.fetch(10001, callback)
@@ -183,14 +185,14 @@ class BridgeServiceTest
         test.waiting().decline()
         val entries = History(test.context).entries()
         assertEquals(listOf(IDownloadBridge.STATUS_DECLINED, IDownloadBridge.STATUS_OK), entries.map { it.status })
-        assertEquals(History.Entry(entries[1].time, "Client", "file.zip", "localhost:${test.server.port}", 0, 8), entries[1])
+        assertEquals(History.Entry(entries[1].time, "Client", "file.zip", "localhost:${test.server.port}", 0, 8, "a.client"), entries[1])
     }
     
     @Test
     fun remembersTheReceivedSizeIfTheServerNamesNone()
     {
         test.install(10001, "a.client", "Client")
-        settings.allow(client(10001))
+        allow(10001)
         test.server.enqueue(MockResponse().setBody("contents").removeHeader("Content-Length"))
         val whole = TestCallback()
         test.fetch(10001, whole)
@@ -208,8 +210,8 @@ class BridgeServiceTest
     {
         test.install(10001, "a.client", "A", "aa")
         test.install(10002, "b.client", "B", "aa")
-        settings.allow(client(10001))
-        settings.allow(client(10002))
+        allow(10001)
+        allow(10002)
         test.server.enqueue(MockResponse().setBody("a"))
         val same = TestCallback()
         test.fetch(10002, same)
@@ -230,6 +232,48 @@ class BridgeServiceTest
     }
     
     @Test
+    fun noAppPushesOutTheEntriesOfAnother()
+    {
+        val history = History(test.context)
+        history.add(History.Entry(0, "A", "file", "host.example", 0, 1, "a.client"))
+        // The same name does not make it the same app.
+        repeat(60) { history.add(History.Entry(it + 1L, "A", "file", "host.example", 0, 1, "b.client")) }
+        assertEquals((60L downTo 11L).toList() + 0L, history.entries().map { it.time })
+        assertEquals("a.client", history.entries().last().packages)
+    }
+    
+    @Test
+    fun countsOldEntriesByTheNameOfTheApp()
+    {
+        val history = History(test.context)
+        repeat(50) { history.add(History.Entry(it.toLong(), "A", "file", "host.example", 0, 1)) }
+        history.add(History.Entry(50, "A", "file", "host.example", 0, 1, "a.client"))
+        history.add(History.Entry(51, "B", "file", "host.example", 0, 1, "b.client"))
+        assertEquals((51L downTo 1L).toList(), history.entries().map { it.time })
+    }
+    
+    @Test
+    fun asksAnAllowedClientAgainAfterTheDailyLimit()
+    {
+        test.install(10001, "a.client", "Client")
+        allow(10001)
+        repeat(5) {
+            test.server.enqueue(MockResponse().setBody("a"))
+            val callback = TestCallback()
+            test.fetch(10001, callback, "/file$it.zip")
+            assertEquals(IDownloadBridge.STATUS_OK, callback.await())
+            assertNull(callback.confirmation)
+        }
+        val callback = TestCallback()
+        test.fetch(10001, callback, "/file5.zip")
+        assertNotNull(callback.confirmation)
+        assertEquals(setOf(Policy.Reason.DAILY_LIMIT), test.waiting().reasons)
+        assertEquals(5, test.server.requestCount)
+        test.waiting().decline()
+        assertTrue(settings.isAllowed(client(10001)))
+    }
+    
+    @Test
     fun refusesUnknownCallers()
     {
         val callback = TestCallback()
@@ -241,7 +285,7 @@ class BridgeServiceTest
     fun showsANotificationWhileDownloading()
     {
         test.install(10001, "a.client", "Client")
-        settings.allow(client(10001))
+        allow(10001)
         test.server.enqueue(MockResponse().setBody("a".repeat(100_000)).throttleBody(100, 1, TimeUnit.SECONDS))
         val callback = TestCallback()
         test.fetch(10001, callback)

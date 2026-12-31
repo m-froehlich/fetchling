@@ -6,6 +6,9 @@
     <string name="options">Options</string>
 
     <string name="confirm_title">Allow the download?</string>
+    <string name="confirm_reason_host">This app has not been allowed to use this host yet.</string>
+    <string name="confirm_reason_limit">This app has already made many downloads today.</string>
+    <string name="confirm_reason_unusual">This request is unusual. An app could hide data in it.</string>
     <string name="confirm_from">From</string>
     <string name="confirm_file">File</string>
     <string name="confirm_to">To the app</string>
@@ -33,8 +36,9 @@
     <string name="main_history_entry">%1$s from %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Show all %1$d</string>
     <string name="main_history_less">Show fewer</string>
+    <string name="main_history_apps">Show all apps</string>
     <string name="main_promises">What you can rely on</string>
-    <string name="main_promises_text">Fetchling uploads nothing.\nIt downloads nothing without a request.\nIt keeps no copy of the files.\nIt does not connect to your home network.</string>
+    <string name="main_promises_text">Fetchling sends nothing but the address the app asks for.\nIt downloads nothing without a request.\nIt keeps no copy of the files.\nIt does not connect to your home network.</string>
     <string name="main_source">View the source code</string>
 
     <string name="result_declined">declined</string>
@@ -47,8 +51,13 @@
     <string name="options_notifications">Allow notifications</string>
     <string name="options_strict">Only plain addresses</string>
     <string name="options_strict_summary">Refuses addresses with parameters (after a “?”), in which an app could hide data. Some downloads do not work without them.</string>
+    <string name="options_limit">Ask again after this many downloads a day</string>
+    <string name="options_limit_summary">Counts for each app that is always allowed. An app can send data with every request; this limits how much.</string>
+    <string name="options_limit_never">Never</string>
+    <string name="options_unusual">Ask again about unusual requests</string>
+    <string name="options_unusual_summary">Asks despite a permanent permission if an address is very long, for example, because an app could hide data in it. This limits the amount, but does not detect every attempt.</string>
     <string name="options_history">Keep a history</string>
-    <string name="options_history_summary">The last 50 requests with app, file, host and result. It stays on this device and is deleted when you switch it off.</string>
+    <string name="options_history_summary">The last 50 requests of each app with file, host and result. It stays on this device and is deleted when you switch it off.</string>
     <string name="options_clear">Clear the history</string>
     <string name="options_diagnostics">Record a diagnostic log</string>
     <string name="options_diagnostics_summary">For finding faults. It contains the names of apps, files and hosts, stays on this device unless you share it, and is deleted when you switch it off.</string>

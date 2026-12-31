@@ -17,6 +17,9 @@ still needs a file from the internet now and then, such as a dictionary or a mod
 Fetchling only downloads: https and GET only, no uploads, no cookies, no logins. It keeps no copy of the files and does
 nothing in the background while no download is running.
 
+Every request can carry data, if only in its address. Fetchling therefore asks again, even about an app that is always allowed, when it
+uses a new host, makes many downloads in a day or sends an unusually long address. That keeps the amount small, but cannot rule it out.
+
 The interface is an open standard: any app may use it, and any app may implement it in place of Fetchling. It is described
 in the [Download Bridge Contract](contract/SPEC.md).
 

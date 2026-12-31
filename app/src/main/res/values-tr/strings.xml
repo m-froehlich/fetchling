@@ -4,6 +4,9 @@
     <string name="revoke">İzni kaldır</string>
     <string name="options">Seçenekler</string>
     <string name="confirm_title">İndirmeye izin verilsin mi?</string>
+    <string name="confirm_reason_host">Bu sunucuya bu uygulama için henüz izin verilmedi.</string>
+    <string name="confirm_reason_limit">Bu uygulama bugün zaten çok sayıda indirme yaptı.</string>
+    <string name="confirm_reason_unusual">Bu istek olağan dışı. Bir uygulama içinde veri gizleyebilir.</string>
     <string name="confirm_from">Kaynak</string>
     <string name="confirm_file">Dosya</string>
     <string name="confirm_to">Hedef uygulama</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Tümünü göster (%1$d)</string>
     <string name="main_history_less">Daha az göster</string>
+    <string name="main_history_apps">Tüm uygulamaları göster</string>
     <string name="main_promises">Neye güvenebilirsin</string>
-    <string name="main_promises_text">Fetchling hiçbir şey yüklemez.\nİstek olmadan hiçbir şey indirmez.\nDosyaların kopyasını saklamaz.\nEv ağına bağlanmaz.</string>
+    <string name="main_promises_text">Fetchling, uygulamanın istediği adres dışında hiçbir şey göndermez.\nİstek olmadan hiçbir şey indirmez.\nDosyaların kopyasını saklamaz.\nEv ağına bağlanmaz.</string>
     <string name="main_source">Kaynak kodunu görüntüle</string>
     <string name="result_declined">reddedildi</string>
     <string name="result_cancelled">iptal edildi</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Bildirimlere izin ver</string>
     <string name="options_strict">Yalnızca basit adresler</string>
     <string name="options_strict_summary">Bir uygulamanın veri gizleyebileceği parametreler içeren adresleri (“?” işaretinden sonra) reddeder. Bazı indirmeler bunlar olmadan çalışmaz.</string>
+    <string name="options_limit">Günde bu kadar indirmeden sonra yeniden sor</string>
+    <string name="options_limit_summary">Her zaman izinli olan her uygulama için ayrı sayılır. Bir uygulama her istekle veri gönderebilir; bu, miktarı sınırlar.</string>
+    <string name="options_limit_never">Hiçbir zaman</string>
+    <string name="options_unusual">Olağan dışı isteklerde yeniden sor</string>
+    <string name="options_unusual_summary">Örneğin bir adres çok uzunsa kalıcı izne rağmen sorar, çünkü bir uygulama içinde veri gizleyebilir. Bu, miktarı sınırlar ama her girişimi algılamaz.</string>
     <string name="options_history">Geçmişi tut</string>
-    <string name="options_history_summary">Son 50 istek: uygulama, dosya, sunucu ve sonuç. Bu cihazda kalır ve kapattığında silinir.</string>
+    <string name="options_history_summary">Her uygulamanın son 50 isteği: dosya, sunucu ve sonuç. Bu cihazda kalır ve kapattığında silinir.</string>
     <string name="options_clear">Geçmişi temizle</string>
     <string name="options_diagnostics">Tanılama günlüğü kaydet</string>
     <string name="options_diagnostics_summary">Hata aramak için. Uygulama, dosya ve sunucu adlarını içerir, sen paylaşmadıkça bu cihazda kalır ve kapattığında silinir.</string>

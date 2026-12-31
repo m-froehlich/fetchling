@@ -4,6 +4,9 @@
     <string name="revoke">Cofnij zgodę</string>
     <string name="options">Opcje</string>
     <string name="confirm_title">Zezwolić na pobieranie?</string>
+    <string name="confirm_reason_host">Ten host nie jest jeszcze dozwolony dla tej aplikacji.</string>
+    <string name="confirm_reason_limit">Ta aplikacja pobierała dziś już wiele razy.</string>
+    <string name="confirm_reason_unusual">Ta prośba jest nietypowa. Aplikacja mogłaby ukryć w niej dane.</string>
     <string name="confirm_from">Skąd</string>
     <string name="confirm_file">Plik</string>
     <string name="confirm_to">Do aplikacji</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Pokaż wszystko (%1$d)</string>
     <string name="main_history_less">Pokaż mniej</string>
+    <string name="main_history_apps">Pokaż wszystkie aplikacje</string>
     <string name="main_promises">Na czym możesz polegać</string>
-    <string name="main_promises_text">Fetchling niczego nie wysyła.\nNiczego nie pobiera bez prośby.\nNie zachowuje kopii plików.\nNie łączy się z Twoją siecią domową.</string>
+    <string name="main_promises_text">Fetchling nie wysyła niczego poza adresem, o który prosi aplikacja.\nNiczego nie pobiera bez prośby.\nNie zachowuje kopii plików.\nNie łączy się z Twoją siecią domową.</string>
     <string name="main_source">Zobacz kod źródłowy</string>
     <string name="result_declined">odrzucono</string>
     <string name="result_cancelled">anulowano</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Zezwól na powiadomienia</string>
     <string name="options_strict">Tylko proste adresy</string>
     <string name="options_strict_summary">Odrzuca adresy z parametrami (po znaku „?”), w których aplikacja mogłaby ukryć dane. Niektóre pobierania bez nich nie działają.</string>
+    <string name="options_limit">Pytaj ponownie po tylu pobraniach dziennie</string>
+    <string name="options_limit_summary">Liczone dla każdej aplikacji, która jest zawsze dozwolona. Aplikacja może wysyłać dane z każdą prośbą; to ogranicza ich ilość.</string>
+    <string name="options_limit_never">Nigdy</string>
+    <string name="options_unusual">Pytaj ponownie przy nietypowych prośbach</string>
+    <string name="options_unusual_summary">Pyta mimo stałego zezwolenia, na przykład gdy adres jest bardzo długi, ponieważ aplikacja mogłaby ukryć w nim dane. Ogranicza to ilość, ale nie wykrywa każdej próby.</string>
     <string name="options_history">Prowadź historię</string>
-    <string name="options_history_summary">Ostatnie 50 próśb: aplikacja, plik, host i wynik. Historia pozostaje na tym urządzeniu i jest usuwana po wyłączeniu.</string>
+    <string name="options_history_summary">Ostatnie 50 próśb każdej aplikacji: plik, host i wynik. Historia pozostaje na tym urządzeniu i jest usuwana po wyłączeniu.</string>
     <string name="options_clear">Wyczyść historię</string>
     <string name="options_diagnostics">Zapisuj dziennik diagnostyczny</string>
     <string name="options_diagnostics_summary">Do szukania błędów. Zawiera nazwy aplikacji, plików i hostów, pozostaje na tym urządzeniu, dopóki go nie udostępnisz, i jest usuwany po wyłączeniu.</string>

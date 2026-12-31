@@ -16,6 +16,7 @@ import android.widget.TextView
 import de.froehlichmedia.fetchling.R
 import de.froehlichmedia.fetchling.bridge.BridgeRequest
 import de.froehlichmedia.fetchling.bridge.DisplayText
+import de.froehlichmedia.fetchling.bridge.Policy
 import de.froehlichmedia.fetchling.bridge.Requests
 import de.froehlichmedia.fetchling.bridge.Settings
 import okhttp3.HttpUrl
@@ -49,12 +50,13 @@ class ConfirmActivity : Activity()
         text(R.id.confirm_package, client.apps.joinToString("\n") { it.packageName })
         text(R.id.confirm_file, DisplayText.fileName(request.url).ifEmpty { getString(R.string.confirm_no_name) })
         text(R.id.confirm_host, DisplayText.host(request.url))
-        prepareAddress(request.url)
+        showReasons(request.reasons)
+        prepareAddress(request.url, Policy.Reason.UNUSUAL in request.reasons)
         
         findViewById<Button>(R.id.confirm_once).setOnClickListener { answer { request.allow() } }
         findViewById<Button>(R.id.confirm_always).setOnClickListener {
             answer {
-                Settings(this).allow(client)
+                Policy(Settings(this)).allow(client, request.url)
                 request.allow()
             }
         }
@@ -62,21 +64,39 @@ class ConfirmActivity : Activity()
         Requests.addListener(onChange)
     }
     
+    /** Without a reason to point out, nothing is shown. */
+    private fun showReasons(reasons: Set<Policy.Reason>)
+    {
+        findViewById<View>(R.id.confirm_reasons).visibility = if (reasons.isEmpty()) View.GONE else View.VISIBLE
+        text(R.id.confirm_reasons, reasons.sorted().joinToString("\n") {
+            getString(
+                when (it)
+                {
+                    Policy.Reason.NEW_HOST -> R.string.confirm_reason_host
+                    Policy.Reason.DAILY_LIMIT -> R.string.confirm_reason_limit
+                    Policy.Reason.UNUSUAL -> R.string.confirm_reason_unusual
+                }
+            )
+        })
+    }
+    
     /**
      * An app can hide data in an address, not only behind a "?" but in any part of it. So there is a hint, and the whole address can be
-     * unfolded, exactly as it will be sent.
+     * unfolded, exactly as it will be sent. If the request is unusual, it is [unfolded] from the start.
      */
-    private fun prepareAddress(url: HttpUrl)
+    private fun prepareAddress(url: HttpUrl, unfolded: Boolean)
     {
         findViewById<View>(R.id.confirm_extra).visibility = if (url.query == null) View.GONE else View.VISIBLE
         text(R.id.confirm_address, url.toString())
         val address = findViewById<View>(R.id.confirm_address)
         val toggle = findViewById<Button>(R.id.confirm_address_toggle)
-        toggle.setOnClickListener {
-            val show = address.visibility != View.VISIBLE
+        fun unfold(show: Boolean)
+        {
             address.visibility = if (show) View.VISIBLE else View.GONE
             toggle.setText(if (show) R.string.confirm_address_hide else R.string.confirm_address_show)
         }
+        unfold(unfolded)
+        toggle.setOnClickListener { unfold(address.visibility != View.VISIBLE) }
     }
     
     private fun text(id: Int, value: String)

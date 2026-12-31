@@ -4,6 +4,9 @@
     <string name="revoke">Odebrat</string>
     <string name="options">Možnosti</string>
     <string name="confirm_title">Povolit stažení?</string>
+    <string name="confirm_reason_host">Tento hostitel zatím není pro tuto aplikaci povolen.</string>
+    <string name="confirm_reason_limit">Tato aplikace dnes už stahovala mnohokrát.</string>
+    <string name="confirm_reason_unusual">Tato žádost je neobvyklá. Aplikace by v ní mohla ukrýt data.</string>
     <string name="confirm_from">Odkud</string>
     <string name="confirm_file">Soubor</string>
     <string name="confirm_to">Do aplikace</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Zobrazit vše (%1$d)</string>
     <string name="main_history_less">Zobrazit méně</string>
+    <string name="main_history_apps">Zobrazit všechny aplikace</string>
     <string name="main_promises">Na co se můžete spolehnout</string>
-    <string name="main_promises_text">Fetchling nic neodesílá.\nBez žádosti nic nestahuje.\nNeuchovává žádné kopie souborů.\nNepřipojuje se k vaší domácí síti.</string>
+    <string name="main_promises_text">Fetchling neodesílá nic kromě adresy, o kterou aplikace žádá.\nBez žádosti nic nestahuje.\nNeuchovává žádné kopie souborů.\nNepřipojuje se k vaší domácí síti.</string>
     <string name="main_source">Zobrazit zdrojový kód</string>
     <string name="result_declined">odmítnuto</string>
     <string name="result_cancelled">zrušeno</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Povolit oznámení</string>
     <string name="options_strict">Jen jednoduché adresy</string>
     <string name="options_strict_summary">Odmítá adresy s parametry (za znakem „?“), do kterých by aplikace mohla ukrýt data. Některá stahování bez nich nefungují.</string>
+    <string name="options_limit">Znovu se zeptat po tolika stahováních za den</string>
+    <string name="options_limit_summary">Počítá se pro každou aplikaci, která je vždy povolena. Aplikace může s každou žádostí odeslat data; toto omezuje jejich množství.</string>
+    <string name="options_limit_never">Nikdy</string>
+    <string name="options_unusual">Znovu se zeptat při neobvyklých žádostech</string>
+    <string name="options_unusual_summary">Zeptá se i přes trvalé povolení, například když je adresa velmi dlouhá, protože by v ní aplikace mohla ukrýt data. Omezuje to množství, ale neodhalí každý pokus.</string>
     <string name="options_history">Vést historii</string>
-    <string name="options_history_summary">Posledních 50 žádostí: aplikace, soubor, hostitel a výsledek. Historie zůstává v tomto zařízení a po vypnutí se smaže.</string>
+    <string name="options_history_summary">Posledních 50 žádostí každé aplikace: soubor, hostitel a výsledek. Historie zůstává v tomto zařízení a po vypnutí se smaže.</string>
     <string name="options_clear">Vymazat historii</string>
     <string name="options_diagnostics">Zaznamenávat diagnostický protokol</string>
     <string name="options_diagnostics_summary">Pro hledání chyb. Obsahuje názvy aplikací, souborů a hostitelů, zůstává v tomto zařízení, dokud ho nesdílíte, a po vypnutí se smaže.</string>

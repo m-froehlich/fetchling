@@ -4,6 +4,9 @@
     <string name="revoke">Revocă</string>
     <string name="options">Opțiuni</string>
     <string name="confirm_title">Permiți descărcarea?</string>
+    <string name="confirm_reason_host">Această gazdă nu este încă permisă pentru această aplicație.</string>
+    <string name="confirm_reason_limit">Această aplicație a făcut deja multe descărcări astăzi.</string>
+    <string name="confirm_reason_unusual">Această cerere este neobișnuită. O aplicație ar putea ascunde date în ea.</string>
     <string name="confirm_from">De la</string>
     <string name="confirm_file">Fișier</string>
     <string name="confirm_to">Către aplicația</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Afișează tot (%1$d)</string>
     <string name="main_history_less">Afișează mai puțin</string>
+    <string name="main_history_apps">Afișează toate aplicațiile</string>
     <string name="main_promises">Pe ce te poți baza</string>
-    <string name="main_promises_text">Fetchling nu încarcă nimic pe internet.\nNu descarcă nimic fără o cerere.\nNu păstrează nicio copie a fișierelor.\nNu se conectează la rețeaua ta de acasă.</string>
+    <string name="main_promises_text">Fetchling nu trimite nimic în afară de adresa cerută de aplicație.\nNu descarcă nimic fără o cerere.\nNu păstrează nicio copie a fișierelor.\nNu se conectează la rețeaua ta de acasă.</string>
     <string name="main_source">Vezi codul sursă</string>
     <string name="result_declined">refuzată</string>
     <string name="result_cancelled">anulată</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Permite notificările</string>
     <string name="options_strict">Doar adrese simple</string>
     <string name="options_strict_summary">Refuză adresele cu parametri (după un „?”), în care o aplicație ar putea ascunde date. Unele descărcări nu funcționează fără ei.</string>
+    <string name="options_limit">Întreabă din nou după atâtea descărcări pe zi</string>
+    <string name="options_limit_summary">Se numără pentru fiecare aplicație permisă întotdeauna. O aplicație poate trimite date cu fiecare cerere; aceasta limitează cantitatea.</string>
+    <string name="options_limit_never">Niciodată</string>
+    <string name="options_unusual">Întreabă din nou la cereri neobișnuite</string>
+    <string name="options_unusual_summary">Întreabă în ciuda unei permisiuni permanente, de exemplu dacă o adresă este foarte lungă, deoarece o aplicație ar putea ascunde date în ea. Aceasta limitează cantitatea, dar nu detectează fiecare încercare.</string>
     <string name="options_history">Păstrează un istoric</string>
-    <string name="options_history_summary">Ultimele 50 de cereri cu aplicația, fișierul, gazda și rezultatul. Rămâne pe acest dispozitiv și este șters când îl dezactivezi.</string>
+    <string name="options_history_summary">Ultimele 50 de cereri ale fiecărei aplicații cu fișierul, gazda și rezultatul. Rămâne pe acest dispozitiv și este șters când îl dezactivezi.</string>
     <string name="options_clear">Golește istoricul</string>
     <string name="options_diagnostics">Înregistrează un jurnal de diagnosticare</string>
     <string name="options_diagnostics_summary">Pentru găsirea erorilor. Conține numele aplicațiilor, fișierelor și gazdelor, rămâne pe acest dispozitiv cât timp nu îl distribui și este șters când îl dezactivezi.</string>

@@ -4,6 +4,9 @@
     <string name="revoke">Ondoa ruhusa</string>
     <string name="options">Chaguo</string>
     <string name="confirm_title">Ungependa kuruhusu upakuaji?</string>
+    <string name="confirm_reason_host">Seva hii bado haijaruhusiwa kwa programu hii.</string>
+    <string name="confirm_reason_limit">Programu hii tayari imepakua mara nyingi leo.</string>
+    <string name="confirm_reason_unusual">Ombi hili si la kawaida. Programu inaweza kuficha data ndani yake.</string>
     <string name="confirm_from">Kutoka</string>
     <string name="confirm_file">Faili</string>
     <string name="confirm_to">Kwa programu</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Onyesha zote (%1$d)</string>
     <string name="main_history_less">Onyesha chache</string>
+    <string name="main_history_apps">Onyesha programu zote</string>
     <string name="main_promises">Unachoweza kutegemea</string>
-    <string name="main_promises_text">Fetchling haipakii chochote kwenye intaneti.\nHaipakui chochote bila ombi.\nHaihifadhi nakala za faili.\nHaiunganishi na mtandao wa nyumbani kwako.</string>
+    <string name="main_promises_text">Fetchling haitumi chochote isipokuwa anwani ambayo programu inaomba.\nHaipakui chochote bila ombi.\nHaihifadhi nakala za faili.\nHaiunganishi na mtandao wa nyumbani kwako.</string>
     <string name="main_source">Tazama msimbo chanzo</string>
     <string name="result_declined">imekataliwa</string>
     <string name="result_cancelled">imeghairiwa</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Ruhusu arifa</string>
     <string name="options_strict">Anwani rahisi pekee</string>
     <string name="options_strict_summary">Hukataa anwani zenye vigezo (baada ya “?”), ambamo programu inaweza kuficha data. Baadhi ya upakuaji haufanyi kazi bila vigezo hivyo.</string>
+    <string name="options_limit">Uliza tena baada ya upakuaji wa idadi hii kwa siku</string>
+    <string name="options_limit_summary">Huhesabiwa kwa kila programu inayoruhusiwa kila wakati. Programu inaweza kutuma data kwa kila ombi; hii huweka kikomo cha kiasi chake.</string>
+    <string name="options_limit_never">Kamwe</string>
+    <string name="options_unusual">Uliza tena kwa maombi yasiyo ya kawaida</string>
+    <string name="options_unusual_summary">Huuliza hata kukiwa na ruhusa ya kudumu, kwa mfano anwani ikiwa ndefu sana, kwa sababu programu inaweza kuficha data ndani yake. Hii huweka kikomo cha kiasi, lakini haigundui kila jaribio.</string>
     <string name="options_history">Weka historia</string>
-    <string name="options_history_summary">Maombi 50 ya mwisho: programu, faili, seva na matokeo. Hubaki kwenye kifaa hiki na hufutwa unapoizima.</string>
+    <string name="options_history_summary">Maombi 50 ya mwisho ya kila programu: faili, seva na matokeo. Hubaki kwenye kifaa hiki na hufutwa unapoizima.</string>
     <string name="options_clear">Futa historia</string>
     <string name="options_diagnostics">Rekodi kumbukumbu ya uchunguzi</string>
     <string name="options_diagnostics_summary">Kwa ajili ya kutafuta hitilafu. Ina majina ya programu, faili na seva, hubaki kwenye kifaa hiki mradi hujaishiriki, na hufutwa unapoizima.</string>

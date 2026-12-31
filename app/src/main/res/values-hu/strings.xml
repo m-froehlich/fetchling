@@ -4,6 +4,9 @@
     <string name="revoke">Visszavonás</string>
     <string name="options">Beállítások</string>
     <string name="confirm_title">Engedélyezed a letöltést?</string>
+    <string name="confirm_reason_host">Ez a kiszolgáló még nincs engedélyezve ennek az alkalmazásnak.</string>
+    <string name="confirm_reason_limit">Ez az alkalmazás ma már sok letöltést végzett.</string>
+    <string name="confirm_reason_unusual">Ez a kérés szokatlan. Egy alkalmazás adatokat rejthetne el benne.</string>
     <string name="confirm_from">Forrás</string>
     <string name="confirm_file">Fájl</string>
     <string name="confirm_to">Címzett alkalmazás</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Összes megjelenítése (%1$d)</string>
     <string name="main_history_less">Kevesebb megjelenítése</string>
+    <string name="main_history_apps">Összes alkalmazás megjelenítése</string>
     <string name="main_promises">Amire számíthatsz</string>
-    <string name="main_promises_text">A Fetchling semmit sem tölt fel.\nKérés nélkül semmit sem tölt le.\nNem tart meg másolatot a fájlokról.\nNem csatlakozik az otthoni hálózatodhoz.</string>
+    <string name="main_promises_text">A Fetchling semmi mást nem küld el, csak az alkalmazás által kért címet.\nKérés nélkül semmit sem tölt le.\nNem tart meg másolatot a fájlokról.\nNem csatlakozik az otthoni hálózatodhoz.</string>
     <string name="main_source">Forráskód megtekintése</string>
     <string name="result_declined">elutasítva</string>
     <string name="result_cancelled">megszakítva</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Értesítések engedélyezése</string>
     <string name="options_strict">Csak egyszerű címek</string>
     <string name="options_strict_summary">Elutasítja a paramétereket tartalmazó címeket (a „?” után), amelyekben egy alkalmazás adatokat rejthetne el. Egyes letöltések nem működnek nélkülük.</string>
+    <string name="options_limit">Újbóli kérdés ennyi napi letöltés után</string>
+    <string name="options_limit_summary">Minden mindig engedélyezett alkalmazásnál külön számít. Egy alkalmazás minden kéréssel küldhet adatokat; ez korlátozza a mennyiséget.</string>
+    <string name="options_limit_never">Soha</string>
+    <string name="options_unusual">Újbóli kérdés szokatlan kéréseknél</string>
+    <string name="options_unusual_summary">Az állandó engedély ellenére is kérdez, például ha egy cím nagyon hosszú, mert egy alkalmazás adatokat rejthetne el benne. Ez korlátozza a mennyiséget, de nem ismer fel minden kísérletet.</string>
     <string name="options_history">Előzmények vezetése</string>
-    <string name="options_history_summary">Az utolsó 50 kérés: alkalmazás, fájl, kiszolgáló és eredmény. Ezen az eszközön marad, és kikapcsoláskor törlődik.</string>
+    <string name="options_history_summary">Minden alkalmazás utolsó 50 kérése: fájl, kiszolgáló és eredmény. Ezen az eszközön marad, és kikapcsoláskor törlődik.</string>
     <string name="options_clear">Előzmények törlése</string>
     <string name="options_diagnostics">Diagnosztikai napló rögzítése</string>
     <string name="options_diagnostics_summary">Hibakereséshez. Alkalmazások, fájlok és kiszolgálók nevét tartalmazza, ezen az eszközön marad, amíg meg nem osztod, és kikapcsoláskor törlődik.</string>

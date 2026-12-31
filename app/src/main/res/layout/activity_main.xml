@@ -123,6 +123,13 @@
                 android:orientation="vertical" />
 
             <Button
+                android:id="@+id/main_history_apps"
+                style="@style/Button.Plain"
+                android:layout_marginTop="8dp"
+                android:text="@string/main_history_apps"
+                android:visibility="gone" />
+
+            <Button
                 android:id="@+id/main_history_all"
                 style="@style/Button.Plain"
                 android:layout_marginTop="8dp"

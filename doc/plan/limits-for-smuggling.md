@@ -1,7 +1,7 @@
 # Fetchling — plan: limits against smuggling data out in requests
 
-**Status: OPEN (2026-12-31) — the rules and values are agreed with the user; nothing is implemented. Planned for the version after
-1.0.1; the tag `v1.0.1` stays where it is.**
+**Status: IN PROGRESS (2026-12-31) — implemented as version 1.0.2 with unit tests; the test on the user's phone (§12) and the release are
+left. The tag `v1.0.1` stays where it is.**
 
 Origin: the F-Droid tester's remark on `…/file.zip?secret=…` (see `tester-findings-1-0-1.md`) and the feasibility study that followed.
 
@@ -36,7 +36,7 @@ A permanent permission does not apply to a request, and the question appears, in
    | Whole path | 160 characters |
    | File name (last part of the path) | 100 characters |
    | Directory names | 32 characters each, a single one up to 64 |
-   | Names and values of all parameters together | 32 characters |
+   | All parameters together, with names, values and separators | 32 characters |
 
 4. **Implausible offset:** above 100 GB. It belongs to the same setting as rule 3. The bridge cannot know the size of the file
    beforehand, so this only cuts off the upper bits.

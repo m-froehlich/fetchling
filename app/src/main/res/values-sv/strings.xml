@@ -4,6 +4,9 @@
     <string name="revoke">Återkalla</string>
     <string name="options">Alternativ</string>
     <string name="confirm_title">Tillåta nedladdningen?</string>
+    <string name="confirm_reason_host">Den här värden är ännu inte tillåten för den här appen.</string>
+    <string name="confirm_reason_limit">Den här appen har redan laddat ner mycket i dag.</string>
+    <string name="confirm_reason_unusual">Den här begäran är ovanlig. En app skulle kunna gömma data i den.</string>
     <string name="confirm_from">Från</string>
     <string name="confirm_file">Fil</string>
     <string name="confirm_to">Till appen</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Visa alla (%1$d)</string>
     <string name="main_history_less">Visa färre</string>
+    <string name="main_history_apps">Visa alla appar</string>
     <string name="main_promises">Det här kan du lita på</string>
-    <string name="main_promises_text">Fetchling laddar inte upp något.\nDen laddar inte ner något utan en begäran.\nDen behåller ingen kopia av filerna.\nDen ansluter inte till ditt hemnätverk.</string>
+    <string name="main_promises_text">Fetchling skickar inget annat än adressen som appen ber om.\nDen laddar inte ner något utan en begäran.\nDen behåller ingen kopia av filerna.\nDen ansluter inte till ditt hemnätverk.</string>
     <string name="main_source">Visa källkoden</string>
     <string name="result_declined">nekad</string>
     <string name="result_cancelled">avbruten</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Tillåt aviseringar</string>
     <string name="options_strict">Endast enkla adresser</string>
     <string name="options_strict_summary">Nekar adresser med parametrar (efter ett ”?”), där en app skulle kunna gömma data. Vissa nedladdningar fungerar inte utan dem.</string>
+    <string name="options_limit">Fråga igen efter så här många nedladdningar per dag</string>
+    <string name="options_limit_summary">Räknas för varje app som alltid är tillåten. En app kan skicka data med varje begäran; detta begränsar mängden.</string>
+    <string name="options_limit_never">Aldrig</string>
+    <string name="options_unusual">Fråga igen vid ovanliga begäranden</string>
+    <string name="options_unusual_summary">Frågar trots ett permanent tillstånd, till exempel om en adress är mycket lång, eftersom en app skulle kunna gömma data i den. Det begränsar mängden men upptäcker inte alla försök.</string>
     <string name="options_history">Spara historik</string>
-    <string name="options_history_summary">De senaste 50 begärandena med app, fil, värd och resultat. Historiken stannar på den här enheten och raderas när du stänger av den.</string>
+    <string name="options_history_summary">De senaste 50 begärandena från varje app med fil, värd och resultat. Historiken stannar på den här enheten och raderas när du stänger av den.</string>
     <string name="options_clear">Rensa historiken</string>
     <string name="options_diagnostics">Spela in en diagnostiklogg</string>
     <string name="options_diagnostics_summary">För felsökning. Den innehåller namn på appar, filer och värdar, stannar på den här enheten så länge du inte delar den och raderas när du stänger av den.</string>

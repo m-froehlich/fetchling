@@ -33,6 +33,7 @@ class BridgeService : Service()
 {
     private val main = Handler(Looper.getMainLooper())
     private val settings by lazy { Settings(this) }
+    private val policy by lazy { Policy(settings) }
     private val history by lazy { History(this) }
     private val notifications by lazy { DownloadNotification(this) }
     private val onChange = Runnable { showProgress() }
@@ -84,19 +85,23 @@ class BridgeService : Service()
         lateinit var request: BridgeRequest
         val downloader = Downloader(httpClient, strict) { request.log(it) }
         request = BridgeRequest(client, address, offset, callback, downloader, ::remember)
-        request.log("${client.label} wants ${DisplayText.fileName(address)} from ${address.host} at $offset, allowed: ${settings.isAllowed(client)}")
+        request.log("${client.label} wants ${DisplayText.fileName(address)} from ${address.host} at $offset")
         if (!Requests.add(request))
         {
             request.refuse(IDownloadBridge.STATUS_BUSY)
             return request.handle
         }
         request.watch()
-        if (settings.isAllowed(client))
+        val reasons = policy.question(client, address, offset)
+        if (reasons == null)
         {
+            request.log("allowed without a question")
             request.allow()
         }
         else
         {
+            request.log("question, always allowed: ${settings.isAllowed(client)}, reasons: $reasons")
+            request.reasons = reasons
             ask(request, callback)
         }
         return request.handle
@@ -111,7 +116,7 @@ class BridgeService : Service()
             val host = DisplayText.host(request.url)
             // Not every server names the size, but a complete file has the size that was received.
             val size = if (status == IDownloadBridge.STATUS_OK) request.received else request.totalSize
-            history.add(History.Entry(System.currentTimeMillis(), request.client.label, file, host, status, size))
+            history.add(History.Entry(System.currentTimeMillis(), request.client.label, file, host, status, size, request.client.packages))
         }
     }
     

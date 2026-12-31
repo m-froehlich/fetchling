@@ -9,4 +9,6 @@ An app asks for a file, and Fetchling asks you: which app, which file, from whic
 * Does nothing without a request, neither in the background nor after a restart
 * Resumes interrupted downloads
 
+An app could hide data in the address it asks for. Fetchling therefore asks again when an always allowed app uses a new host, makes many downloads in a day or sends an unusually long address. This keeps the amount small, but cannot rule it out.
+
 Fetchling is of use only together with an app that supports it. The interface is an open standard that any app may use.

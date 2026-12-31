@@ -15,6 +15,15 @@
             style="@style/Text.Title"
             android:text="@string/confirm_title" />
 
+        <TextView
+            android:id="@+id/confirm_reasons"
+            style="@style/Text"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/tile"
+            android:lineSpacingExtra="4dp"
+            android:padding="8dp"
+            android:visibility="gone" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

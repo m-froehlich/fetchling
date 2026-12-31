@@ -4,6 +4,9 @@
     <string name="revoke">Отозвать</string>
     <string name="options">Параметры</string>
     <string name="confirm_title">Разрешить загрузку?</string>
+    <string name="confirm_reason_host">Этот сервер ещё не разрешён для этого приложения.</string>
+    <string name="confirm_reason_limit">Это приложение сегодня уже много скачивало.</string>
+    <string name="confirm_reason_unusual">Это необычный запрос. Приложение могло бы спрятать в нём данные.</string>
     <string name="confirm_from">Откуда</string>
     <string name="confirm_file">Файл</string>
     <string name="confirm_to">Для приложения</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Показать всё (%1$d)</string>
     <string name="main_history_less">Показать меньше</string>
+    <string name="main_history_apps">Показать все приложения</string>
     <string name="main_promises">На что можно положиться</string>
-    <string name="main_promises_text">Fetchling ничего не отправляет.\nОн ничего не скачивает без запроса.\nОн не хранит копии файлов.\nОн не подключается к вашей домашней сети.</string>
+    <string name="main_promises_text">Fetchling не отправляет ничего, кроме адреса, который запрашивает приложение.\nОн ничего не скачивает без запроса.\nОн не хранит копии файлов.\nОн не подключается к вашей домашней сети.</string>
     <string name="main_source">Посмотреть исходный код</string>
     <string name="result_declined">отклонено</string>
     <string name="result_cancelled">отменено</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Разрешить уведомления</string>
     <string name="options_strict">Только простые адреса</string>
     <string name="options_strict_summary">Отклоняет адреса с параметрами (после знака «?»), в которых приложение могло бы спрятать данные. Некоторые загрузки без них не работают.</string>
+    <string name="options_limit">Спрашивать снова после стольких загрузок в день</string>
+    <string name="options_limit_summary">Считается для каждого приложения, которому всегда разрешено. Приложение может отправлять данные с каждым запросом; это ограничивает их объём.</string>
+    <string name="options_limit_never">Никогда</string>
+    <string name="options_unusual">Спрашивать снова при необычных запросах</string>
+    <string name="options_unusual_summary">Спрашивает несмотря на постоянное разрешение, например если адрес очень длинный, потому что приложение могло бы спрятать в нём данные. Это ограничивает объём, но не выявляет каждую попытку.</string>
     <string name="options_history">Вести историю</string>
-    <string name="options_history_summary">Последние 50 запросов: приложение, файл, сервер и результат. История остаётся на этом устройстве и удаляется при отключении.</string>
+    <string name="options_history_summary">Последние 50 запросов каждого приложения: файл, сервер и результат. История остаётся на этом устройстве и удаляется при отключении.</string>
     <string name="options_clear">Очистить историю</string>
     <string name="options_diagnostics">Записывать журнал диагностики</string>
     <string name="options_diagnostics_summary">Для поиска ошибок. Содержит названия приложений, файлов и серверов, остаётся на этом устройстве, пока вы им не поделитесь, и удаляется при отключении.</string>

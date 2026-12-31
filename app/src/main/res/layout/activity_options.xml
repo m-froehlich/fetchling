@@ -45,6 +45,37 @@
 
         <LinearLayout style="@style/Card">
 
+            <TextView
+                style="@style/Text"
+                android:labelFor="@+id/options_limit"
+                android:text="@string/options_limit" />
+
+            <Spinner
+                android:id="@+id/options_limit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+
+            <TextView
+                style="@style/Text.Secondary"
+                android:text="@string/options_limit_summary" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <Switch
+                android:id="@+id/options_unusual"
+                style="@style/Option"
+                android:text="@string/options_unusual" />
+
+            <TextView
+                style="@style/Text.Secondary"
+                android:text="@string/options_unusual_summary" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
             <Switch
                 android:id="@+id/options_history"
                 style="@style/Option"

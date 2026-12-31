@@ -4,6 +4,9 @@
     <string name="revoke">Cabut izin</string>
     <string name="options">Opsi</string>
     <string name="confirm_title">Izinkan unduhan?</string>
+    <string name="confirm_reason_host">Server ini belum diizinkan untuk aplikasi ini.</string>
+    <string name="confirm_reason_limit">Aplikasi ini sudah banyak mengunduh hari ini.</string>
+    <string name="confirm_reason_unusual">Permintaan ini tidak biasa. Aplikasi dapat menyembunyikan data di dalamnya.</string>
     <string name="confirm_from">Dari</string>
     <string name="confirm_file">File</string>
     <string name="confirm_to">Ke aplikasi</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Tampilkan semua (%1$d)</string>
     <string name="main_history_less">Tampilkan lebih sedikit</string>
+    <string name="main_history_apps">Tampilkan semua aplikasi</string>
     <string name="main_promises">Yang bisa Anda andalkan</string>
-    <string name="main_promises_text">Fetchling tidak mengunggah apa pun.\nTidak mengunduh apa pun tanpa permintaan.\nTidak menyimpan salinan file.\nTidak terhubung ke jaringan rumah Anda.</string>
+    <string name="main_promises_text">Fetchling tidak mengirim apa pun selain alamat yang diminta aplikasi.\nTidak mengunduh apa pun tanpa permintaan.\nTidak menyimpan salinan file.\nTidak terhubung ke jaringan rumah Anda.</string>
     <string name="main_source">Lihat kode sumber</string>
     <string name="result_declined">ditolak</string>
     <string name="result_cancelled">dibatalkan</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Izinkan notifikasi</string>
     <string name="options_strict">Hanya alamat sederhana</string>
     <string name="options_strict_summary">Menolak alamat dengan parameter (setelah “?”), tempat aplikasi dapat menyembunyikan data. Beberapa unduhan tidak berfungsi tanpanya.</string>
+    <string name="options_limit">Tanya lagi setelah unduhan sebanyak ini per hari</string>
+    <string name="options_limit_summary">Dihitung untuk setiap aplikasi yang selalu diizinkan. Aplikasi dapat mengirim data dengan setiap permintaan; ini membatasi jumlahnya.</string>
+    <string name="options_limit_never">Tidak pernah</string>
+    <string name="options_unusual">Tanya lagi untuk permintaan yang tidak biasa</string>
+    <string name="options_unusual_summary">Bertanya meskipun ada izin permanen, misalnya jika alamat sangat panjang, karena aplikasi dapat menyembunyikan data di dalamnya. Ini membatasi jumlahnya, tetapi tidak mendeteksi setiap upaya.</string>
     <string name="options_history">Simpan riwayat</string>
-    <string name="options_history_summary">50 permintaan terakhir: aplikasi, file, server, dan hasil. Riwayat tetap di perangkat ini dan dihapus saat Anda menonaktifkannya.</string>
+    <string name="options_history_summary">50 permintaan terakhir setiap aplikasi: file, server, dan hasil. Riwayat tetap di perangkat ini dan dihapus saat Anda menonaktifkannya.</string>
     <string name="options_clear">Hapus riwayat</string>
     <string name="options_diagnostics">Rekam log diagnostik</string>
     <string name="options_diagnostics_summary">Untuk mencari kesalahan. Berisi nama aplikasi, file, dan server, tetap di perangkat ini selama tidak Anda bagikan, dan dihapus saat Anda menonaktifkannya.</string>

@@ -4,6 +4,9 @@
     <string name="revoke">Revocar</string>
     <string name="options">Opciones</string>
     <string name="confirm_title">¿Permitir la descarga?</string>
+    <string name="confirm_reason_host">Este servidor aún no está permitido para esta aplicación.</string>
+    <string name="confirm_reason_limit">Esta aplicación ya ha hecho muchas descargas hoy.</string>
+    <string name="confirm_reason_unusual">Esta solicitud es inusual. Una aplicación podría ocultar datos en ella.</string>
     <string name="confirm_from">Desde</string>
     <string name="confirm_file">Archivo</string>
     <string name="confirm_to">Para la aplicación</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Mostrar todo (%1$d)</string>
     <string name="main_history_less">Mostrar menos</string>
+    <string name="main_history_apps">Mostrar todas las aplicaciones</string>
     <string name="main_promises">En qué puedes confiar</string>
-    <string name="main_promises_text">Fetchling no sube nada.\nNo descarga nada sin una solicitud.\nNo guarda ninguna copia de los archivos.\nNo se conecta a tu red doméstica.</string>
+    <string name="main_promises_text">Fetchling no envía nada más que la dirección que pide la aplicación.\nNo descarga nada sin una solicitud.\nNo guarda ninguna copia de los archivos.\nNo se conecta a tu red doméstica.</string>
     <string name="main_source">Ver el código fuente</string>
     <string name="result_declined">rechazada</string>
     <string name="result_cancelled">cancelada</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Permitir notificaciones</string>
     <string name="options_strict">Solo direcciones simples</string>
     <string name="options_strict_summary">Rechaza direcciones con parámetros (después de un «?»), en los que una aplicación podría ocultar datos. Algunas descargas no funcionan sin ellos.</string>
+    <string name="options_limit">Volver a preguntar tras este número de descargas al día</string>
+    <string name="options_limit_summary">Cuenta para cada aplicación siempre permitida. Una aplicación puede enviar datos con cada solicitud; esto limita la cantidad.</string>
+    <string name="options_limit_never">Nunca</string>
+    <string name="options_unusual">Volver a preguntar ante solicitudes inusuales</string>
+    <string name="options_unusual_summary">Pregunta a pesar de un permiso permanente, por ejemplo si una dirección es muy larga, porque una aplicación podría ocultar datos en ella. Esto limita la cantidad, pero no detecta todos los intentos.</string>
     <string name="options_history">Guardar un historial</string>
-    <string name="options_history_summary">Las últimas 50 solicitudes con aplicación, archivo, servidor y resultado. Permanece en este dispositivo y se elimina al desactivarlo.</string>
+    <string name="options_history_summary">Las últimas 50 solicitudes de cada aplicación con archivo, servidor y resultado. Permanece en este dispositivo y se elimina al desactivarlo.</string>
     <string name="options_clear">Borrar el historial</string>
     <string name="options_diagnostics">Grabar un registro de diagnóstico</string>
     <string name="options_diagnostics_summary">Para buscar fallos. Contiene los nombres de aplicaciones, archivos y servidores, permanece en este dispositivo mientras no lo compartas y se elimina al desactivarlo.</string>

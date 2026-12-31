@@ -53,6 +53,10 @@ class BridgeRequest(
         override fun cancel() = this@BridgeRequest.cancel()
     }
     
+    /** What the question points out. Set before the user is asked. */
+    @Volatile
+    var reasons: Set<Policy.Reason> = emptySet()
+    
     @Volatile
     var state = State.WAITING
         private set

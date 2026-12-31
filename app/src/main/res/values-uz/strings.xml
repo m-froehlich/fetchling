@@ -4,6 +4,9 @@
     <string name="revoke">Ruxsatni olish</string>
     <string name="options">Parametrlar</string>
     <string name="confirm_title">Yuklab olishga ruxsat berilsinmi?</string>
+    <string name="confirm_reason_host">Bu serverga bu ilova uchun hali ruxsat berilmagan.</string>
+    <string name="confirm_reason_limit">Bu ilova bugun allaqachon ko‘p yuklab oldi.</string>
+    <string name="confirm_reason_unusual">Bu so‘rov g‘ayrioddiy. Ilova unda ma’lumot yashirishi mumkin.</string>
     <string name="confirm_from">Manba</string>
     <string name="confirm_file">Fayl</string>
     <string name="confirm_to">Qaysi ilovaga</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Hammasini ko‘rsatish (%1$d)</string>
     <string name="main_history_less">Kamroq ko‘rsatish</string>
+    <string name="main_history_apps">Barcha ilovalarni ko‘rsatish</string>
     <string name="main_promises">Nimaga ishonishingiz mumkin</string>
-    <string name="main_promises_text">Fetchling internetga hech narsa yubormaydi.\nSo‘rovsiz hech narsa yuklab olmaydi.\nFayllarning nusxasini saqlamaydi.\nUy tarmog‘ingizga ulanmaydi.</string>
+    <string name="main_promises_text">Fetchling ilova so‘ragan manzildan boshqa hech narsa yubormaydi.\nSo‘rovsiz hech narsa yuklab olmaydi.\nFayllarning nusxasini saqlamaydi.\nUy tarmog‘ingizga ulanmaydi.</string>
     <string name="main_source">Manba kodini ko‘rish</string>
     <string name="result_declined">rad etildi</string>
     <string name="result_cancelled">bekor qilindi</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Bildirishnomalarga ruxsat berish</string>
     <string name="options_strict">Faqat oddiy manzillar</string>
     <string name="options_strict_summary">Ilova ma’lumot yashirishi mumkin bo‘lgan parametrli manzillarni (“?” belgisidan keyin) rad etadi. Ayrim yuklab olishlar ularsiz ishlamaydi.</string>
+    <string name="options_limit">Kuniga shuncha yuklab olishdan keyin qayta so‘rash</string>
+    <string name="options_limit_summary">Doim ruxsat berilgan har bir ilova uchun alohida sanaladi. Ilova har bir so‘rov bilan ma’lumot yuborishi mumkin; bu uning hajmini cheklaydi.</string>
+    <string name="options_limit_never">Hech qachon</string>
+    <string name="options_unusual">G‘ayrioddiy so‘rovlarda qayta so‘rash</string>
+    <string name="options_unusual_summary">Masalan, manzil juda uzun bo‘lsa, doimiy ruxsatga qaramay so‘raydi, chunki ilova unda ma’lumot yashirishi mumkin. Bu hajmni cheklaydi, lekin har bir urinishni aniqlamaydi.</string>
     <string name="options_history">Tarixni saqlash</string>
-    <string name="options_history_summary">Oxirgi 50 ta so‘rov: ilova, fayl, server va natija. U shu qurilmada qoladi va o‘chirib qo‘yganingizda yo‘q qilinadi.</string>
+    <string name="options_history_summary">Har bir ilovaning oxirgi 50 ta so‘rovi: fayl, server va natija. U shu qurilmada qoladi va o‘chirib qo‘yganingizda yo‘q qilinadi.</string>
     <string name="options_clear">Tarixni tozalash</string>
     <string name="options_diagnostics">Diagnostika jurnalini yozish</string>
     <string name="options_diagnostics_summary">Xatolarni topish uchun. Unda ilovalar, fayllar va serverlarning nomlari bor, siz ulashmaguningizcha shu qurilmada qoladi va o‘chirib qo‘yganingizda yo‘q qilinadi.</string>

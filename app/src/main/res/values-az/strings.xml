@@ -4,6 +4,9 @@
     <string name="revoke">İcazəni geri al</string>
     <string name="options">Seçimlər</string>
     <string name="confirm_title">Yükləməyə icazə verilsin?</string>
+    <string name="confirm_reason_host">Bu serverə bu tətbiq üçün hələ icazə verilməyib.</string>
+    <string name="confirm_reason_limit">Bu tətbiq bu gün artıq çox yükləmə edib.</string>
+    <string name="confirm_reason_unusual">Bu sorğu qeyri-adidir. Tətbiq onda məlumat gizlədə bilər.</string>
     <string name="confirm_from">Mənbə</string>
     <string name="confirm_file">Fayl</string>
     <string name="confirm_to">Hədəf tətbiq</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Hamısını göstər (%1$d)</string>
     <string name="main_history_less">Daha az göstər</string>
+    <string name="main_history_apps">Bütün tətbiqləri göstər</string>
     <string name="main_promises">Nəyə arxalana bilərsiniz</string>
-    <string name="main_promises_text">Fetchling internetə heç nə göndərmir.\nSorğu olmadan heç nə yükləmir.\nFaylların surətini saxlamır.\nEv şəbəkənizə qoşulmur.</string>
+    <string name="main_promises_text">Fetchling tətbiqin istədiyi ünvandan başqa heç nə göndərmir.\nSorğu olmadan heç nə yükləmir.\nFaylların surətini saxlamır.\nEv şəbəkənizə qoşulmur.</string>
     <string name="main_source">Mənbə koduna bax</string>
     <string name="result_declined">rədd edildi</string>
     <string name="result_cancelled">ləğv edildi</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Bildirişlərə icazə ver</string>
     <string name="options_strict">Yalnız sadə ünvanlar</string>
     <string name="options_strict_summary">Tətbiqin məlumat gizlədə biləcəyi parametrli ünvanları (“?” işarəsindən sonra) rədd edir. Bəzi yükləmələr onlarsız işləmir.</string>
+    <string name="options_limit">Gündə bu qədər yükləmədən sonra yenidən soruş</string>
+    <string name="options_limit_summary">Həmişə icazəli olan hər tətbiq üçün ayrıca sayılır. Tətbiq hər sorğu ilə məlumat göndərə bilər; bu, həcmi məhdudlaşdırır.</string>
+    <string name="options_limit_never">Heç vaxt</string>
+    <string name="options_unusual">Qeyri-adi sorğularda yenidən soruş</string>
+    <string name="options_unusual_summary">Məsələn, ünvan çox uzun olduqda daimi icazəyə baxmayaraq soruşur, çünki tətbiq orada məlumat gizlədə bilər. Bu, həcmi məhdudlaşdırır, lakin hər cəhdi aşkar etmir.</string>
     <string name="options_history">Tarixçəni saxla</string>
-    <string name="options_history_summary">Son 50 sorğu: tətbiq, fayl, server və nəticə. Bu cihazda qalır və söndürdükdə silinir.</string>
+    <string name="options_history_summary">Hər tətbiqin son 50 sorğusu: fayl, server və nəticə. Bu cihazda qalır və söndürdükdə silinir.</string>
     <string name="options_clear">Tarixçəni təmizlə</string>
     <string name="options_diagnostics">Diaqnostika jurnalı yaz</string>
     <string name="options_diagnostics_summary">Xətaları axtarmaq üçün. Tətbiqlərin, faylların və serverlərin adlarını ehtiva edir, siz paylaşmadıqca bu cihazda qalır və söndürdükdə silinir.</string>

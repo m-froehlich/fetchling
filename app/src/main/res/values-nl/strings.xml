@@ -4,6 +4,9 @@
     <string name="revoke">Intrekken</string>
     <string name="options">Opties</string>
     <string name="confirm_title">Download toestaan?</string>
+    <string name="confirm_reason_host">Deze host is nog niet toegestaan voor deze app.</string>
+    <string name="confirm_reason_limit">Deze app heeft vandaag al veel gedownload.</string>
+    <string name="confirm_reason_unusual">Dit verzoek is ongebruikelijk. Een app zou er gegevens in kunnen verbergen.</string>
     <string name="confirm_from">Van</string>
     <string name="confirm_file">Bestand</string>
     <string name="confirm_to">Naar de app</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Alles tonen (%1$d)</string>
     <string name="main_history_less">Minder tonen</string>
+    <string name="main_history_apps">Alle apps tonen</string>
     <string name="main_promises">Waar je op kunt rekenen</string>
-    <string name="main_promises_text">Fetchling uploadt niets.\nHet downloadt niets zonder verzoek.\nHet bewaart geen kopie van de bestanden.\nHet maakt geen verbinding met je thuisnetwerk.</string>
+    <string name="main_promises_text">Fetchling verstuurt niets behalve het adres waar de app om vraagt.\nHet downloadt niets zonder verzoek.\nHet bewaart geen kopie van de bestanden.\nHet maakt geen verbinding met je thuisnetwerk.</string>
     <string name="main_source">Broncode bekijken</string>
     <string name="result_declined">geweigerd</string>
     <string name="result_cancelled">geannuleerd</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Meldingen toestaan</string>
     <string name="options_strict">Alleen eenvoudige adressen</string>
     <string name="options_strict_summary">Weigert adressen met parameters (na een ‘?’), waarin een app gegevens zou kunnen verbergen. Sommige downloads werken niet zonder.</string>
+    <string name="options_limit">Opnieuw vragen na zoveel downloads per dag</string>
+    <string name="options_limit_summary">Telt voor elke app die altijd is toegestaan. Een app kan met elk verzoek gegevens versturen; dit beperkt de hoeveelheid.</string>
+    <string name="options_limit_never">Nooit</string>
+    <string name="options_unusual">Opnieuw vragen bij ongebruikelijke verzoeken</string>
+    <string name="options_unusual_summary">Vraagt ondanks een permanente toestemming, bijvoorbeeld als een adres erg lang is, omdat een app er gegevens in zou kunnen verbergen. Dit beperkt de hoeveelheid, maar ontdekt niet elke poging.</string>
     <string name="options_history">Geschiedenis bijhouden</string>
-    <string name="options_history_summary">De laatste 50 verzoeken met app, bestand, host en resultaat. Blijft op dit apparaat en wordt verwijderd als je het uitschakelt.</string>
+    <string name="options_history_summary">De laatste 50 verzoeken van elke app met bestand, host en resultaat. Blijft op dit apparaat en wordt verwijderd als je het uitschakelt.</string>
     <string name="options_clear">Geschiedenis wissen</string>
     <string name="options_diagnostics">Diagnostisch logboek bijhouden</string>
     <string name="options_diagnostics_summary">Voor het opsporen van fouten. Het bevat de namen van apps, bestanden en hosts, blijft op dit apparaat zolang je het niet deelt en wordt verwijderd als je het uitschakelt.</string>

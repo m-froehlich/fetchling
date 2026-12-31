@@ -14,13 +14,15 @@ most of the code implements one of its rules.
 ## Fetchling (`app`)
 
 - **`net`** knows no Android classes and is tested against a real https server on the JVM.
-  - `RequestRules` checks addresses, `AddressRules` checks IP addresses.
+  - `RequestRules` checks addresses, `AddressRules` checks IP addresses. `AddressShape` tells usual addresses from unusually long ones.
   - `GuardedSocketFactory` applies the latter at the moment of connecting. No name lookup lies in between, so a changing DNS answer
     cannot get around it.
   - `Downloader` does one download: redirects, ranges, status. OkHttp follows no redirect by itself, so that every hop is checked.
 - **`bridge`** is the Android side.
   - `BridgeService` is the entry point for clients, `Client` identifies them, `Settings` holds the permanent permissions,
-    `History` the last 50 requests.
+    `History` the last 50 requests of each app.
+  - `Policy` decides whether the user is asked. A permanent permission does not cover new hosts, more than a few downloads a day and
+    unusual requests, as every request can carry data out. The reasons are in the plan `limits-for-smuggling.md`.
   - `BridgeRequest` is one request with its states WAITING, RUNNING and ENDED. All ways to its end lead through `finish()`, so that
     a client is told exactly once.
   - `Requests` holds the active requests in memory. Nothing survives the process.

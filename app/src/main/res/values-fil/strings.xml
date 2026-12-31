@@ -4,6 +4,9 @@
     <string name="revoke">Bawiin</string>
     <string name="options">Mga opsyon</string>
     <string name="confirm_title">Payagan ang pag-download?</string>
+    <string name="confirm_reason_host">Hindi pa pinapayagan ang server na ito para sa app na ito.</string>
+    <string name="confirm_reason_limit">Marami nang na-download ang app na ito ngayong araw.</string>
+    <string name="confirm_reason_unusual">Hindi pangkaraniwan ang kahilingang ito. Maaaring magtago rito ng data ang isang app.</string>
     <string name="confirm_from">Mula sa</string>
     <string name="confirm_file">File</string>
     <string name="confirm_to">Para sa app</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Ipakita lahat (%1$d)</string>
     <string name="main_history_less">Ipakita ang mas kaunti</string>
+    <string name="main_history_apps">Ipakita ang lahat ng app</string>
     <string name="main_promises">Ang maaasahan mo</string>
-    <string name="main_promises_text">Walang ina-upload ang Fetchling.\nWala itong dina-download nang walang kahilingan.\nHindi ito nagtatago ng kopya ng mga file.\nHindi ito kumokonekta sa network mo sa bahay.</string>
+    <string name="main_promises_text">Walang ipinapadala ang Fetchling maliban sa address na hinihiling ng app.\nWala itong dina-download nang walang kahilingan.\nHindi ito nagtatago ng kopya ng mga file.\nHindi ito kumokonekta sa network mo sa bahay.</string>
     <string name="main_source">Tingnan ang source code</string>
     <string name="result_declined">tinanggihan</string>
     <string name="result_cancelled">kinansela</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Payagan ang mga notification</string>
     <string name="options_strict">Mga simpleng address lang</string>
     <string name="options_strict_summary">Tinatanggihan ang mga address na may parameter (pagkatapos ng “?”), kung saan maaaring magtago ng data ang isang app. May mga download na hindi gumagana nang wala ang mga ito.</string>
+    <string name="options_limit">Magtanong ulit pagkatapos ng ganito karaming download sa isang araw</string>
+    <string name="options_limit_summary">Binibilang para sa bawat app na palaging pinapayagan. Maaaring magpadala ng data ang app sa bawat kahilingan; nililimitahan nito kung gaano karami.</string>
+    <string name="options_limit_never">Hindi kailanman</string>
+    <string name="options_unusual">Magtanong ulit sa mga hindi pangkaraniwang kahilingan</string>
+    <string name="options_unusual_summary">Nagtatanong kahit may permanenteng pahintulot, halimbawa kung napakahaba ng address, dahil maaaring magtago rito ng data ang isang app. Nililimitahan nito ang dami, pero hindi nito natutuklasan ang bawat pagtatangka.</string>
     <string name="options_history">Magtago ng kasaysayan</string>
-    <string name="options_history_summary">Ang huling 50 kahilingan: app, file, server, at resulta. Nananatili ito sa device na ito at binubura kapag in-off mo.</string>
+    <string name="options_history_summary">Ang huling 50 kahilingan ng bawat app: file, server, at resulta. Nananatili ito sa device na ito at binubura kapag in-off mo.</string>
     <string name="options_clear">Linisin ang kasaysayan</string>
     <string name="options_diagnostics">Mag-record ng diagnostic log</string>
     <string name="options_diagnostics_summary">Para sa paghahanap ng mga sira. Naglalaman ito ng mga pangalan ng app, file, at server, nananatili sa device na ito hangga\'t hindi mo ibinabahagi, at binubura kapag in-off mo.</string>

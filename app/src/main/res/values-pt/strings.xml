@@ -4,6 +4,9 @@
     <string name="revoke">Revogar</string>
     <string name="options">Opções</string>
     <string name="confirm_title">Permitir o download?</string>
+    <string name="confirm_reason_host">Este servidor ainda não foi permitido para este aplicativo.</string>
+    <string name="confirm_reason_limit">Este aplicativo já fez muitos downloads hoje.</string>
+    <string name="confirm_reason_unusual">Este pedido é incomum. Um aplicativo poderia esconder dados nele.</string>
     <string name="confirm_from">De</string>
     <string name="confirm_file">Arquivo</string>
     <string name="confirm_to">Para o aplicativo</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Mostrar tudo (%1$d)</string>
     <string name="main_history_less">Mostrar menos</string>
+    <string name="main_history_apps">Mostrar todos os aplicativos</string>
     <string name="main_promises">Com o que você pode contar</string>
-    <string name="main_promises_text">O Fetchling não envia nada.\nNão baixa nada sem um pedido.\nNão guarda cópias dos arquivos.\nNão se conecta à sua rede doméstica.</string>
+    <string name="main_promises_text">O Fetchling não envia nada além do endereço que o aplicativo pede.\nNão baixa nada sem um pedido.\nNão guarda cópias dos arquivos.\nNão se conecta à sua rede doméstica.</string>
     <string name="main_source">Ver o código-fonte</string>
     <string name="result_declined">recusado</string>
     <string name="result_cancelled">cancelado</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Permitir notificações</string>
     <string name="options_strict">Somente endereços simples</string>
     <string name="options_strict_summary">Recusa endereços com parâmetros (depois de um “?”), nos quais um aplicativo poderia esconder dados. Alguns downloads não funcionam sem eles.</string>
+    <string name="options_limit">Perguntar de novo após este número de downloads por dia</string>
+    <string name="options_limit_summary">Conta para cada aplicativo sempre permitido. Um aplicativo pode enviar dados em cada pedido; isto limita a quantidade.</string>
+    <string name="options_limit_never">Nunca</string>
+    <string name="options_unusual">Perguntar de novo em pedidos incomuns</string>
+    <string name="options_unusual_summary">Pergunta apesar de uma permissão permanente, por exemplo se um endereço for muito longo, porque um aplicativo poderia esconder dados nele. Isso limita a quantidade, mas não detecta todas as tentativas.</string>
     <string name="options_history">Manter um histórico</string>
-    <string name="options_history_summary">Os últimos 50 pedidos com aplicativo, arquivo, servidor e resultado. Fica neste dispositivo e é apagado quando você o desativa.</string>
+    <string name="options_history_summary">Os últimos 50 pedidos de cada aplicativo com arquivo, servidor e resultado. Fica neste dispositivo e é apagado quando você o desativa.</string>
     <string name="options_clear">Limpar o histórico</string>
     <string name="options_diagnostics">Gravar um log de diagnóstico</string>
     <string name="options_diagnostics_summary">Para procurar falhas. Contém os nomes de aplicativos, arquivos e servidores, fica neste dispositivo enquanto você não o compartilhar e é apagado quando você o desativa.</string>

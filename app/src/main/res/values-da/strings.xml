@@ -4,6 +4,9 @@
     <string name="revoke">Tilbagekald</string>
     <string name="options">Indstillinger</string>
     <string name="confirm_title">Tillad download?</string>
+    <string name="confirm_reason_host">Denne vært er endnu ikke tilladt for denne app.</string>
+    <string name="confirm_reason_limit">Denne app har allerede hentet meget i dag.</string>
+    <string name="confirm_reason_unusual">Denne anmodning er usædvanlig. En app kunne skjule data i den.</string>
     <string name="confirm_from">Fra</string>
     <string name="confirm_file">Fil</string>
     <string name="confirm_to">Til appen</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Vis alle (%1$d)</string>
     <string name="main_history_less">Vis færre</string>
+    <string name="main_history_apps">Vis alle apps</string>
     <string name="main_promises">Det kan du stole på</string>
-    <string name="main_promises_text">Fetchling uploader intet.\nDen henter intet uden en anmodning.\nDen gemmer ingen kopi af filerne.\nDen opretter ikke forbindelse til dit hjemmenetværk.</string>
+    <string name="main_promises_text">Fetchling sender intet andet end den adresse, appen beder om.\nDen henter intet uden en anmodning.\nDen gemmer ingen kopi af filerne.\nDen opretter ikke forbindelse til dit hjemmenetværk.</string>
     <string name="main_source">Se kildekoden</string>
     <string name="result_declined">afvist</string>
     <string name="result_cancelled">annulleret</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Tillad notifikationer</string>
     <string name="options_strict">Kun enkle adresser</string>
     <string name="options_strict_summary">Afviser adresser med parametre (efter et “?”), hvor en app kunne skjule data. Nogle downloads virker ikke uden dem.</string>
+    <string name="options_limit">Spørg igen efter så mange downloads om dagen</string>
+    <string name="options_limit_summary">Tælles for hver app, der altid er tilladt. En app kan sende data med hver anmodning; dette begrænser mængden.</string>
+    <string name="options_limit_never">Aldrig</string>
+    <string name="options_unusual">Spørg igen ved usædvanlige anmodninger</string>
+    <string name="options_unusual_summary">Spørger trods en permanent tilladelse, for eksempel hvis en adresse er meget lang, fordi en app kunne skjule data i den. Det begrænser mængden, men opdager ikke alle forsøg.</string>
     <string name="options_history">Gem en historik</string>
-    <string name="options_history_summary">De seneste 50 anmodninger med app, fil, vært og resultat. Den bliver på denne enhed og slettes, når du slår den fra.</string>
+    <string name="options_history_summary">De seneste 50 anmodninger fra hver app med fil, vært og resultat. Den bliver på denne enhed og slettes, når du slår den fra.</string>
     <string name="options_clear">Ryd historikken</string>
     <string name="options_diagnostics">Optag en diagnostiklog</string>
     <string name="options_diagnostics_summary">Til fejlsøgning. Den indeholder navne på apps, filer og værter, bliver på denne enhed, så længe du ikke deler den, og slettes, når du slår den fra.</string>

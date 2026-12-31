@@ -4,6 +4,9 @@
     <string name="revoke">Відкликати</string>
     <string name="options">Параметри</string>
     <string name="confirm_title">Дозволити завантаження?</string>
+    <string name="confirm_reason_host">Цей сервер ще не дозволено для цього застосунку.</string>
+    <string name="confirm_reason_limit">Цей застосунок сьогодні вже багато завантажував.</string>
+    <string name="confirm_reason_unusual">Це незвичний запит. Застосунок міг би сховати в ньому дані.</string>
     <string name="confirm_from">Звідки</string>
     <string name="confirm_file">Файл</string>
     <string name="confirm_to">Для застосунку</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Показати все (%1$d)</string>
     <string name="main_history_less">Показати менше</string>
+    <string name="main_history_apps">Показати всі застосунки</string>
     <string name="main_promises">На що можна покластися</string>
-    <string name="main_promises_text">Fetchling нічого не надсилає.\nВін нічого не завантажує без запиту.\nВін не зберігає копій файлів.\nВін не підключається до вашої домашньої мережі.</string>
+    <string name="main_promises_text">Fetchling не надсилає нічого, крім адреси, яку запитує застосунок.\nВін нічого не завантажує без запиту.\nВін не зберігає копій файлів.\nВін не підключається до вашої домашньої мережі.</string>
     <string name="main_source">Переглянути вихідний код</string>
     <string name="result_declined">відхилено</string>
     <string name="result_cancelled">скасовано</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Дозволити сповіщення</string>
     <string name="options_strict">Лише прості адреси</string>
     <string name="options_strict_summary">Відхиляє адреси з параметрами (після знака «?»), у яких застосунок міг би сховати дані. Деякі завантаження без них не працюють.</string>
+    <string name="options_limit">Запитувати знову після стількох завантажень на день</string>
+    <string name="options_limit_summary">Рахується для кожного застосунку, якому завжди дозволено. Застосунок може надсилати дані з кожним запитом; це обмежує їхній обсяг.</string>
+    <string name="options_limit_never">Ніколи</string>
+    <string name="options_unusual">Запитувати знову про незвичні запити</string>
+    <string name="options_unusual_summary">Запитує попри постійний дозвіл, наприклад якщо адреса дуже довга, бо застосунок міг би сховати в ній дані. Це обмежує обсяг, але не виявляє кожну спробу.</string>
     <string name="options_history">Вести історію</string>
-    <string name="options_history_summary">Останні 50 запитів: застосунок, файл, сервер і результат. Історія залишається на цьому пристрої та видаляється після вимкнення.</string>
+    <string name="options_history_summary">Останні 50 запитів кожного застосунку: файл, сервер і результат. Історія залишається на цьому пристрої та видаляється після вимкнення.</string>
     <string name="options_clear">Очистити історію</string>
     <string name="options_diagnostics">Записувати журнал діагностики</string>
     <string name="options_diagnostics_summary">Для пошуку помилок. Містить назви застосунків, файлів і серверів, залишається на цьому пристрої, доки ви ним не поділитеся, і видаляється після вимкнення.</string>

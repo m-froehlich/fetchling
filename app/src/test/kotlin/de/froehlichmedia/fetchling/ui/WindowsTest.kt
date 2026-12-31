@@ -6,6 +6,7 @@ package de.froehlichmedia.fetchling.ui
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.Spinner
 import android.widget.TextView
 import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.fetchling.R
@@ -74,8 +75,7 @@ class WindowsTest
         val long = "/log/" + "word/".repeat(380) + "\u202efile.zip?secret=w\u00f6rter"
         val window = ask(long)
         val address = window.get().findViewById<View>(R.id.confirm_address)
-        assertEquals(View.GONE, address.visibility)
-        window.press(R.id.confirm_address_toggle)
+        // Such an address is unusual and therefore unfolded from the start.
         assertEquals(View.VISIBLE, address.visibility)
         val text = window.text(R.id.confirm_address)
         assertEquals(test.waiting().url.toString(), text)
@@ -83,6 +83,66 @@ class WindowsTest
         assertTrue(text.all { it in '!'..'~' })
         window.press(R.id.confirm_address_toggle)
         assertEquals(View.GONE, address.visibility)
+    }
+    
+    @Test
+    fun keepsAUsualAddressFoldedAndGivesNoReason()
+    {
+        val window = ask()
+        val address = window.get().findViewById<View>(R.id.confirm_address)
+        assertEquals(View.GONE, address.visibility)
+        assertEquals(View.GONE, window.get().findViewById<View>(R.id.confirm_reasons).visibility)
+        window.press(R.id.confirm_address_toggle)
+        assertEquals(View.VISIBLE, address.visibility)
+    }
+    
+    @Test
+    fun saysWhyAnAllowedAppIsAskedAboutAgain()
+    {
+        settings.allow(client, "other.example")
+        val window = ask("/file.zip?data=" + "a".repeat(40))
+        val reasons = listOf(R.string.confirm_reason_host, R.string.confirm_reason_unusual).joinToString("\n") { test.context.getString(it) }
+        assertEquals(View.VISIBLE, window.get().findViewById<View>(R.id.confirm_reasons).visibility)
+        assertEquals(reasons, window.text(R.id.confirm_reasons))
+        test.server.enqueue(MockResponse().setBody("a"))
+        window.press(R.id.confirm_always)
+        assertEquals(IDownloadBridge.STATUS_OK, callback.await())
+        assertEquals(setOf("localhost:${test.server.port}", "other.example"), settings.hosts("a.client"))
+    }
+    
+    @Test
+    fun showsTheHistoryOfOneApp()
+    {
+        val history = History(test.context)
+        listOf("a", "b", "a").forEachIndexed { i, app ->
+            history.add(History.Entry(0, app, "file$i", "host.example", IDownloadBridge.STATUS_OK, 1000, "$app.client"))
+        }
+        val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val list = main.findViewById<LinearLayout>(R.id.main_history)
+        val back = main.findViewById<Button>(R.id.main_history_apps)
+        assertEquals(View.GONE, back.visibility)
+        list.getChildAt(0).performClick()
+        assertEquals(listOf("file2", "file0"), List(list.childCount) { list.getChildAt(it).findViewById<TextView>(R.id.row_title).text })
+        assertEquals(View.VISIBLE, back.visibility)
+        assertFalse(list.getChildAt(0).isClickable)
+        back.performClick()
+        assertEquals(3, list.childCount)
+        assertEquals(View.GONE, back.visibility)
+    }
+    
+    @Test
+    fun setsTheLimits()
+    {
+        assertEquals(5, settings.dailyLimit)
+        assertTrue(settings.askUnusual)
+        val options = Robolectric.buildActivity(OptionsActivity::class.java).setup().get()
+        val limit = options.findViewById<Spinner>(R.id.options_limit)
+        assertEquals("5", limit.selectedItem)
+        limit.setSelection(0)
+        test.idle()
+        assertEquals(0, settings.dailyLimit)
+        options.findViewById<View>(R.id.options_unusual).performClick()
+        assertFalse(settings.askUnusual)
     }
     
     @Test
@@ -116,6 +176,7 @@ class WindowsTest
         val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         val list = main.findViewById<LinearLayout>(R.id.main_permissions)
         assertEquals("Client", list.getChildAt(0).findViewById<TextView>(R.id.row_title).text)
+        assertEquals("a.client\nlocalhost:${test.server.port}", list.getChildAt(0).findViewById<TextView>(R.id.row_subtitle).text.toString())
         list.getChildAt(0).findViewById<Button>(R.id.row_action).performClick()
         assertEquals(0, list.childCount)
         assertEquals(View.VISIBLE, main.findViewById<View>(R.id.main_permissions_empty).visibility)

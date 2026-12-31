@@ -4,6 +4,9 @@
     <string name="revoke">Опозови</string>
     <string name="options">Опције</string>
     <string name="confirm_title">Дозволити преузимање?</string>
+    <string name="confirm_reason_host">Овај сервер још није дозвољен за ову апликацију.</string>
+    <string name="confirm_reason_limit">Ова апликација је данас већ много преузимала.</string>
+    <string name="confirm_reason_unusual">Овај захтев је необичан. Апликација би у њему могла да сакрије податке.</string>
     <string name="confirm_from">Одакле</string>
     <string name="confirm_file">Датотека</string>
     <string name="confirm_to">За апликацију</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Прикажи све (%1$d)</string>
     <string name="main_history_less">Прикажи мање</string>
+    <string name="main_history_apps">Прикажи све апликације</string>
     <string name="main_promises">На шта можете да се ослоните</string>
-    <string name="main_promises_text">Fetchling ништа не шаље на интернет.\nНишта не преузима без захтева.\nНе задржава копије датотека.\nНе повезује се са вашом кућном мрежом.</string>
+    <string name="main_promises_text">Fetchling не шаље ништа осим адресе коју апликација тражи.\nНишта не преузима без захтева.\nНе задржава копије датотека.\nНе повезује се са вашом кућном мрежом.</string>
     <string name="main_source">Погледај изворни код</string>
     <string name="result_declined">одбијено</string>
     <string name="result_cancelled">отказано</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Дозволи обавештења</string>
     <string name="options_strict">Само једноставне адресе</string>
     <string name="options_strict_summary">Одбија адресе са параметрима (иза знака „?“), у које би апликација могла да сакрије податке. Нека преузимања не раде без њих.</string>
+    <string name="options_limit">Поново питај после оволико преузимања дневно</string>
+    <string name="options_limit_summary">Броји се за сваку апликацију која је увек дозвољена. Апликација може са сваким захтевом да пошаље податке; ово ограничава количину.</string>
+    <string name="options_limit_never">Никад</string>
+    <string name="options_unusual">Поново питај код необичних захтева</string>
+    <string name="options_unusual_summary">Пита и поред трајне дозволе, на пример ако је адреса веома дуга, јер би апликација у њој могла да сакрије податке. То ограничава количину, али не открива сваки покушај.</string>
     <string name="options_history">Води историју</string>
-    <string name="options_history_summary">Последњих 50 захтева: апликација, датотека, сервер и резултат. Историја остаје на овом уређају и брише се када је искључите.</string>
+    <string name="options_history_summary">Последњих 50 захтева сваке апликације: датотека, сервер и резултат. Историја остаје на овом уређају и брише се када је искључите.</string>
     <string name="options_clear">Очисти историју</string>
     <string name="options_diagnostics">Снимај дијагностички дневник</string>
     <string name="options_diagnostics_summary">За тражење грешака. Садржи називе апликација, датотека и сервера, остаје на овом уређају док га не поделите и брише се када га искључите.</string>

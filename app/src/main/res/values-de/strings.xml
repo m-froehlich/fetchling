@@ -5,6 +5,9 @@
     <string name="options">Optionen</string>
 
     <string name="confirm_title">Download erlauben?</string>
+    <string name="confirm_reason_host">Dieser Host ist für diese App noch nicht erlaubt.</string>
+    <string name="confirm_reason_limit">Diese App hat heute schon viele Downloads gemacht.</string>
+    <string name="confirm_reason_unusual">Diese Anfrage ist ungewöhnlich. Eine App könnte Daten darin verstecken.</string>
     <string name="confirm_from">Von</string>
     <string name="confirm_file">Datei</string>
     <string name="confirm_to">An die App</string>
@@ -32,8 +35,9 @@
     <string name="main_history_entry">%1$s von %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Alle %1$d anzeigen</string>
     <string name="main_history_less">Weniger anzeigen</string>
+    <string name="main_history_apps">Alle Apps anzeigen</string>
     <string name="main_promises">Worauf du dich verlassen kannst</string>
-    <string name="main_promises_text">Fetchling lädt nichts hoch.\nEs lädt nichts ohne Anfrage herunter.\nEs behält keine Kopie der Dateien.\nEs verbindet sich nicht mit deinem Heimnetz.</string>
+    <string name="main_promises_text">Fetchling sendet nur die von der App angefragte Adresse.\nEs lädt nichts ohne Anfrage herunter.\nEs behält keine Kopie der Dateien.\nEs verbindet sich nicht mit deinem Heimnetz.</string>
     <string name="main_source">Quellcode ansehen</string>
 
     <string name="result_declined">abgelehnt</string>
@@ -46,8 +50,13 @@
     <string name="options_notifications">Benachrichtigungen erlauben</string>
     <string name="options_strict">Nur einfache Adressen</string>
     <string name="options_strict_summary">Lehnt Adressen mit Parametern (hinter einem „?“) ab, in denen eine App Daten verstecken könnte. Manche Downloads funktionieren nicht ohne sie.</string>
+    <string name="options_limit">Erneut fragen nach so vielen Downloads am Tag</string>
+    <string name="options_limit_summary">Zählt für jede App, die immer erlaubt ist. Eine App kann mit jeder Anfrage Daten senden; das begrenzt die Menge.</string>
+    <string name="options_limit_never">Nie</string>
+    <string name="options_unusual">Bei ungewöhnlichen Anfragen erneut fragen</string>
+    <string name="options_unusual_summary">Fragt trotz dauerhafter Erlaubnis nach, zum Beispiel wenn eine Adresse sehr lang ist, weil eine App darin Daten verstecken könnte. Das begrenzt die Menge, erkennt aber nicht jeden Versuch.</string>
     <string name="options_history">Verlauf führen</string>
-    <string name="options_history_summary">Die letzten 50 Anfragen mit App, Datei, Host und Ergebnis. Er bleibt auf diesem Gerät und wird beim Ausschalten gelöscht.</string>
+    <string name="options_history_summary">Die letzten 50 Anfragen jeder App mit Datei, Host und Ergebnis. Er bleibt auf diesem Gerät und wird beim Ausschalten gelöscht.</string>
     <string name="options_clear">Verlauf leeren</string>
     <string name="options_diagnostics">Diagnoselog aufzeichnen</string>
     <string name="options_diagnostics_summary">Für die Fehlersuche. Es enthält die Namen von Apps, Dateien und Hosts, bleibt auf diesem Gerät, solange du es nicht teilst, und wird beim Ausschalten gelöscht.</string>

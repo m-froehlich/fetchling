@@ -10,7 +10,10 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
 import de.froehlichmedia.fetchling.BuildConfig
@@ -19,6 +22,7 @@ import de.froehlichmedia.fetchling.bridge.History
 import de.froehlichmedia.fetchling.bridge.Settings
 import de.froehlichmedia.fetchling.diagnostics.DiagnosticActivity
 import de.froehlichmedia.fetchling.diagnostics.DiagnosticLog
+import java.text.NumberFormat
 
 /**
  * What the user can set, and which version this is.
@@ -34,6 +38,8 @@ class OptionsActivity : Activity()
         setContentView(R.layout.activity_options)
         findViewById<TextView>(R.id.options_version).text = getString(R.string.options_version, BuildConfig.VERSION_NAME)
         option(R.id.options_strict, settings.strict) { settings.strict = it }
+        prepareLimit()
+        option(R.id.options_unusual, settings.askUnusual) { settings.askUnusual = it }
         val clear = findViewById<Button>(R.id.options_clear)
         clear.isEnabled = history.entries().isNotEmpty()
         clear.setOnClickListener {
@@ -52,6 +58,26 @@ class OptionsActivity : Activity()
             log.isEnabled = it
         }
         findViewById<Button>(R.id.options_notifications).setOnClickListener { askForNotifications() }
+    }
+    
+    private fun prepareLimit()
+    {
+        val names = Settings.LIMITS.map { if (it == 0) getString(R.string.options_limit_never) else NumberFormat.getInstance().format(it) }
+        findViewById<Spinner>(R.id.options_limit).apply {
+            adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, names).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            setSelection(Settings.LIMITS.indexOf(settings.dailyLimit))
+            onItemSelectedListener = object : AdapterView.OnItemSelectedListener
+            {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long)
+                {
+                    settings.dailyLimit = Settings.LIMITS[position]
+                }
+                
+                override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+            }
+        }
     }
     
     private fun option(id: Int, value: Boolean, onChange: (Boolean) -> Unit)

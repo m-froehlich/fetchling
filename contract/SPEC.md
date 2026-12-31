@@ -58,6 +58,7 @@ credentials.
 - The bridge MUST answer a request that breaks these rules with `STATUS_INVALID_REQUEST`.
 - A bridge MAY offer a strict mode that refuses addresses with a query string (`STATUS_BLOCKED`). It MUST be off by
   default, because some hosts need signed addresses. Clients SHOULD use addresses without a query string.
+- Clients SHOULD use short addresses, because a bridge may ask again for long ones (section 4).
 
 ## 4. Confirmation
 
@@ -72,6 +73,9 @@ credentials.
 - The user can decline, allow the request once, or allow all future downloads of this client. The bridge MUST list the
   permanent permissions and let the user revoke each of them. A permanent permission MUST be bound to the package name and
   the signing certificate of the client.
+- The bridge MAY ask again despite a permanent permission, for example for a host the user has not allowed yet, after many requests or
+  for an unusual address, because a client can send out data with every request. A client MUST therefore expect
+  `onConfirmationRequired()` for each request.
 - The bridge SHOULD ignore touches on the confirmation while another window covers it.
 
 If a confirmation is needed, it is opened as follows, because Android does not let the bridge open a window from the

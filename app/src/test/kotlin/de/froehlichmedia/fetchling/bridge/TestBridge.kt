@@ -92,6 +92,7 @@ class TestBridge : ExternalResource()
     override fun after()
     {
         Requests.cancelAll()
+        Policy.forgetLast()
         ShadowBinder.reset()
         server.shutdown()
     }

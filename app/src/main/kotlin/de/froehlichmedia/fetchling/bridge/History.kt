@@ -23,8 +23,16 @@ class History(context: Context)
      * @property host where it came from
      * @property status one of the STATUS constants of the contract
      * @property size the size of the whole file, or -1 if it never became known
+     * @property packages the package names of the client, empty in entries from before version 1.0.2
      */
-    data class Entry(val time: Long, val app: String, val file: String, val host: String, val status: Int, val size: Long)
+    data class Entry(
+        val time: Long, val app: String, val file: String, val host: String, val status: Int, val size: Long, val packages: String = ""
+    )
+    {
+        /** @return whether [other] is from the same client; without package names, only its name can tell */
+        fun isSameApp(other: Entry): Boolean =
+            if (packages.isEmpty() || other.packages.isEmpty()) app == other.app else packages == other.packages
+    }
     
     private val preferences = context.getSharedPreferences("history", Context.MODE_PRIVATE)
     
@@ -40,11 +48,12 @@ class History(context: Context)
             }
         }
     
-    /** Adds [entry] and drops the oldest one if there are too many. */
+    /** Adds [entry] and drops the oldest one of the same app if it has too many. No app can push out the entries of another one. */
     fun add(entry: Entry) = synchronized(LOCK) {
         if (enabled)
         {
-            save((listOf(entry) + entries()).take(MAX_ENTRIES))
+            var same = 0
+            save((listOf(entry) + entries()).filter { !it.isSameApp(entry) || ++same <= MAX_ENTRIES })
         }
     }
     
@@ -67,7 +76,7 @@ class History(context: Context)
         entries.forEach {
             all.put(
                 JSONObject().put("time", it.time).put("app", it.app).put("file", it.file).put("host", it.host)
-                    .put("status", it.status).put("size", it.size)
+                    .put("status", it.status).put("size", it.size).put("packages", it.packages)
             )
         }
         preferences.edit().putString(KEY_ENTRIES, all.toString()).apply()
@@ -75,11 +84,12 @@ class History(context: Context)
     
     private fun read(entry: JSONObject) = Entry(
         entry.getLong("time"), entry.getString("app"), entry.getString("file"), entry.getString("host"), entry.getInt("status"),
-        entry.getLong("size")
+        entry.getLong("size"), entry.optString("packages")
     )
     
     companion object
     {
+        /** For each app. */
         const val MAX_ENTRIES = 50
         
         private const val KEY_ENABLED = "enabled"

@@ -4,6 +4,9 @@
     <string name="revoke">Tarik balik</string>
     <string name="options">Pilihan</string>
     <string name="confirm_title">Benarkan muat turun?</string>
+    <string name="confirm_reason_host">Pelayan ini belum dibenarkan untuk aplikasi ini.</string>
+    <string name="confirm_reason_limit">Aplikasi ini sudah banyak memuat turun hari ini.</string>
+    <string name="confirm_reason_unusual">Permintaan ini luar biasa. Aplikasi boleh menyembunyikan data di dalamnya.</string>
     <string name="confirm_from">Daripada</string>
     <string name="confirm_file">Fail</string>
     <string name="confirm_to">Kepada aplikasi</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Tunjukkan semua (%1$d)</string>
     <string name="main_history_less">Tunjukkan kurang</string>
+    <string name="main_history_apps">Tunjukkan semua aplikasi</string>
     <string name="main_promises">Perkara yang boleh anda harapkan</string>
-    <string name="main_promises_text">Fetchling tidak memuat naik apa-apa.\nIa tidak memuat turun apa-apa tanpa permintaan.\nIa tidak menyimpan salinan fail.\nIa tidak menyambung ke rangkaian rumah anda.</string>
+    <string name="main_promises_text">Fetchling tidak menghantar apa-apa selain alamat yang diminta oleh aplikasi.\nIa tidak memuat turun apa-apa tanpa permintaan.\nIa tidak menyimpan salinan fail.\nIa tidak menyambung ke rangkaian rumah anda.</string>
     <string name="main_source">Lihat kod sumber</string>
     <string name="result_declined">ditolak</string>
     <string name="result_cancelled">dibatalkan</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Benarkan pemberitahuan</string>
     <string name="options_strict">Alamat ringkas sahaja</string>
     <string name="options_strict_summary">Menolak alamat dengan parameter (selepas “?”), tempat aplikasi boleh menyembunyikan data. Sesetengah muat turun tidak berfungsi tanpanya.</string>
+    <string name="options_limit">Tanya semula selepas sebanyak ini muat turun sehari</string>
+    <string name="options_limit_summary">Dikira bagi setiap aplikasi yang sentiasa dibenarkan. Aplikasi boleh menghantar data dengan setiap permintaan; ini mengehadkan jumlahnya.</string>
+    <string name="options_limit_never">Tidak pernah</string>
+    <string name="options_unusual">Tanya semula untuk permintaan luar biasa</string>
+    <string name="options_unusual_summary">Bertanya walaupun ada kebenaran kekal, contohnya jika alamat sangat panjang, kerana aplikasi boleh menyembunyikan data di dalamnya. Ini mengehadkan jumlahnya, tetapi tidak mengesan setiap percubaan.</string>
     <string name="options_history">Simpan sejarah</string>
-    <string name="options_history_summary">50 permintaan terakhir: aplikasi, fail, pelayan dan hasil. Ia kekal pada peranti ini dan dipadamkan apabila anda mematikannya.</string>
+    <string name="options_history_summary">50 permintaan terakhir setiap aplikasi: fail, pelayan dan hasil. Ia kekal pada peranti ini dan dipadamkan apabila anda mematikannya.</string>
     <string name="options_clear">Kosongkan sejarah</string>
     <string name="options_diagnostics">Rakam log diagnostik</string>
     <string name="options_diagnostics_summary">Untuk mencari ralat. Ia mengandungi nama aplikasi, fail dan pelayan, kekal pada peranti ini selagi anda tidak mengongsinya, dan dipadamkan apabila anda mematikannya.</string>

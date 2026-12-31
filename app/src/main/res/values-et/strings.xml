@@ -4,6 +4,9 @@
     <string name="revoke">Tühista luba</string>
     <string name="options">Valikud</string>
     <string name="confirm_title">Kas lubada allalaadimine?</string>
+    <string name="confirm_reason_host">See server ei ole sellele rakendusele veel lubatud.</string>
+    <string name="confirm_reason_limit">See rakendus on täna juba palju alla laadinud.</string>
+    <string name="confirm_reason_unusual">See päring on ebatavaline. Rakendus võiks sellesse andmeid peita.</string>
     <string name="confirm_from">Allikas</string>
     <string name="confirm_file">Fail</string>
     <string name="confirm_to">Rakendusele</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Näita kõiki (%1$d)</string>
     <string name="main_history_less">Näita vähem</string>
+    <string name="main_history_apps">Näita kõiki rakendusi</string>
     <string name="main_promises">Millele võid kindel olla</string>
-    <string name="main_promises_text">Fetchling ei laadi midagi üles.\nSee ei laadi ilma päringuta midagi alla.\nSee ei säilita failidest koopiaid.\nSee ei loo ühendust sinu koduvõrguga.</string>
+    <string name="main_promises_text">Fetchling ei saada midagi peale aadressi, mida rakendus küsib.\nSee ei laadi ilma päringuta midagi alla.\nSee ei säilita failidest koopiaid.\nSee ei loo ühendust sinu koduvõrguga.</string>
     <string name="main_source">Vaata lähtekoodi</string>
     <string name="result_declined">keeldutud</string>
     <string name="result_cancelled">tühistatud</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Luba teavitused</string>
     <string name="options_strict">Ainult lihtsad aadressid</string>
     <string name="options_strict_summary">Keeldub parameetritega aadressidest (pärast märki „?“), millesse rakendus võiks andmeid peita. Mõni allalaadimine ilma nendeta ei tööta.</string>
+    <string name="options_limit">Küsi uuesti pärast nii mitut allalaadimist päevas</string>
+    <string name="options_limit_summary">Loetakse iga alati lubatud rakenduse kohta eraldi. Rakendus saab iga päringuga andmeid saata; see piirab nende hulka.</string>
+    <string name="options_limit_never">Mitte kunagi</string>
+    <string name="options_unusual">Küsi ebatavaliste päringute korral uuesti</string>
+    <string name="options_unusual_summary">Küsib püsivast loast hoolimata, näiteks kui aadress on väga pikk, sest rakendus võiks sellesse andmeid peita. See piirab hulka, kuid ei avasta iga katset.</string>
     <string name="options_history">Pea ajalugu</string>
-    <string name="options_history_summary">Viimased 50 päringut: rakendus, fail, server ja tulemus. Ajalugu jääb sellesse seadmesse ja kustutatakse, kui selle välja lülitad.</string>
+    <string name="options_history_summary">Iga rakenduse viimased 50 päringut: fail, server ja tulemus. Ajalugu jääb sellesse seadmesse ja kustutatakse, kui selle välja lülitad.</string>
     <string name="options_clear">Tühjenda ajalugu</string>
     <string name="options_diagnostics">Salvesta diagnostikalogi</string>
     <string name="options_diagnostics_summary">Vigade otsimiseks. Logi sisaldab rakenduste, failide ja serverite nimesid, jääb sellesse seadmesse, kuni sa seda ei jaga, ja kustutatakse, kui selle välja lülitad.</string>

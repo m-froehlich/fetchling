@@ -4,6 +4,9 @@
     <string name="revoke">Atsaukt atļauju</string>
     <string name="options">Opcijas</string>
     <string name="confirm_title">Vai atļaut lejupielādi?</string>
+    <string name="confirm_reason_host">Šis serveris šai lietotnei vēl nav atļauts.</string>
+    <string name="confirm_reason_limit">Šī lietotne šodien jau daudz lejupielādējusi.</string>
+    <string name="confirm_reason_unusual">Šis pieprasījums ir neparasts. Lietotne varētu tajā paslēpt datus.</string>
     <string name="confirm_from">No kurienes</string>
     <string name="confirm_file">Fails</string>
     <string name="confirm_to">Lietotnei</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Rādīt visu (%1$d)</string>
     <string name="main_history_less">Rādīt mazāk</string>
+    <string name="main_history_apps">Rādīt visas lietotnes</string>
     <string name="main_promises">Uz ko varat paļauties</string>
-    <string name="main_promises_text">Fetchling neko neaugšupielādē.\nTas neko nelejupielādē bez pieprasījuma.\nTas neglabā failu kopijas.\nTas nesavienojas ar jūsu mājas tīklu.</string>
+    <string name="main_promises_text">Fetchling nesūta neko, izņemot adresi, ko pieprasa lietotne.\nTas neko nelejupielādē bez pieprasījuma.\nTas neglabā failu kopijas.\nTas nesavienojas ar jūsu mājas tīklu.</string>
     <string name="main_source">Skatīt pirmkodu</string>
     <string name="result_declined">noraidīts</string>
     <string name="result_cancelled">atcelts</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Atļaut paziņojumus</string>
     <string name="options_strict">Tikai vienkāršas adreses</string>
     <string name="options_strict_summary">Noraida adreses ar parametriem (aiz zīmes “?”), kuros lietotne varētu paslēpt datus. Dažas lejupielādes bez tiem nedarbojas.</string>
+    <string name="options_limit">Jautāt vēlreiz pēc tik daudzām lejupielādēm dienā</string>
+    <string name="options_limit_summary">Skaita katrai lietotnei, kas ir vienmēr atļauta. Lietotne var nosūtīt datus ar katru pieprasījumu; tas ierobežo to apjomu.</string>
+    <string name="options_limit_never">Nekad</string>
+    <string name="options_unusual">Jautāt vēlreiz par neparastiem pieprasījumiem</string>
+    <string name="options_unusual_summary">Jautā, neraugoties uz pastāvīgu atļauju, piemēram, ja adrese ir ļoti gara, jo lietotne varētu tajā paslēpt datus. Tas ierobežo apjomu, bet neatklāj katru mēģinājumu.</string>
     <string name="options_history">Glabāt vēsturi</string>
-    <string name="options_history_summary">Pēdējie 50 pieprasījumi: lietotne, fails, serveris un rezultāts. Vēsture paliek šajā ierīcē un tiek dzēsta, kad to izslēdzat.</string>
+    <string name="options_history_summary">Katras lietotnes pēdējie 50 pieprasījumi: fails, serveris un rezultāts. Vēsture paliek šajā ierīcē un tiek dzēsta, kad to izslēdzat.</string>
     <string name="options_clear">Notīrīt vēsturi</string>
     <string name="options_diagnostics">Ierakstīt diagnostikas žurnālu</string>
     <string name="options_diagnostics_summary">Kļūdu meklēšanai. Tajā ir lietotņu, failu un serveru nosaukumi, tas paliek šajā ierīcē, kamēr to nekopīgojat, un tiek dzēsts, kad to izslēdzat.</string>

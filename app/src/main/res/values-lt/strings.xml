@@ -4,6 +4,9 @@
     <string name="revoke">Panaikinti</string>
     <string name="options">Parinktys</string>
     <string name="confirm_title">Leisti atsisiųsti?</string>
+    <string name="confirm_reason_host">Šis serveris šiai programai dar neleistas.</string>
+    <string name="confirm_reason_limit">Ši programa šiandien jau daug atsisiuntė.</string>
+    <string name="confirm_reason_unusual">Šis prašymas neįprastas. Programa galėtų jame paslėpti duomenis.</string>
     <string name="confirm_from">Iš kur</string>
     <string name="confirm_file">Failas</string>
     <string name="confirm_to">Programai</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Rodyti viską (%1$d)</string>
     <string name="main_history_less">Rodyti mažiau</string>
+    <string name="main_history_apps">Rodyti visas programas</string>
     <string name="main_promises">Kuo galite pasikliauti</string>
-    <string name="main_promises_text">„Fetchling“ nieko neišsiunčia.\nBe prašymo nieko neatsisiunčia.\nNesaugo jokių failų kopijų.\nNesijungia prie jūsų namų tinklo.</string>
+    <string name="main_promises_text">„Fetchling“ nesiunčia nieko, išskyrus adresą, kurio prašo programa.\nBe prašymo nieko neatsisiunčia.\nNesaugo jokių failų kopijų.\nNesijungia prie jūsų namų tinklo.</string>
     <string name="main_source">Peržiūrėti pradinį kodą</string>
     <string name="result_declined">atmesta</string>
     <string name="result_cancelled">atšaukta</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Leisti pranešimus</string>
     <string name="options_strict">Tik paprasti adresai</string>
     <string name="options_strict_summary">Atmeta adresus su parametrais (po ženklo „?“), kuriuose programa galėtų paslėpti duomenis. Kai kurie atsisiuntimai be jų neveikia.</string>
+    <string name="options_limit">Klausti vėl po tiek atsisiuntimų per dieną</string>
+    <string name="options_limit_summary">Skaičiuojama kiekvienai visada leidžiamai programai. Programa gali siųsti duomenis su kiekvienu prašymu; tai riboja jų kiekį.</string>
+    <string name="options_limit_never">Niekada</string>
+    <string name="options_unusual">Klausti vėl dėl neįprastų prašymų</string>
+    <string name="options_unusual_summary">Klausia nepaisant nuolatinio leidimo, pavyzdžiui, jei adresas labai ilgas, nes programa galėtų jame paslėpti duomenis. Tai riboja kiekį, bet neaptinka kiekvieno bandymo.</string>
     <string name="options_history">Vesti istoriją</string>
-    <string name="options_history_summary">Paskutiniai 50 prašymų: programa, failas, serveris ir rezultatas. Istorija lieka šiame įrenginyje ir ištrinama ją išjungus.</string>
+    <string name="options_history_summary">Paskutiniai 50 kiekvienos programos prašymų: failas, serveris ir rezultatas. Istorija lieka šiame įrenginyje ir ištrinama ją išjungus.</string>
     <string name="options_clear">Išvalyti istoriją</string>
     <string name="options_diagnostics">Įrašyti diagnostikos žurnalą</string>
     <string name="options_diagnostics_summary">Klaidoms ieškoti. Jame yra programų, failų ir serverių pavadinimai, jis lieka šiame įrenginyje, kol juo nepasidalijate, ir ištrinamas jį išjungus.</string>

@@ -42,6 +42,9 @@ class MainActivity : Activity()
     private var downloads = emptyMap<Int, View>()
     private var wholeHistory = false
     
+    /** An entry of the only app whose history is shown, or null for all apps. */
+    private var filter: History.Entry? = null
+    
     override fun onCreate(savedInstanceState: Bundle?)
     {
         super.onCreate(savedInstanceState)
@@ -52,6 +55,7 @@ class MainActivity : Activity()
             wholeHistory = !wholeHistory
             showHistory()
         }
+        findViewById<View>(R.id.main_history_apps).setOnClickListener { filterHistory(null) }
     }
     
     override fun onStart()
@@ -141,7 +145,7 @@ class MainActivity : Activity()
         val list = findViewById<LinearLayout>(R.id.main_permissions)
         list.removeAllViews()
         allowed.forEach { app ->
-            val row = Rows.add(list, Rows.icon(this, app.packageName), app.label, app.packageName)
+            val row = Rows.add(list, Rows.icon(this, app.packageName), app.label, (listOf(app.packageName) + settings.hosts(app.packageName)).joinToString("\n"))
             Rows.action(row, R.string.revoke) {
                 settings.revoke(app.packageName)
                 showPermissions()
@@ -150,18 +154,35 @@ class MainActivity : Activity()
         show(R.id.main_permissions_empty, allowed.isEmpty())
     }
     
+    private fun filterHistory(entry: History.Entry?)
+    {
+        filter = entry
+        wholeHistory = false
+        showHistory()
+    }
+    
     private fun showHistory()
     {
-        val entries = history.entries()
+        val all = history.entries()
+        // The history may have been cleared in the meantime.
+        filter = filter?.takeIf { shown -> all.any { it.isSameApp(shown) } }
+        val shown = filter
+        val entries = if (shown == null) all else all.filter { it.isSameApp(shown) }
+        val severalApps = shown == null && all.any { !it.isSameApp(all.first()) }
         val list = findViewById<LinearLayout>(R.id.main_history)
         list.removeAllViews()
         entries.take(if (wholeHistory) entries.size else SHORT_HISTORY).forEach { entry ->
             val done = entry.status == IDownloadBridge.STATUS_OK
             val icon = getDrawable(if (done) Design.drawable.ic_check else Design.drawable.ic_cross)
-            Rows.add(list, icon, entry.file.ifEmpty { entry.host }, describe(entry))
+            val row = Rows.add(list, icon, entry.file.ifEmpty { entry.host }, describe(entry))
+            if (severalApps)
+            {
+                Rows.clickable(row) { filterHistory(entry) }
+            }
         }
         show(R.id.main_history_card, history.enabled)
         show(R.id.main_history_empty, entries.isEmpty())
+        show(R.id.main_history_apps, shown != null)
         show(R.id.main_history_all, entries.size > SHORT_HISTORY)
         findViewById<Button>(R.id.main_history_all).text =
             if (wholeHistory) getString(R.string.main_history_less) else getString(R.string.main_history_all, entries.size)

@@ -9,4 +9,6 @@ Eine App fragt nach einer Datei, und Fetchling fragt dich: welche App, welche Da
 * Tut ohne Anfrage nichts, weder im Hintergrund noch nach einem Neustart
 * Setzt abgebrochene Downloads fort
 
+Eine App könnte Daten in der Adresse verstecken, die sie anfragt. Fetchling fragt deshalb auch bei einer immer erlaubten App erneut nach, wenn sie einen neuen Host nutzt, viele Downloads am Tag macht oder eine ungewöhnlich lange Adresse schickt. Das hält die Menge klein, kann es aber nicht ausschließen.
+
 Fetchling nützt nur zusammen mit einer App, die es unterstützt. Die Schnittstelle ist ein offener Standard, den jede App verwenden darf.

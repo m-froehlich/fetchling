@@ -4,6 +4,9 @@
     <string name="revoke">Kumoa lupa</string>
     <string name="options">Asetukset</string>
     <string name="confirm_title">Sallitaanko lataus?</string>
+    <string name="confirm_reason_host">Tätä palvelinta ei ole vielä sallittu tälle sovellukselle.</string>
+    <string name="confirm_reason_limit">Tämä sovellus on tehnyt tänään jo monta latausta.</string>
+    <string name="confirm_reason_unusual">Tämä pyyntö on epätavallinen. Sovellus voisi piilottaa siihen tietoja.</string>
     <string name="confirm_from">Lähde</string>
     <string name="confirm_file">Tiedosto</string>
     <string name="confirm_to">Sovellukselle</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Näytä kaikki (%1$d)</string>
     <string name="main_history_less">Näytä vähemmän</string>
+    <string name="main_history_apps">Näytä kaikki sovellukset</string>
     <string name="main_promises">Tähän voit luottaa</string>
-    <string name="main_promises_text">Fetchling ei lähetä mitään verkkoon.\nSe ei lataa mitään ilman pyyntöä.\nSe ei säilytä kopioita tiedostoista.\nSe ei muodosta yhteyttä kotiverkkoosi.</string>
+    <string name="main_promises_text">Fetchling ei lähetä mitään muuta kuin osoitteen, jota sovellus pyytää.\nSe ei lataa mitään ilman pyyntöä.\nSe ei säilytä kopioita tiedostoista.\nSe ei muodosta yhteyttä kotiverkkoosi.</string>
     <string name="main_source">Näytä lähdekoodi</string>
     <string name="result_declined">hylätty</string>
     <string name="result_cancelled">peruutettu</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Salli ilmoitukset</string>
     <string name="options_strict">Vain yksinkertaiset osoitteet</string>
     <string name="options_strict_summary">Hylkää osoitteet, joissa on parametreja (merkin ”?” jälkeen) ja joihin sovellus voisi piilottaa tietoja. Jotkin lataukset eivät toimi ilman niitä.</string>
+    <string name="options_limit">Kysy uudelleen, kun latauksia on päivässä näin monta</string>
+    <string name="options_limit_summary">Lasketaan erikseen jokaiselle aina sallitulle sovellukselle. Sovellus voi lähettää tietoja jokaisen pyynnön mukana; tämä rajoittaa määrää.</string>
+    <string name="options_limit_never">Ei koskaan</string>
+    <string name="options_unusual">Kysy uudelleen epätavallisista pyynnöistä</string>
+    <string name="options_unusual_summary">Kysyy pysyvästä luvasta huolimatta esimerkiksi silloin, kun osoite on hyvin pitkä, koska sovellus voisi piilottaa siihen tietoja. Tämä rajoittaa määrää mutta ei havaitse jokaista yritystä.</string>
     <string name="options_history">Pidä historiaa</string>
-    <string name="options_history_summary">Viimeiset 50 pyyntöä: sovellus, tiedosto, palvelin ja tulos. Historia pysyy tällä laitteella ja poistetaan, kun kytket sen pois.</string>
+    <string name="options_history_summary">Kunkin sovelluksen viimeiset 50 pyyntöä: tiedosto, palvelin ja tulos. Historia pysyy tällä laitteella ja poistetaan, kun kytket sen pois.</string>
     <string name="options_clear">Tyhjennä historia</string>
     <string name="options_diagnostics">Tallenna diagnostiikkaloki</string>
     <string name="options_diagnostics_summary">Vikojen etsimiseen. Loki sisältää sovellusten, tiedostojen ja palvelinten nimiä, pysyy tällä laitteella, ellet jaa sitä, ja poistetaan, kun kytket sen pois.</string>

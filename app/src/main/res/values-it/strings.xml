@@ -4,6 +4,9 @@
     <string name="revoke">Revoca</string>
     <string name="options">Opzioni</string>
     <string name="confirm_title">Consentire il download?</string>
+    <string name="confirm_reason_host">Questo host non è ancora consentito per questa app.</string>
+    <string name="confirm_reason_limit">Questa app ha già effettuato molti download oggi.</string>
+    <string name="confirm_reason_unusual">Questa richiesta è insolita. Un\'app potrebbe nascondervi dei dati.</string>
     <string name="confirm_from">Da</string>
     <string name="confirm_file">File</string>
     <string name="confirm_to">All\'app</string>
@@ -29,8 +32,9 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Mostra tutto (%1$d)</string>
     <string name="main_history_less">Mostra meno</string>
+    <string name="main_history_apps">Mostra tutte le app</string>
     <string name="main_promises">Su cosa puoi contare</string>
-    <string name="main_promises_text">Fetchling non carica nulla in rete.\nNon scarica nulla senza una richiesta.\nNon conserva copie dei file.\nNon si collega alla tua rete domestica.</string>
+    <string name="main_promises_text">Fetchling non invia nulla tranne l\'indirizzo richiesto dall\'app.\nNon scarica nulla senza una richiesta.\nNon conserva copie dei file.\nNon si collega alla tua rete domestica.</string>
     <string name="main_source">Vedi il codice sorgente</string>
     <string name="result_declined">rifiutato</string>
     <string name="result_cancelled">annullato</string>
@@ -41,8 +45,13 @@
     <string name="options_notifications">Consenti le notifiche</string>
     <string name="options_strict">Solo indirizzi semplici</string>
     <string name="options_strict_summary">Rifiuta gli indirizzi con parametri (dopo un «?»), nei quali un\'app potrebbe nascondere dati. Alcuni download non funzionano senza.</string>
+    <string name="options_limit">Chiedi di nuovo dopo questo numero di download al giorno</string>
+    <string name="options_limit_summary">Vale per ogni app sempre consentita. Un\'app può inviare dati con ogni richiesta; questo ne limita la quantità.</string>
+    <string name="options_limit_never">Mai</string>
+    <string name="options_unusual">Chiedi di nuovo per richieste insolite</string>
+    <string name="options_unusual_summary">Chiede nonostante un\'autorizzazione permanente, per esempio se un indirizzo è molto lungo, perché un\'app potrebbe nascondervi dei dati. Questo limita la quantità, ma non rileva ogni tentativo.</string>
     <string name="options_history">Conserva una cronologia</string>
-    <string name="options_history_summary">Le ultime 50 richieste con app, file, host e risultato. Resta su questo dispositivo e viene eliminata quando la disattivi.</string>
+    <string name="options_history_summary">Le ultime 50 richieste di ogni app con file, host e risultato. Resta su questo dispositivo e viene eliminata quando la disattivi.</string>
     <string name="options_clear">Svuota la cronologia</string>
     <string name="options_diagnostics">Registra un log di diagnostica</string>
     <string name="options_diagnostics_summary">Per cercare errori. Contiene i nomi di app, file e host, resta su questo dispositivo finché non lo condividi e viene eliminato quando lo disattivi.</string>

@@ -30,6 +30,9 @@ data class Client(val uid: Int, val apps: List<ClientApp>)
     /** The names of all packages for the user. */
     val label: String get() = apps.joinToString { it.label }
     
+    /** All package names in one text, which identifies the client on this device. */
+    val packages: String get() = apps.joinToString(",") { it.packageName }
+    
     companion object
     {
         /**

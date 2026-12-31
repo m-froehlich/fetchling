@@ -1,7 +1,8 @@
 # Fetchling — plan: limits against smuggling data out in requests
 
-**Status: IN PROGRESS (2026-12-31) — implemented as version 1.0.3 (1.0.2 only existed for the first test) with unit tests; the test on the user's phone (§12) and the release are
-left. The tag `v1.0.1` stays where it is.**
+**Status: DONE (2026-12-31) — implemented as version 1.0.3 (1.0.2 only existed for the first test). The user tried it on the phone and
+confirmed it, including the choice of the app in the history. Not reported from the phone: the display of parameters, which is covered by
+unit tests. The release of 1.0.3 is still to come and follows `doc/recipes/release.md`.**
 
 Origin: the F-Droid tester's remark on `…/file.zip?secret=…` (see `tester-findings-1-0-1.md`) and the feasibility study that followed.
 

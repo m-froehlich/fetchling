@@ -26,7 +26,9 @@ A permanent permission does not apply to a request, and the question appears, in
 
 1. **New host:** the user has not yet allowed this host (with its port) for this app. Always active. Without it, an app could move its
    data into the subdomain, which rule 3 does not limit.
-2. **Daily limit:** the app has already had n downloads today without a question. Default 20.
+2. **Daily limit:** the app has already had n downloads today without a question. Default 5 (user
+   decision 2026-12-31): someone who sets up AdaptKey rarely needs more than three languages and the model. An app that needs more
+   asks once per further 5 downloads, and the user can raise the limit.
 3. **Unusual address,** if one of these limits is exceeded:
 
    | Part, measured as it is sent (percent-encoded) | Limit |
@@ -68,7 +70,7 @@ without a question, looking at the path only:
 
 ## 4. What it achieves and what it does not
 
-- About 150 bytes per request instead of 1.5 KB, and about 3 KB a day without a question instead of an unlimited amount.
+- About 150 bytes per request instead of 1.5 KB, and less than 1 KB a day without a question instead of an unlimited amount.
 - **It prevents nothing altogether:** a password or a short message still fits into one inconspicuous address, and the choice of the file
   and the time of the request cannot be limited at all.
 - The app must therefore not promise protection against smuggling and must not show anything like "address checked".
@@ -85,7 +87,7 @@ without a question, looking at the path only:
 
 ## 6. Settings
 
-- "Ask again after n downloads a day": off, 10, 20 (default), 50.
+- "Ask again after n downloads a day": off, 5 (default), 10, 20, 50.
 - "Ask again for unusual addresses": on by default.
 - The individual lengths are constants in the code; hardly anyone could set them sensibly.
 
@@ -136,7 +138,7 @@ without a question, looking at the path only:
 
 1. With the present permission of AdaptKey: the next language pack asks once because of the host, the following ones do not.
 2. The model comes from another host and asks once.
-3. With the limit set to 10, the 11th download asks again and gives the reason.
+3. With the default limit, 5 downloads from an allowed host run without a question; the 6th asks again and gives the reason.
 4. In the demo, an address with a long parameter asks despite the permanent permission and shows the whole address.
 5. Interrupting and resuming a large download does not lead to a question.
 6. The history can be filtered by app and back.

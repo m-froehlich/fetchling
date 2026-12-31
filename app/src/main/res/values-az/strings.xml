@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Hamısını göstər (%1$d)</string>
     <string name="main_history_less">Daha az göstər</string>
-    <string name="main_history_apps">Bütün tətbiqləri göstər</string>
+    <string name="main_history_apps">Bütün tətbiqlər</string>
     <string name="main_promises">Nəyə arxalana bilərsiniz</string>
     <string name="main_promises_text">Fetchling tətbiqin istədiyi ünvandan başqa heç nə göndərmir.\nSorğu olmadan heç nə yükləmir.\nFaylların surətini saxlamır.\nEv şəbəkənizə qoşulmur.</string>
     <string name="main_source">Mənbə koduna bax</string>

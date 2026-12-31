@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Rādīt visu (%1$d)</string>
     <string name="main_history_less">Rādīt mazāk</string>
-    <string name="main_history_apps">Rādīt visas lietotnes</string>
+    <string name="main_history_apps">Visas lietotnes</string>
     <string name="main_promises">Uz ko varat paļauties</string>
     <string name="main_promises_text">Fetchling nesūta neko, izņemot adresi, ko pieprasa lietotne.\nTas neko nelejupielādē bez pieprasījuma.\nTas neglabā failu kopijas.\nTas nesavienojas ar jūsu mājas tīklu.</string>
     <string name="main_source">Skatīt pirmkodu</string>

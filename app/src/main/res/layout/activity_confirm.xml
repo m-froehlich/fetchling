@@ -96,6 +96,13 @@
                     android:textColor="@color/text"
                     android:visibility="gone" />
 
+                <TextView
+                    android:id="@+id/confirm_parameters"
+                    style="@style/Text.Technical"
+                    android:layout_marginTop="4dp"
+                    android:textDirection="ltr"
+                    android:visibility="gone" />
+
             </LinearLayout>
 
         </LinearLayout>

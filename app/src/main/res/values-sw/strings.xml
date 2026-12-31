@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Onyesha zote (%1$d)</string>
     <string name="main_history_less">Onyesha chache</string>
-    <string name="main_history_apps">Onyesha programu zote</string>
+    <string name="main_history_apps">Programu zote</string>
     <string name="main_promises">Unachoweza kutegemea</string>
     <string name="main_promises_text">Fetchling haitumi chochote isipokuwa anwani ambayo programu inaomba.\nHaipakui chochote bila ombi.\nHaihifadhi nakala za faili.\nHaiunganishi na mtandao wa nyumbani kwako.</string>
     <string name="main_source">Tazama msimbo chanzo</string>

@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Näita kõiki (%1$d)</string>
     <string name="main_history_less">Näita vähem</string>
-    <string name="main_history_apps">Näita kõiki rakendusi</string>
+    <string name="main_history_apps">Kõik rakendused</string>
     <string name="main_promises">Millele võid kindel olla</string>
     <string name="main_promises_text">Fetchling ei saada midagi peale aadressi, mida rakendus küsib.\nSee ei laadi ilma päringuta midagi alla.\nSee ei säilita failidest koopiaid.\nSee ei loo ühendust sinu koduvõrguga.</string>
     <string name="main_source">Vaata lähtekoodi</string>

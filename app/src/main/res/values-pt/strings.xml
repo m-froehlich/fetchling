@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Mostrar tudo (%1$d)</string>
     <string name="main_history_less">Mostrar menos</string>
-    <string name="main_history_apps">Mostrar todos os aplicativos</string>
+    <string name="main_history_apps">Todos os aplicativos</string>
     <string name="main_promises">Com o que você pode contar</string>
     <string name="main_promises_text">O Fetchling não envia nada além do endereço que o aplicativo pede.\nNão baixa nada sem um pedido.\nNão guarda cópias dos arquivos.\nNão se conecta à sua rede doméstica.</string>
     <string name="main_source">Ver o código-fonte</string>

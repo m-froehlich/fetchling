@@ -81,12 +81,15 @@ class ConfirmActivity : Activity()
     }
     
     /**
-     * An app can hide data in an address, not only behind a "?" but in any part of it. So there is a hint, and the whole address can be
-     * unfolded, exactly as it will be sent. If the request is unusual, it is [unfolded] from the start.
+     * An app can hide data in an address, not only behind a "?" but in any part of it. So the parameters are shown, and the whole address
+     * can be unfolded, exactly as it will be sent. If the request is unusual, it is [unfolded] from the start.
      */
     private fun prepareAddress(url: HttpUrl, unfolded: Boolean)
     {
         findViewById<View>(R.id.confirm_extra).visibility = if (url.query == null) View.GONE else View.VISIBLE
+        val parameters = DisplayText.parameters(url)
+        findViewById<View>(R.id.confirm_parameters).visibility = if (parameters.isEmpty()) View.GONE else View.VISIBLE
+        text(R.id.confirm_parameters, parameters)
         text(R.id.confirm_address, url.toString())
         val address = findViewById<View>(R.id.confirm_address)
         val toggle = findViewById<Button>(R.id.confirm_address_toggle)

@@ -27,4 +27,16 @@ class DisplayTextTest
         assertEquals("host.example:8443", DisplayText.host("https://host.example:8443/a".toHttpUrl()))
         assertEquals("[2606:4700::1]:444", DisplayText.host("https://[2606:4700::1]:444/a".toHttpUrl()))
     }
+    
+    @Test
+    fun makesParametersReadable()
+    {
+        fun parameters(query: String) = DisplayText.parameters("https://host.example/f$query".toHttpUrl())
+        assertEquals("", parameters(""))
+        assertEquals("", parameters("?"))
+        assertEquals("a = b c\nraw\nx =", parameters("?a=b+c&raw&x="))
+        assertEquals("a = \u00f6 b", parameters("?a=%C3%B6%0A%E2%80%AEb"))
+        assertEquals(11, parameters("?" + "a&".repeat(12)).lines().size)
+        assertEquals("\u2026", parameters("?" + "a&".repeat(12)).lines().last())
+    }
 }

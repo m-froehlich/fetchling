@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Hammasini ko‘rsatish (%1$d)</string>
     <string name="main_history_less">Kamroq ko‘rsatish</string>
-    <string name="main_history_apps">Barcha ilovalarni ko‘rsatish</string>
+    <string name="main_history_apps">Barcha ilovalar</string>
     <string name="main_promises">Nimaga ishonishingiz mumkin</string>
     <string name="main_promises_text">Fetchling ilova so‘ragan manzildan boshqa hech narsa yubormaydi.\nSo‘rovsiz hech narsa yuklab olmaydi.\nFayllarning nusxasini saqlamaydi.\nUy tarmog‘ingizga ulanmaydi.</string>
     <string name="main_source">Manba kodini ko‘rish</string>

@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Zobrazit vše (%1$d)</string>
     <string name="main_history_less">Zobrazit méně</string>
-    <string name="main_history_apps">Zobrazit všechny aplikace</string>
+    <string name="main_history_apps">Všechny aplikace</string>
     <string name="main_promises">Na co se můžete spolehnout</string>
     <string name="main_promises_text">Fetchling neodesílá nic kromě adresy, o kterou aplikace žádá.\nBez žádosti nic nestahuje.\nNeuchovává žádné kopie souborů.\nNepřipojuje se k vaší domácí síti.</string>
     <string name="main_source">Zobrazit zdrojový kód</string>

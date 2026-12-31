@@ -1,2 +1,3 @@
 Fetchling asks again about an always allowed app when it uses a new host, after 5 downloads in a day and for unusual requests. The limit can be changed or switched off, and so can the question about unusual requests.
-The history keeps 50 entries for each app, and a tap on an entry shows only its app.
+The history keeps 50 entries for each app and can be shown for a single app.
+The question shows the parameters of an address right away.

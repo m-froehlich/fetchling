@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Ipakita lahat (%1$d)</string>
     <string name="main_history_less">Ipakita ang mas kaunti</string>
-    <string name="main_history_apps">Ipakita ang lahat ng app</string>
+    <string name="main_history_apps">Lahat ng app</string>
     <string name="main_promises">Ang maaasahan mo</string>
     <string name="main_promises_text">Walang ipinapadala ang Fetchling maliban sa address na hinihiling ng app.\nWala itong dina-download nang walang kahilingan.\nHindi ito nagtatago ng kopya ng mga file.\nHindi ito kumokonekta sa network mo sa bahay.</string>
     <string name="main_source">Tingnan ang source code</string>

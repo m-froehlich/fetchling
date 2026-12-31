@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Afișează tot (%1$d)</string>
     <string name="main_history_less">Afișează mai puțin</string>
-    <string name="main_history_apps">Afișează toate aplicațiile</string>
+    <string name="main_history_apps">Toate aplicațiile</string>
     <string name="main_promises">Pe ce te poți baza</string>
     <string name="main_promises_text">Fetchling nu trimite nimic în afară de adresa cerută de aplicație.\nNu descarcă nimic fără o cerere.\nNu păstrează nicio copie a fișierelor.\nNu se conectează la rețeaua ta de acasă.</string>
     <string name="main_source">Vezi codul sursă</string>

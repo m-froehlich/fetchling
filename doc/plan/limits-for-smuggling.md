@@ -80,6 +80,8 @@ without a question, looking at the path only:
 - One line says why an app with a permanent permission is asked about again: new host, many downloads today, or unusual address. If
   several apply, all are shown.
 - For an unusual address the whole address is unfolded from the start, also at the first question for an app.
+- **Parameters are always shown,** decoded and one per line, at every question (user's idea after the test on 2026-12-31). There is no
+  check whether they look suspicious: few addresses have any, and leaving out some would suggest that those are harmless.
 - **"Always allow this app"** adds the host and starts a new quota for the day. It does not switch off rule 3 for later requests.
 - **"Allow once"** allows this request only; host and counter stay as they are.
 - **"Decline"** declines this request only; the permanent permission stays and can be revoked in the main window as before.
@@ -100,7 +102,8 @@ without a question, looking at the path only:
 ## 8. History
 
 - 50 entries **per app** instead of 50 altogether.
-- A tap on an entry shows only the entries of this app; a second control leads back to all.
+- A choice above the list, "All apps" or one of them, visible as soon as there are several. At first this was a tap on an entry, which
+  the user did not find in the test.
 - For that, an entry also stores the package name. Old entries without one are assigned by the name of the app.
 
 ## 9. Contract

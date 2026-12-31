@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Összes megjelenítése (%1$d)</string>
     <string name="main_history_less">Kevesebb megjelenítése</string>
-    <string name="main_history_apps">Összes alkalmazás megjelenítése</string>
+    <string name="main_history_apps">Összes alkalmazás</string>
     <string name="main_promises">Amire számíthatsz</string>
     <string name="main_promises_text">A Fetchling semmi mást nem küld el, csak az alkalmazás által kért címet.\nKérés nélkül semmit sem tölt le.\nNem tart meg másolatot a fájlokról.\nNem csatlakozik az otthoni hálózatodhoz.</string>
     <string name="main_source">Forráskód megtekintése</string>

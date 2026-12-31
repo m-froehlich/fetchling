@@ -66,7 +66,10 @@ class WindowsTest
     {
         assertEquals(View.GONE, ask().get().findViewById<View>(R.id.confirm_extra).visibility)
         test.waiting().cancel()
-        assertEquals(View.VISIBLE, ask("/file.zip?secret=words").get().findViewById<View>(R.id.confirm_extra).visibility)
+        val window = ask("/file.zip?secret=two%20words")
+        assertEquals(View.VISIBLE, window.get().findViewById<View>(R.id.confirm_extra).visibility)
+        assertEquals(View.VISIBLE, window.get().findViewById<View>(R.id.confirm_parameters).visibility)
+        assertEquals("secret = two words", window.text(R.id.confirm_parameters))
     }
     
     @Test
@@ -119,15 +122,25 @@ class WindowsTest
         }
         val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         val list = main.findViewById<LinearLayout>(R.id.main_history)
-        val back = main.findViewById<Button>(R.id.main_history_apps)
-        assertEquals(View.GONE, back.visibility)
-        list.getChildAt(0).performClick()
-        assertEquals(listOf("file2", "file0"), List(list.childCount) { list.getChildAt(it).findViewById<TextView>(R.id.row_title).text })
-        assertEquals(View.VISIBLE, back.visibility)
-        assertFalse(list.getChildAt(0).isClickable)
-        back.performClick()
+        val choice = main.findViewById<Spinner>(R.id.main_history_apps)
+        fun titles() = List(list.childCount) { list.getChildAt(it).findViewById<TextView>(R.id.row_title).text }
+        assertEquals(View.VISIBLE, choice.visibility)
+        assertEquals(listOf("All apps", "a", "b"), List(choice.count) { choice.getItemAtPosition(it) })
+        assertEquals(listOf("file2", "file1", "file0"), titles())
+        choice.setSelection(1)
+        test.idle()
+        assertEquals(listOf("file2", "file0"), titles())
+        choice.setSelection(0)
+        test.idle()
         assertEquals(3, list.childCount)
-        assertEquals(View.GONE, back.visibility)
+    }
+    
+    @Test
+    fun offersNoChoiceForASingleApp()
+    {
+        History(test.context).add(History.Entry(0, "a", "file", "host.example", IDownloadBridge.STATUS_OK, 1000, "a.client"))
+        val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        assertEquals(View.GONE, main.findViewById<View>(R.id.main_history_apps).visibility)
     }
     
     @Test

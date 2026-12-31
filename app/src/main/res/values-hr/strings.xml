@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Prikaži sve (%1$d)</string>
     <string name="main_history_less">Prikaži manje</string>
-    <string name="main_history_apps">Prikaži sve aplikacije</string>
+    <string name="main_history_apps">Sve aplikacije</string>
     <string name="main_promises">Na što se možete osloniti</string>
     <string name="main_promises_text">Fetchling ne šalje ništa osim adrese koju aplikacija traži.\nNišta ne preuzima bez zahtjeva.\nNe zadržava kopije datoteka.\nNe povezuje se s vašom kućnom mrežom.</string>
     <string name="main_source">Pogledaj izvorni kod</string>

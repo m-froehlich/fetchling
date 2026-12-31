@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Εμφάνιση όλων (%1$d)</string>
     <string name="main_history_less">Εμφάνιση λιγότερων</string>
-    <string name="main_history_apps">Εμφάνιση όλων των εφαρμογών</string>
+    <string name="main_history_apps">Όλες οι εφαρμογές</string>
     <string name="main_promises">Σε τι μπορείς να βασιστείς</string>
     <string name="main_promises_text">Το Fetchling δεν στέλνει τίποτα εκτός από τη διεύθυνση που ζητά η εφαρμογή.\nΔεν κατεβάζει τίποτα χωρίς αίτημα.\nΔεν κρατά αντίγραφα των αρχείων.\nΔεν συνδέεται στο οικιακό σου δίκτυο.</string>
     <string name="main_source">Προβολή του πηγαίου κώδικα</string>

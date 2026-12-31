@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Alles tonen (%1$d)</string>
     <string name="main_history_less">Minder tonen</string>
-    <string name="main_history_apps">Alle apps tonen</string>
+    <string name="main_history_apps">Alle apps</string>
     <string name="main_promises">Waar je op kunt rekenen</string>
     <string name="main_promises_text">Fetchling verstuurt niets behalve het adres waar de app om vraagt.\nHet downloadt niets zonder verzoek.\nHet bewaart geen kopie van de bestanden.\nHet maakt geen verbinding met je thuisnetwerk.</string>
     <string name="main_source">Broncode bekijken</string>

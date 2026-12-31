@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Rodyti viską (%1$d)</string>
     <string name="main_history_less">Rodyti mažiau</string>
-    <string name="main_history_apps">Rodyti visas programas</string>
+    <string name="main_history_apps">Visos programos</string>
     <string name="main_promises">Kuo galite pasikliauti</string>
     <string name="main_promises_text">„Fetchling“ nesiunčia nieko, išskyrus adresą, kurio prašo programa.\nBe prašymo nieko neatsisiunčia.\nNesaugo jokių failų kopijų.\nNesijungia prie jūsų namų tinklo.</string>
     <string name="main_source">Peržiūrėti pradinį kodą</string>

@@ -13,9 +13,12 @@ import android.os.Looper
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.Spinner
 import android.widget.TextView
 import de.froehlichmedia.downloadbridge.IDownloadBridge
 import de.froehlichmedia.fetchling.R
@@ -45,6 +48,10 @@ class MainActivity : Activity()
     /** An entry of the only app whose history is shown, or null for all apps. */
     private var filter: History.Entry? = null
     
+    /** One entry of each app in the history, in the order of the choice above it. */
+    private var historyApps = emptyList<History.Entry>()
+    private var historyNames = emptyList<String>()
+    
     override fun onCreate(savedInstanceState: Bundle?)
     {
         super.onCreate(savedInstanceState)
@@ -55,7 +62,13 @@ class MainActivity : Activity()
             wholeHistory = !wholeHistory
             showHistory()
         }
-        findViewById<View>(R.id.main_history_apps).setOnClickListener { filterHistory(null) }
+        findViewById<Spinner>(R.id.main_history_apps).onItemSelectedListener = object : AdapterView.OnItemSelectedListener
+        {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) =
+                filterHistory(historyApps.getOrNull(position - 1))
+            
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
     }
     
     override fun onStart()
@@ -156,33 +169,59 @@ class MainActivity : Activity()
     
     private fun filterHistory(entry: History.Entry?)
     {
+        // Android also reports a selection that this window has made itself.
+        if (entry === filter || (entry != null && filter?.isSameApp(entry) == true))
+        {
+            return
+        }
         filter = entry
         wholeHistory = false
         showHistory()
     }
     
+    /** Offers the apps in the history for choosing one, if there are several. */
+    private fun showHistoryApps(all: List<History.Entry>)
+    {
+        val apps = mutableListOf<History.Entry>()
+        all.forEach { entry ->
+            if (apps.none { it.isSameApp(entry) })
+            {
+                apps += entry
+            }
+        }
+        apps.sortBy { it.app.lowercase() }
+        // The history may have been cleared in the meantime.
+        filter = filter?.takeIf { shown -> apps.size > 1 && apps.any { it.isSameApp(shown) } }
+        historyApps = apps
+        val names = listOf(getString(R.string.main_history_apps)) +
+            apps.map { entry -> if (apps.count { it.app == entry.app } > 1) "${entry.app} (${entry.packages})" else entry.app }
+        val choice = findViewById<Spinner>(R.id.main_history_apps)
+        if (names != historyNames)
+        {
+            historyNames = names
+            choice.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, names).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            choice.setSelection(filter?.let { shown -> apps.indexOfFirst { it.isSameApp(shown) } + 1 } ?: 0)
+        }
+        show(R.id.main_history_apps, apps.size > 1)
+    }
+    
     private fun showHistory()
     {
         val all = history.entries()
-        // The history may have been cleared in the meantime.
-        filter = filter?.takeIf { shown -> all.any { it.isSameApp(shown) } }
+        showHistoryApps(all)
         val shown = filter
         val entries = if (shown == null) all else all.filter { it.isSameApp(shown) }
-        val severalApps = shown == null && all.any { !it.isSameApp(all.first()) }
         val list = findViewById<LinearLayout>(R.id.main_history)
         list.removeAllViews()
         entries.take(if (wholeHistory) entries.size else SHORT_HISTORY).forEach { entry ->
             val done = entry.status == IDownloadBridge.STATUS_OK
             val icon = getDrawable(if (done) Design.drawable.ic_check else Design.drawable.ic_cross)
-            val row = Rows.add(list, icon, entry.file.ifEmpty { entry.host }, describe(entry))
-            if (severalApps)
-            {
-                Rows.clickable(row) { filterHistory(entry) }
-            }
+            Rows.add(list, icon, entry.file.ifEmpty { entry.host }, describe(entry))
         }
         show(R.id.main_history_card, history.enabled)
         show(R.id.main_history_empty, entries.isEmpty())
-        show(R.id.main_history_apps, shown != null)
         show(R.id.main_history_all, entries.size > SHORT_HISTORY)
         findViewById<Button>(R.id.main_history_all).text =
             if (wholeHistory) getString(R.string.main_history_less) else getString(R.string.main_history_all, entries.size)

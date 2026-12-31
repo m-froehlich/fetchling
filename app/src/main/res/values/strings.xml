@@ -36,7 +36,7 @@
     <string name="main_history_entry">%1$s from %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Show all %1$d</string>
     <string name="main_history_less">Show fewer</string>
-    <string name="main_history_apps">Show all apps</string>
+    <string name="main_history_apps">All apps</string>
     <string name="main_promises">What you can rely on</string>
     <string name="main_promises_text">Fetchling sends nothing but the address the app asks for.\nIt downloads nothing without a request.\nIt keeps no copy of the files.\nIt does not connect to your home network.</string>
     <string name="main_source">View the source code</string>

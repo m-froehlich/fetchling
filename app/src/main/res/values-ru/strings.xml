@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Показать всё (%1$d)</string>
     <string name="main_history_less">Показать меньше</string>
-    <string name="main_history_apps">Показать все приложения</string>
+    <string name="main_history_apps">Все приложения</string>
     <string name="main_promises">На что можно положиться</string>
     <string name="main_promises_text">Fetchling не отправляет ничего, кроме адреса, который запрашивает приложение.\nОн ничего не скачивает без запроса.\nОн не хранит копии файлов.\nОн не подключается к вашей домашней сети.</string>
     <string name="main_source">Посмотреть исходный код</string>

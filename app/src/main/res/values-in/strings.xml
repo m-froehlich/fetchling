@@ -32,7 +32,7 @@
     <string name="main_history_entry">%1$s, %2$s\n%3$s, %4$s</string>
     <string name="main_history_all">Tampilkan semua (%1$d)</string>
     <string name="main_history_less">Tampilkan lebih sedikit</string>
-    <string name="main_history_apps">Tampilkan semua aplikasi</string>
+    <string name="main_history_apps">Semua aplikasi</string>
     <string name="main_promises">Yang bisa Anda andalkan</string>
     <string name="main_promises_text">Fetchling tidak mengirim apa pun selain alamat yang diminta aplikasi.\nTidak mengunduh apa pun tanpa permintaan.\nTidak menyimpan salinan file.\nTidak terhubung ke jaringan rumah Anda.</string>
     <string name="main_source">Lihat kode sumber</string>

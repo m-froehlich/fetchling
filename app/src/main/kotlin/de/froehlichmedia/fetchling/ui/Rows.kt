@@ -6,7 +6,6 @@ package de.froehlichmedia.fetchling.ui
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -48,15 +47,6 @@ object Rows
             visibility = View.VISIBLE
             setOnClickListener { onAction() }
         }
-    }
-    
-    /** Makes the whole [row] react to a tap. */
-    fun clickable(row: View, onClick: () -> Unit)
-    {
-        val effect = TypedValue()
-        row.context.theme.resolveAttribute(android.R.attr.selectableItemBackground, effect, true)
-        row.setBackgroundResource(effect.resourceId)
-        row.setOnClickListener { onClick() }
     }
     
     /** @return the icon of an app, or a neutral one if the app is gone or hidden */
